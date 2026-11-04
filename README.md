@@ -1,72 +1,43 @@
 # ETH Volatility Lab
 
-Research scaffold for forecasting ETH volatility over the next 24 hours from five-minute price and volume observations on a single exchange.
+A planned reproducible study of **next UTC calendar-day ETH volatility** using five-minute price and volume data from one spot exchange.
 
-## Research question
+**Research question:** Can we forecast next-day ETH volatility more accurately than simple recent-volatility baselines?
 
-Can a model using only past ETH price and volume improve next-day volatility forecasts over simple persistence and EWMA baselines under chronological out-of-sample evaluation?
+## Current status
 
-## Scope
+**Planning and feasibility research only, updated 2026-11-04.** This repository contains a minimal Python package scaffold and an implementation plan. Acquisition, quality checks, features, models, evaluation, and the application are not implemented. There are no market datasets, predictions, or performance results. The package configuration intentionally has no research dependencies yet.
 
-- One exchange and one liquid ETH spot pair; select and document the exchange, pair, sample dates, and data source before acquisition.
-- Five-minute closed bars in UTC, using closing prices and traded volume.
-- Forecast horizon: 24 hours (288 five-minute intervals).
-- Research only: no trading execution, live service, or cross-exchange aggregation.
+## Recommended design
 
-This initial repository contains no downloaded market data, implemented models, fitted parameters, or research results. No credentials are needed for the scaffold, so no `.env.example` is included.
+- Market: Binance spot **ETH/USDT**, subject to the access and data-use conditions in the requirements. These are USDT-quoted results, not ETH/USD results.
+- Target dates: **2020-01-01 through 2025-12-31**, with December 2019 warm-up and its preceding close.
+- One forecast per UTC day, using only information through the preceding completed day. Model daily realized variance; display `100 * sqrt(variance)` as unannualized daily volatility in percent.
+- Compare persistence, daily EWMA, HAR with 1/7/30-calendar-day windows, and one histogram gradient boosting regressor.
+- Initial training: 2020-2022; chronological development validation: 2023-2024; final untouched evaluation: 2025. Use daily predictions and monthly expanding-window refits.
+- Primary metric: QLIKE on variance. Complementary metric: MAE of daily volatility in percentage points. Quantify paired comparison uncertainty with temporal blocks; favor simpler models when improvement is negligible or uncertain.
 
-## Planned methodology
+This is historical research, with a future interactive application reading saved predictions. It excludes news analysis, price-direction prediction, trading recommendations, and live trading. The methodology specifies exact timing, availability assumptions, missing-data policies, and scoring.
 
-Compute log returns from consecutive bar closes. Define the target realized variance at forecast time t as the sum of squared returns over the next 288 intervals. Its square root is the corresponding 24-hour realized volatility; do not annualize the primary target. Reject or explicitly handle missing intervals before constructing targets, and never fill gaps with future observations.
+## Plan documents
 
-Compare four models on identical forecast origins:
+- [Roadmap](docs/roadmap.md): ordered milestones, dependencies, meaningful tests, acceptance criteria, and the exact first implementation task.
+- [Requirements and feasibility](docs/requirements.md): official sources checked on 2026-11-04, source comparison, recommended stack, resource estimates, and unresolved access conditions.
+- [Methodology](docs/methodology.md): UTC returns/target alignment, leakage prevention, model definitions, temporal evaluation, metrics, and uncertainty.
 
-| Model | Planned forecast |
-| --- | --- |
-| Persistence | Use the previous 24-hour realized variance for the next 24 hours. |
-| EWMA | Exponentially weight past squared returns and aggregate the conditional variance forecast over 288 intervals. Select decay using past validation data only. |
-| HAR | Regress future realized variance on lagged daily, weekly, and monthly realized-variance averages, using 1-, 7-, and 30-day windows for the continuous crypto market. |
-| Tree-based model | Use one histogram gradient boosting regressor with lagged returns, realized-variance summaries, and volume summaries. Tune only within chronological training/validation windows. |
-
-Keep forecasts on the variance scale for consistent comparison. Decide transformations and inverse transformations using training data only.
-
-## Evaluation and leakage prevention
-
-- Use chronological walk-forward evaluation with an expanding training window and successive held-out test blocks. Choose window sizes, refit frequency, and tuning budget before scoring. Never shuffle or use random cross-validation.
-- At each forecast origin, use only closed bars already available. Features must be backward-looking; training labels must have their entire 24-hour horizon observed before fitting. Purge training origins whose target intervals overlap the next validation or test block, leaving a 24-hour horizon gap at boundaries where needed.
-- Fit preprocessing, imputation, feature selection, and hyperparameter selection on training data only. Use chronological inner validation for tuning; keep the final test period untouched until the protocol is fixed.
-- Start with daily forecast origins to avoid overlapping 24-hour test targets. If denser origins are explored later, disclose overlap and account for dependence in uncertainty estimates.
-- Record source timestamps, bar completeness, duplicates, missing bars, dataset version, split boundaries, and model settings for reproducibility.
-
-Primary metric: **QLIKE**, evaluated on realized variance y and positive variance forecast h as `y / h - log(y / h) - 1`. Predeclare a small positive floor and apply it consistently to targets and forecasts to make zero values well-defined; report the floor and its use. Lower is better.
-
-Secondary metric: **MAE** on 24-hour volatility, `mean(abs(sqrt(y) - sqrt(h)))`, expressed in unannualized return units. Report both metrics for each model by walk-forward block and overall, with equal weighting across shared forecast origins. No performance claims are made at this stage.
-
-## Layout
+## Repository layout
 
 ```text
-src/eth_volatility_lab/  Python package
-notebooks/          Exploratory notebooks
-tests/              Future data and evaluation checks
-data/               Local data, excluded from Git
-reports/            Generated research outputs, excluded from Git
+docs/                     Research design and implementation plan
+src/eth_volatility_lab/    Python package scaffold
+notebooks/                Future development-only exploration
+tests/                    Future synthetic fixtures and pipeline checks
+data/                     Local data and derived tables; ignored by Git
+reports/                  Generated outputs; ignored by Git
 ```
 
-## Development
+The scaffold requires Python >=3.11. Dependency selection is a plan, not an installed environment. Installation and execution instructions will be added and verified in M1. No API secrets are needed for the recommended public archive workflow, so no `.env.example` is required.
 
-Requires Python 3.11 or newer. Create a virtual environment and install the package from the project root:
+## Next step
 
-```shell
-python -m venv .venv
-python -m pip install -e .
-```
-
-Activate the environment using your shell's activation command before running the install. Runtime and research dependencies will be added when implementation starts.
-
-## Roadmap
-
-1. Freeze the exchange, pair, sample period, forecast origins, and evaluation protocol.
-2. Add reproducible data acquisition and validation with provenance and gap checks.
-3. Implement target construction and backward-looking features with leakage checks.
-4. Implement persistence, EWMA, HAR, and the single tree-based model.
-5. Run walk-forward experiments and report QLIKE and MAE with limitations and reproducible configuration.
+Implement **M1: acquisition, quality checks, realized variance, and persistence**, starting with synthetic boundary/gap fixtures and a small historical pilot. Do not add EWMA, HAR, the tree model, or the application until this pipeline passes its acceptance criteria. See the [M1 specification](docs/roadmap.md#m1-acquisition-quality-realized-variance-and-persistence).
