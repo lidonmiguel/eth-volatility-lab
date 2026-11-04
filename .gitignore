@@ -1,0 +1,53 @@
+# Python caches and package artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets/
+credentials*.json
+*.pem
+*.key
+
+# Downloaded data and generated research outputs
+/data/*
+!/data/.gitkeep
+/reports/*
+!/reports/.gitkeep
+/artifacts/
+/models/
+/outputs/
+*.parquet
+*.csv
+*.feather
+*.pkl
+*.pickle
+*.joblib
+
+# Notebook and test artifacts
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
