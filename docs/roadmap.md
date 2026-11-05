@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: **planning only, 2026-11-04**. Every milestone is pending. Outputs, modules and commands below are future work, not existing functionality.
+Status: **M1-M5 completed; M6 implemented with automated validation, 2026-11-05**. M6's interactive browser acceptance/screenshot remain pending under a Computer Use policy block. The complete suite passes **140 tests** with the optional app environment. [M1](m1-results.md), [M2](m2-results.md), [M3](m3-results.md), [M4](m4-results.md), [M5](m5-results.md), [M6](m6-results.md) and [reproduction](reproduction.md) document evidence/commands. The accepted final protocol and results remain unchanged; 2025 cannot become an untouched tuning period again.
 
 Objective: one forecast per day of the next UTC calendar day's ETH/USDT realized variance, displayed as daily volatility percent. The [methodology](methodology.md) defines the experimental contract; [requirements](requirements.md) documents sources, access conditions, stack and estimates.
 
@@ -21,15 +21,19 @@ Complete one milestone before adding complexity. No further model should hide un
 
 **Purpose:** validate the full data-to-benchmark path before regression or ML.
 
-**Dependencies:** this protocol; a runnable Python >=3.11 environment; resolved/locked M1 dependencies; source access and terms snapshot. No application, notebook or fitted model is required.
+**Delivered:** checksum-verified/cached acquisition, configuration and typed schemas, UTC quality/return/variance construction, persistence, saved diagnostics, validation QLIKE/MAE and a basic plot. All yearly development/validation gates pass; 2025 was not downloaded. Pilot metrics are pipeline checks only.
+
+**Dependencies:** this protocol; the selected CPython 3.12.12 isolated environment; resolved/locked M1 dependencies; source access and terms snapshot. No application, notebook or fitted model is required.
 
 **Small checkpoints, in order:**
 
 1. Freeze configuration: market, interval, UTC dates/splits, timestamp units, epsilon and quality gates. Define schemas and synthetic test fixtures first.
-2. Build sequential archive acquisition with published/computed checksums, manifest, timeouts, bounded retries, atomic writes and resume. Pilot December 2019/January 2020 and December 2024/January 2025, including the preceding anchor, to check warm-up and timestamp migration before full acquisition.
+2. Build sequential archive acquisition with published/computed checksums, manifest, timeouts, bounded retries, atomic writes and resume. The implemented pilot uses December 2019 warm-up and January-February 2020, with its preceding anchor. Test both millisecond/microsecond inputs synthetically; do not acquire January 2025 for a migration pilot.
 3. Add schema/grid/duplicate/OHLC/volume checks, complete calendar ledger and RV with its preceding close. Preserve invalid dates as null with reasons. Record same-exchange repairs explicitly.
-4. Add persistence, causal eligibility/alignment, QLIKE, volatility-MAE, saved predictions and separate outcome joins. Validate on fixtures and pre-2025 pilot targets first. The January 2025 pilot is for parser/structural checks only: do not inspect its outcomes, plots or losses before M5.
-5. After pilot acceptance, acquire the frozen scope and audit structural quality across all dates. Produce **2023-2024 validation-only** persistence scores. Keep 2025 outcomes sealed from EDA/performance inspection; structural validity/count checks are allowed. Measure resources to replace estimates.
+4. Add persistence, causal eligibility/alignment, QLIKE, volatility-MAE, saved predictions and separate outcome joins. Validate on synthetic fixtures and the fixed real 2020 pilot first. Keep all 2025 data untouched in M1.
+5. After pilot acceptance, acquire only the **2020-2024 development scope plus warm-up/anchor**. Produce **2023-2024 validation-only** persistence scores. Leave 2025 unacquired and uninspected until its later authorized evaluation. Measure resources to replace estimates.
+
+The implemented runner has only pilot and development modes, with explicit rejection of 2025 acquisition/scoring and a hashed accepted-pilot gate before expansion. A future final-test mode would require frozen M4 records and separate authorization. Each disconnected pilot segment needs its own preceding bar.
 
 **Outputs:** minimal CLI/configuration; dependency lock and verified setup instructions; raw/provenance manifest; normalized bars; daily RV/quality tables; repair/exclusion ledger; persistence predictions and validation metrics/counts; runtime/storage measurements; concise M1 report. Use [artifact contracts](requirements.md#3-planned-local-architecture-and-contracts); generated data/reports remain ignored by Git.
 
@@ -40,39 +44,46 @@ Complete one milestone before adding complexity. No further model should hide un
 - Every requested artifact has a provenance/hash entry or explicit failure. Reruns reuse verified files and reproduce deterministically ordered outputs without duplicates.
 - Each valid RV day has 288 adjacent returns and a preceding close. Missing returns never become zero; conflicts are never silently resolved.
 - Synthetic expected targets, dates and metric values pass documented numerical tolerances. Future-bar mutation leaves an earlier forecast unchanged.
-- Yearly quality/common-eligibility gates pass, or the experiment stops for a documented amendment before final performance inspection.
+- Full-year development quality/common-eligibility gates pass, or the experiment stops before final performance inspection. The short pilot separately requires 95% valid days and at least two common scored dates, with all exclusions disclosed; see the recorded pre-metric clarification.
 - Every eligible validation origin has a persistence prediction; exclusions and persistence-only/common-date coverage are explicit. No 2025 performance or unsupported outperformance claim appears.
 - A second local run rebuilds pilot/validation artifacts from recorded inputs/configuration using verified English instructions. No credentials or market datasets are committed.
+- A forecast key is unique per run/model/target date; its source-bar ends never exceed its cutoff. A development request that includes a 2025 score fails clearly instead of opening the holdout accidentally.
 
 ## M2: Development exploration and EWMA
 
 **Purpose:** understand the target and evaluate causal smoothing before adding regression.
 
-**Dependencies:** accepted M1, daily table, saved persistence and fixed splits. Add Matplotlib here; EWMA uses NumPy.
+**Delivered:** training-only 2020-2022 summaries/distributions, calendar ACF, UTC-hour/day-of-week patterns, volume association and extreme observations; 30-day-reset daily EWMA; five-candidate train-only chronological selection; a hashed decay freeze; common-date 2023-2024 comparison and paired 7-/14-/30-day block intervals. No additional dependencies or downloads were required. The point losses favor EWMA, but all primary-loss sensitivity intervals include zero, so persistence remained the simpler incumbent at M2 completion.
 
-**Outputs:** reproducible development report or thin notebook calling package logic; training log-return/RV/volatility distributions, autocorrelation/persistence, volume relationships, coverage and extreme training periods; five EWMA replays; validation-only scores/paired comparisons; selected daily lambda and state/reset records.
+**Dependencies:** accepted M1, daily table, saved persistence and fixed splits. Reuse Matplotlib introduced for the required M1 plot; EWMA uses NumPy.
+
+**Outputs:** reproducible training report/CSV/Parquet/PNG artifacts; training log-return/RV/volatility distributions, autocorrelation/persistence, volume relationships, coverage and extreme training periods; five EWMA replays on 2021-2022 training targets; frozen decay 0.80; validation-only paired scores, exclusion dates, QLIKE-equivalence audit and block-bootstrap intervals.
 
 **Meaningful tests:** hand-calculated recursion, constant-series behavior, future-label mutation, 30-consecutive-day restart, shared scoring dates/equal daily weighting, training-only exploratory thresholds.
 
-**Acceptance criteria:** no sealed-test plots; no daily/intraday decay confusion; warm-up-only initialization; lambda selected on validation; coverage and temporal comparison uncertainty reported. Keep persistence if smoothing does not meet the declared improvement rule. A negative result is valid.
+**Acceptance criteria:** no sealed-test plots; no daily/intraday decay confusion; warm-up-only initialization; lambda selected entirely within initial training and frozen before validation; shared-date coverage and temporal uncertainty reported. These pass. The improvement rule does not pass its uncertainty condition; persistence remained the incumbent at this stage. A non-conclusive comparison is a valid M2 result.
 
 ## M3: HAR with calendar-day predictors
 
 **Purpose:** test a small interpretable multi-horizon variance regression.
 
-**Dependencies:** accepted M1-M2, calendar-preserving features and monthly evaluation runner. Add scikit-learn OLS.
+**Delivered:** backward-looking 1/7/30-calendar-day features with explicit gaps; an OLS-in-levels specification frozen using 2020-2022 only; 24 monthly expanding fits with full label/scaling/numerical audit records; three-model comparison on exactly 700 common dates; operational-versus-common eligibility ledgers; paired 7/14/30-day block intervals, largest-error analysis and saved plots. No fit failed, no forecast needed flooring, and M1/M2 baselines/sample reproduce without a correction.
+
+**Dependencies:** accepted M1-M2, calendar-preserving features and the monthly evaluation runner. Reuse NumPy least squares for this four-coefficient OLS problem; no new dependency is necessary. Scikit-learn remains deferred to M4.
 
 **Outputs:** 1/7/30-calendar-day HAR; monthly fit metadata; aligned validation predictions; coefficient/floor diagnostics; three-model common-date score/comparison table.
 
 **Meaningful tests:** known dated rolling means, incomplete windows remain ineligible, no 5/22 equity convention, correct feature/target shift and fit cutoff, negative/nonfinite handling, month-boundary refits and future-data mutation.
 
-**Acceptance criteria:** every fit contains only completed admissible labels; all three models share explicit scored dates; raw/floored outputs are auditable; no silent log retransformation; retain the simpler incumbent unless the validation rule supports replacement.
+**Acceptance criteria:** every fit contains only completed admissible labels; all three models share explicit scored dates; raw/floored outputs are auditable; no silent log retransformation; retain the simpler incumbent unless the validation rule supports replacement. These checks pass. HAR passes the nominal primary QLIKE rule against incumbent persistence and is a provisional QLIKE-only development incumbent, while superiority to EWMA remains uncertain and overall MAE is worse. Do not treat pointwise development intervals as final proof.
 
 ## M4: Single tree and development selection
 
 **Purpose:** test limited nonlinearity without an open-ended search on a small daily dataset.
 
-**Dependencies:** accepted M3 and the fixed feature list, 12-candidate grid, seed and refit schedule. Reuse scikit-learn; add no second tree family.
+**Delivered:** the documented eight calendar-aware predictors and exactly twelve histogram boosting configurations; 288 monthly expanding fits scored exclusively on 2021-2022, a hashed training selection, 24 validation refits of the selected tree, four-model comparison on the unchanged 700 dates, all six gap-aware paired comparisons, error-bias/distribution/date-contribution diagnostics and a proposed final-test protocol. Selected tree: maximum leaves 3, iterations 200, L2=0. No fitting failures or forecast clipping occurred. Original baseline predictions reproduce exactly.
+
+**Dependencies:** accepted M3 and the fixed feature list, 12-candidate grid, seed and refit schedule. M4 introduces locked scikit-learn 1.9.1 for the single tree family and threadpoolctl for one-thread execution; no second boosting framework.
 
 **Outputs:** tree candidate predictions; bounded search/failure ledger; training-only target-scale metadata; monthly runtime; four-model common-date scores; tree hyperparameters and overall validation-selected method; frozen configuration and final-report template.
 
@@ -80,9 +91,13 @@ Complete one milestone before adding complexity. No further model should hide un
 
 **Acceptance criteria:** at most 12 tree candidates; no test-derived choices; paired-block uncertainty/practical margin used; selected method and four frozen configurations recorded before opening test errors. Do not promote a tree that fails to establish meaningful improvement.
 
+**Outcome and selection amendment:** all checks pass. The later M4 request moves tree hyperparameter selection entirely to 2021-2022 with chronological monthly refits, superseding the original validation-tuning plan. The tree's observed validation QLIKE is lowest, but its primary interval versus HAR includes zero. The fixed sequential rule retains **HAR as the proposed final candidate**, with its MAE and influential-date limitations recorded. Thirty-day sensitivity cannot replace the primary seven-day decision; development intervals are exploratory and unadjusted for selection/multiplicity.
+
 ## M5: Freeze and final evaluation
 
 **Purpose:** answer the question once on a chronological holdout with honest stability/uncertainty analysis.
+
+**Delivered:** verified original-rule HAR selection with no equivalence inference; timestamped hashed protocol/model specification before access; twelve checksum-verified microsecond archives with the development millisecond anchor; 365/365 valid/common targets, no exclusions; 12 monthly expanding HAR refits and frozen descriptive alternatives; primary/secondary paired effects, gap-aware bootstrap, quarterly/error/subgroup/floor diagnostics and exact offline replay of 51 tables. No model/settings changes or implementation defects occurred after access.
 
 **Dependencies:** accepted M4, immutable snapshot/configuration, exclusion ledger and frozen selection/margin. Use existing NumPy for bootstrap.
 
@@ -92,11 +107,15 @@ Complete one milestone before adding complexity. No further model should hide un
 
 **Acceptance criteria:** no retuning; preselected-model versus persistence is the primary test comparison; other rankings/subgroups are descriptive. Dates, subset coverage, block counts and assumptions are explicit. Negligible/uncertain/unstable gains do not justify complexity. Post-test redesign needs a new future holdout, rather than reusing 2025 as untouched.
 
+**Outcome:** all checks pass. Under protocol `m5-20261105T095723703934Z`, HAR-minus-persistence QLIKE is **-0.125484**, primary seven-day 95% interval **[-0.181799, -0.076448]**; this passes the frozen practical-margin/uncertainty rule. MAE difference is **-0.081666 pp**, secondary interval **[-0.153228, -0.022731]**. Annual secondary evidence favors HAR, while Q3/extreme-subgroup MAE do not. The lower descriptive tree scores do not change the preselected primary method. All extra comparisons remain exploratory/unadjusted. The final test is now consumed.
+
 ## M6: Saved-prediction application and portfolio delivery
 
 **Purpose:** explain/explore the historical experiment without building a live forecasting service.
 
-**Dependencies:** accepted M5, saved artifacts/schemas and documented attribution/license/display conditions. Add Streamlit as an optional extra here.
+**Implemented under the current M6 request:** three local read-only views: frozen final HAR/persistence evaluation; a UTC date-range/day forecast explorer with saved Q3/extreme-day caveats; methodology/provenance plus local documentation and separately labeled development/descriptive model tables. Data is read only from accepted M4/M5 artifacts. A versioned numerical digest contract rejects changed evidence, and missing files show exact external reproduction commands. No pipeline, estimator, market API, data editor or trading action is imported/exposed. The requested three-view scope focuses on saved daily volatility; historical price/volume browsing is not added to this milestone.
+
+**Dependencies:** accepted M5, saved artifacts/schemas and documented attribution/license/display conditions. Streamlit is an optional `app` extra in a separate `dashboard/pyproject.toml`/lock, preserving the M5 root environment/fingerprint. NumPy/pandas/PyArrow match the existing research versions; Altair provides bundled local charts.
 
 **Outputs:** local interactive market/date/model filters, historical price/volume and daily volatility, saved forecasts/outcomes, overall/quarterly metrics, comparison intervals, coverage/exclusions and methodology/source information. Cache reads by artifact version. Provide tested setup/run/rebuild instructions and a concise portfolio narrative: question, method, evidence, limitations and justified final model. Public hosting is a later step conditional on data-use rights; local interaction is the first deliverable.
 
@@ -104,10 +123,12 @@ Complete one milestone before adding complexity. No further model should hide un
 
 **Acceptance criteria:** application/report agree; coverage and evaluation dates are visible; no synthetic numbers are presented as market results, trading signals or price-direction forecasts. Rebuild is documented from inputs/environment/configuration. Public display requires actual rights, not mere technical reachability.
 
+**Verification:** all 140 tests pass, including automated three-view rendering, matching metrics/intervals/units, range/day/preset controls, frozen annual headlines, local document links, corrupted/missing artifact states and external-network-blocked execution. Local health/HTML and 60 bundled static assets return HTTP 200. All 222 protected research/protocol/M4/M5 files and the original M5 fingerprint are unchanged. **Pending:** actual browser visual/date/chart verification and the main-view screenshot; Computer Use stopped because it could not verify the current Windows browser URL confidently. This is not represented as completed visual QA. See [M6 results](m6-results.md).
+
 ## Exact next implementation milestone
 
-Start **M1 checkpoints 1-4**: freeze configuration/schemas; add synthetic UTC-boundary/gap fixtures; implement checksum-verified pilot acquisition, quality/RV construction and persistence scoring. Expand to M1 checkpoint 5 only after pilot tests pass. This implementation scope ends with the validated persistence pipeline and validation report, before EWMA, HAR, tree or application development.
+Complete M6's **permitted interactive browser review and screenshot**, using the already-running local app. Verify rendered layout, date controls and charts without changing the frozen evidence. If needed, fix presentation only and repeat relevant UI checks. Public hosting, further research and any Git operation are separate tasks; no model reselection or final-year tuning belongs in this acceptance step.
 
 ## Genuine execution gates
 
-No blocker prevents these completed planning documents. Implementation must establish source/anchor coverage and terms, a runnable locked Python environment, and the yearly quality/eligibility gates. Public presentation has the separate M6 reuse/display gate. If a gate fails, record the concrete failure and amend the design before viewing final scores; never evade access restrictions, replace the market silently or promise ML outperformance.
+M1 resolved the local interpreter, source/anchor access and yearly quality/eligibility gates. Remaining limitations are explicit missing/invalid dates and historical availability/revision uncertainty. M6 retains a separate reuse/display gate for public presentation. If a later gate fails, record the concrete failure before changing design; never evade access restrictions, replace the market silently or promise ML outperformance.

@@ -1,0 +1,26 @@
+schema_version = 1
+exchange = "binance"
+market_type = "spot"
+symbol = "ETHUSDT"
+interval = "5m"
+timezone = "UTC"
+forecast_floor = 1e-12
+minimum_valid_day_fraction = 0.95
+minimum_common_fraction = 0.90
+pilot_minimum_scored_days = 2
+request_interval_seconds = 1.0
+maximum_attempts = 5
+connect_timeout_seconds = 10
+read_timeout_seconds = 60
+
+[pilot]
+start = "2020-01-01"
+end = "2020-02-29"
+evaluation_start = "2020-01-01"
+evaluation_end = "2020-02-29"
+
+[development]
+start = "2020-01-01"
+end = "2024-12-31"
+evaluation_start = "2023-01-01"
+evaluation_end = "2024-12-31"

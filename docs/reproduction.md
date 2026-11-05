@@ -1,0 +1,300 @@
+# Reproducing M1-M6
+
+M1 implements development-only Binance spot ETH/USDT acquisition, quality checks, daily RV and persistence; its CLI still rejects 2025. M2-M4 add the frozen comparisons. M5 separately freezes and executes the exact final year under an immutable protocol; it is now evaluated. Run from the repository root. Python/dependencies, data, plots and reports are local; no secrets or exchange account are needed. See the final M5 section for the permitted interpreter on this machine and the original-protocol offline replay.
+
+## Environment (Windows PowerShell)
+
+Prerequisite: `uv` on PATH. This implementation was exercised with uv 0.11.24 on Windows x64 and CPython 3.12.12. The project supports the tested Python 3.12 minor series; `.python-version` fixes the patch version and `uv.lock` fixes dependency versions and distribution hashes. See [uv's official project guide](https://docs.astral.sh/uv/guides/projects/).
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache\uv'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) '.python'
+uv python install 3.12.12 --no-bin --no-registry
+uv sync --locked
+```
+
+The commands install the managed interpreter inside `.python`, create `.venv`, and do not register Python or modify the global interpreter/PATH. These directories and `.cache` are ignored. `./scripts/bootstrap.ps1` is an equivalent convenience wrapper only where local policy permits script execution. This machine blocks `.ps1` execution, so the verified reproduction path is the manual commands above; do not change execution policy for this project. On Linux/macOS use the same uv commands with equivalent environment-variable syntax, then `.venv/bin/python`; those platforms have not been exercised here.
+
+**Current Windows M5 execution:** Application Control now blocks the `.venv/Scripts/python.exe` launcher, including elevated execution. The already-installed underlying managed CPython **3.12.12** is permitted and imports the **same locked `.venv` packages** using the explicit process path in the M5 section. No policy, binary, interpreter version or dependency was replaced. Earlier `.venv` commands are the original milestone entry points; when needed, run their `-m ...` arguments through `& $projectPython` after the M5 path setup below.
+
+NumPy is restricted below 2.4 for the tested pandas 2.x combination after the initial newest-NumPy resolution emitted compatibility deprecations. The lock selects NumPy 2.3.5. Matplotlib is introduced in M1 because this milestone explicitly requires a forecast plot. M4 adds scikit-learn 1.9.1 and direct threadpoolctl 3.7.0, preserving prior runtime versions; their transitive packages are recorded in the same lock. No dashboard dependency is installed.
+
+## Tests, then pilot, then development
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m eth_volatility_lab --mode pilot --run-id pilot
+.\.venv\Scripts\python.exe -m eth_volatility_lab --mode development --run-id development
+```
+
+Use fresh run IDs: existing run directories are never overwritten. Ordinary tests use synthetic data and mocked HTTP only; test scratch files are confined to `.cache/pytest`. The real pipeline has no synthetic-data fallback.
+
+The pilot downloads December 2019, January/February 2020, and November 30, 2019 for the preceding close. It evaluates January 1-February 29, 2020 as **pipeline checks, not model-performance evidence**. Millisecond and microsecond normalization are both tested synthetically; the real pilot does not access January 2025.
+
+Development mode refuses to proceed without an accepted pilot record matching current code/config hashes. It then acquires December 2019 through December 2024 plus the preceding-close day, and evaluates **2023-01-01 to 2024-12-31**. It has no final-test mode. Market, dates, units, quality thresholds, throttle/timeouts and forecast floor are in [configs/m1.toml](../configs/m1.toml).
+
+Each source ZIP is verified against its published SHA-256 checksum and tested for ZIP integrity before parsing. The cache is rehashed on reuse; a successful manifest is required. The terms snapshot and its hash are also retained. Source intervals with no candle remain missing; there is no imputation or zero-return replacement. Exact duplicate collapse and conflicting/invalid rows have explicit ledgers.
+
+## Cached/offline replay
+
+After a successful online run:
+
+```powershell
+.\.venv\Scripts\python.exe -m eth_volatility_lab --mode pilot --offline --run-id pilot-replay
+.\.venv\Scripts\python.exe -m eth_volatility_lab --mode development --offline --run-id development-replay
+```
+
+Offline mode makes no HTTP requests and fails if a required cached ZIP/checksum/terms record is missing or corrupt. A changed code/configuration requires a new accepted pilot; a dependency change must update the lock deliberately, not by silently dropping `--locked`.
+
+The two February-2020 missing stretches were also checked directly against the same exchange's public REST API. Reproduce this optional audit with the following command; it records raw responses, hashes and timestamps under ignored `data/raw/.../recovery-probes`, never changes the dataset, and never scores outcomes:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/probe_pilot_gaps.py
+# With the audited responses already cached:
+.\.venv\Scripts\python.exe scripts/probe_pilot_gaps.py --offline
+```
+
+The February 9 interval returned no bars. The February 19 query returned only the already-known early-close candle, not the 70 missing bars. These are observed responses, not a claim that every historical gap has been individually probed. The audit also saves current `exchangeInfo` limits rather than assuming a permanent request allowance.
+
+## Artifacts and interpretation
+
+- `data/raw/binance/spot/ETHUSDT/5m/`: original ZIPs/checksums, terms snapshot and acquisition manifest. The anchor-day archive includes unused rows; only its last close enters the processed grid.
+- `data/processed/<run_id>/bars.parquet`: full five-minute grid including the anchor, provenance, quality reasons and adjacent log returns.
+- `data/processed/<run_id>/daily.parquet`: full daily calendar, counts, RV, volatility percent and invalid-day reasons.
+- `reports/<run_id>/report.md` and `report.json`: data quality, coverage gates, score definitions, exact-date metrics, versions, input/config/code hashes, runtime and byte counts.
+- `reports/<run_id>/inputs.json`, `bar_issues.parquet`, `daily_quality.parquet`, `excluded_dates.parquet`: provenance and complete diagnostic ledgers.
+- `reports/<run_id>/predictions.parquet`: forecasts saved before joining outcomes; `scored_predictions.parquet`: observed outcomes and daily losses after gates pass.
+- `reports/<run_id>/forecast_vs_observed.png`: saved daily volatility-percent plot on common eligible dates, with gaps retained.
+
+All these generated files remain ignored by Git. Differences in run IDs, actual execution times, acquisition/cache counters and runtime are expected across replays; sorted data, eligibility and numerical scores must reproduce under the same verified inputs/code/environment. Historical archives may be revised upstream; retaining exact bytes/hashes is necessary to reproduce a particular snapshot.
+
+QLIKE uses `log(h) + y/h` in squared decimal-return units; it may be negative. Volatility MAE is in **percentage points per daily observation**, not variance units or annualized percent. Report both persistence-only coverage and the stricter common eligibility requiring 30 preceding complete calendar days. Do not divide a QLIKE difference by a negative score to claim a percentage improvement.
+
+The pilot technical gate differs explicitly from full-year validation: at least 95% valid pilot days and two common scored dates, with all exclusions reported. Development retains 95% valid days per study year and 90% common evaluation dates in each validation year. If development gates fail, the report is saved but metrics/plot are withheld and the command exits unsuccessfully. See the documented clarification in [methodology](methodology.md#2-quality-and-incomplete-day-policy).
+
+No inference about another model, real-time availability, or the untouched 2025 test follows from these persistence results. Public display remains subject to the dataset terms in [requirements](requirements.md).
+
+## M2: training-only exploration and frozen EWMA
+
+Use the existing locked environment and accepted M1 development artifacts. M2 makes no network requests, adds no dependencies, rehashes all 62 recorded source ZIPs, and records hashes for the exact M1 report/daily/bar snapshot. It does not require rerunning M1 solely because new M2 source files change the current code fingerprint: an accepted historical M1 input snapshot remains usable and is verified independently. On a fresh checkout first run the M1 commands above.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m2 --stage training --source-run m1-development --run-id m2-training-new
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m2 --stage validation --source-run m1-development --selection reports/m2-training-new/selection.json --run-id m2-validation-new
+```
+
+Use `--source-run development` instead if your M1 run used that ID. Choose fresh output IDs; nothing is overwritten. The source ID recorded for the executed M2 evidence is `m1-development`; accepted outputs are `reports/m2-training-final/` and `reports/m2-validation-final/`.
+
+Training stage filters daily/bar reads to 2020-2022 (plus December-2019 warm-up for causal EWMA only), writes descriptive tables/plots, and selects lambda from the fixed five candidates on **2021-2022** common targets. It freezes selection/config/code/source hashes in `selection.json` and `selection.sha256` before the separate validation command can load 2023-2024 outcomes. Actual freeze time is recorded honestly as a retrospective execution time. A modified selection, changed code/config or changed input snapshot is rejected: rerun training before validation.
+
+Validation issues both model predictions before joining outcomes, checks their common dates and reproduces M1 persistence, saves the original/normalized QLIKE audit, and computes overall/yearly scores and paired block uncertainty. Daily earlier validation RV updates EWMA state causally; it never changes the frozen decay. The 2025 test is unsupported and remains unacquired.
+
+Training artifacts: `training_summary`, `training_acf` (calendar lags/pair counts), `training_weekday`, `training_utc_hour`, `training_extreme_volatility`, `training_extreme_returns`, `training_volume_association`, `training_excluded_dates`, `decay_candidates`, and `training_selection_dates`, saved as CSV/Parquet. Diagnostic PNGs cover history, distributions, autocorrelation, seasonality and associations.
+
+Validation artifacts: `comparison_metrics.csv/.parquet`, `paired_daily_losses.csv/.parquet`, `excluded_dates.csv/.parquet`, separate model forecast files, `qlike_contract_audit.json`, `paired_block_intervals.csv/.parquet`, per-length bootstrap draws/block starts/covered dates, `validation_forecasts_and_losses.png`, and JSON/Markdown reports. All are ignored by Git. The authored [M2 results document](m2-results.md) provides the narrative and exact observed metrics.
+
+Primary differences use **EWMA minus persistence**, with negative favoring EWMA. Bootstrap uses 2,000 fixed-seed-42 paired replicates, primary 7-calendar-day blocks and predeclared 14/30-day sensitivities, never crossing missing dates. These are comparison intervals, not daily prediction intervals. Replay with fresh IDs reproduces tables, selection, losses and seeded bootstrap draws under the same input/code/lock; actual run/freeze times naturally differ.
+
+## M3: frozen HAR specification and monthly walk-forward evaluation
+
+Reuse the locked environment, accepted M1 snapshot and original frozen M2 decay. No new dependency or download is needed. M3 verifies M2's selection-file checksum, training-only selection date, source snapshot, original baseline/scoring/bootstrap source hashes, and unchanged M2 configuration. Adding the new HAR module does not retune M2 or require its historical whole-project fingerprint to match the expanded codebase.
+
+From the repository root, using fresh output IDs:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m3 --stage freeze --run-id m3-freeze-new
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m3 --stage validation --specification reports/m3-freeze-new/specification.json --run-id m3-validation-new
+```
+
+Defaults refer to the existing `m1-development` input run, `reports/m2-training-final/selection.json`, and `reports/m2-validation-final/report.json`. On a fresh reconstruction, pass the actual matching paths/IDs to both stages as appropriate:
+
+```powershell
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m3 --stage freeze --source-run development --m2-selection reports/m2-training-new/selection.json --run-id m3-freeze-fresh
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m3 --stage validation --source-run development --m2-selection reports/m2-training-new/selection.json --m2-validation reports/m2-validation-new/report.json --specification reports/m3-freeze-fresh/specification.json --run-id m3-validation-fresh
+```
+
+The freeze stage reads only daily targets through 2022, checks the initial OLS fit and writes `specification.json`/SHA-256 before validation. The validation stage requires that exact specification/code/config/snapshot, then refits on the first UTC date of each month using only targets fully completed by that origin. Predictor scaling is train-only; targets stay variance levels. There is no log retransformation, regularization search or use of final-test data. Failed fits stop scoring with saved diagnostics rather than reducing the comparison sample.
+
+Accepted executed runs are `m3-freeze-reviewed` and `m3-validation-reviewed`. Generated artifacts include:
+
+- Freeze: specification/checksum, training-only summary and initial labeled-row ledger.
+- `har_features.csv/.parquet`: target-aligned complete-calendar components and origin availability.
+- `monthly_fits.csv/.parquet`: coefficients, training transforms, rank/conditioning, label boundaries, status and clipping counts.
+- `fit_training_rows.csv/.parquet`: every row/label end used by every monthly fit, with its fit origin.
+- Three separate `*_predictions.parquet` files saved before outcome joins; `paired_daily_losses.csv/.parquet` and `common_metrics.csv/.parquet` on identical dates.
+- `eligibility_summary` and `eligibility_dates`: operational forecasts, own scorable dates and common scorable dates, separately. Persistence operationally needs one preceding day, not 30. `common_excluded_dates` lists all shared exclusions.
+- `paired_differences`, paired bootstrap intervals/draws and all admissible block starts/covered-date tables for HAR minus each baseline; 7 days primary, 14/30 sensitivity, 2,000 replicates, seed 42. Every block's internal calendar adjacency is independently asserted.
+- Ten largest HAR QLIKE and volatility-MAE errors, floor-sensitivity table (1e-14/1e-12/1e-10), forecast/loss/fit/error PNGs and JSON/Markdown reports.
+
+All outputs remain ignored. Reruns need fresh IDs and should reproduce coefficients, losses, coverage and seeded intervals under the same input/code/lock; actual freeze/execution times differ. M3 verifies that both M2 baseline metrics and the exact excluded-date list reproduce. The eligibility audit found no sample correction necessary; clarification concerns the distinction between persistence's own eligibility and the common comparison only. See [M3 results](m3-results.md) for actual results, error analysis and multiplicity/MAE limitations.
+
+Executed verification: `m3-freeze-replay` and `m3-validation-replay` reproduce all 29 Parquet tables exactly against the reviewed runs (including the initial fitting ledger), ignoring only the actual `executed_at` field in forecast files. Freeze timestamps and their resulting specification checksum naturally differ; every other JSON result agrees. The saved check is `reports/m3-replay-verification.json`. The full suite passes 86 tests; JUnit output is `reports/m3-tests.xml`. To save a fresh test report without changing the numerical runs:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --junitxml=reports/m3-tests-new.xml
+.\.venv\Scripts\python.exe -m compileall -q src tests
+```
+
+## M4: training-only tree selection and frozen four-model validation
+
+Use the existing isolated interpreter and update its dependencies from the committed configuration/lock, without an unbounded upgrade:
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) '.python'
+uv sync --locked
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m4 --stage training --run-id m4-training-new
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m4 --stage validation --selection reports/m4-training-new/selection.json --run-id m4-validation-new
+```
+
+Both M4 stages are offline, rehashing the accepted 62-ZIP M1 snapshot and checking the original M2 freeze and M3 specification. Training reads daily targets only through **2022-12-31**, evaluates all twelve settings on **2021-2022** chronological targets with 24 monthly expanding fits each, and writes `selection.json`/SHA-256 before validation is allowed. Metadata hashes of the earlier M3 report are provenance checks, not training input outcomes. Validation evaluates **only the selected tree** alongside the three established methods on 2023-2024. There is no final-test mode.
+
+The per-fit target mean is learned only from completed historical labels and inverted by multiplication before flooring. Eight predictors and the grid are fixed in `configs/m4.toml`; `tree.py` records all fixed estimator settings, including disabled early stopping. Every fit/prediction explicitly uses one numerical thread through threadpoolctl; the environment variables also bound import-time numeric thread pools. No native missing-value routing, imputer, log target or new feature search is used. Save actual run/freeze times honestly. Fresh run IDs are mandatory, and any code/configuration/input/freeze change requires a new training-stage selection.
+
+Defaults refer to the existing `m1-development` source, `reports/m2-training-final/selection.json`, `reports/m3-freeze-reviewed/specification.json`, and `reports/m3-validation-reviewed/report.json`. All paths can be overridden for a complete reconstruction with fresh M1-M3 IDs:
+
+```powershell
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m4 --stage training --source-run development --m2-selection reports/m2-training-new/selection.json --m3-specification reports/m3-freeze-fresh/specification.json --m3-validation reports/m3-validation-fresh/report.json --run-id m4-training-fresh
+.\.venv\Scripts\python.exe -m eth_volatility_lab.m4 --stage validation --source-run development --m2-selection reports/m2-training-new/selection.json --m3-specification reports/m3-freeze-fresh/specification.json --m3-validation reports/m3-validation-fresh/report.json --selection reports/m4-training-fresh/selection.json --run-id m4-validation-fresh
+```
+
+Accepted runs are **`m4-training-reviewed`** and **`m4-validation-reviewed`**. Earlier `m4-training` / `m4-validation` runs are preserved; a plot-only revision changed code fingerprints but not model choices or numerical results. The training stage saves:
+
+- `training_features.csv/.parquet`: actual-calendar feature/availability ledger, including missing dates.
+- `candidate_scores.csv/.parquet`: exactly twelve configurations with identical target counts, losses, fitting times, failures and clipping.
+- `fold_scores.csv/.parquet`: all 288 configuration/month rows, seeds, actual scored counts, label boundaries, scales and losses. The March 2021 fold has zero scores and a null mean, rather than a zero loss; no monthly mean averaging is used.
+- One `candidate-NN/` directory each, with monthly fits, complete row-level fitting ledgers, predictions saved before scoring and full calendar daily-loss/eligibility tables.
+- Hashed `selection.json`, all fixed settings, selected specification, source/configuration/code/dependency versions, and the training summary.
+
+Validation saves separate pre-join forecasts for all four methods; calendar tree features; HAR/tree monthly fit and row-level training audits; `common_metrics`, all six `paired_differences`, daily paired losses, exclusions and operational/own/common eligibility. Prior model forecasts/availability reproduce exactly, with prior annual/overall metrics checked to 1e-12.
+
+The unchanged paired bootstrap saves intervals, seeded draws for each comparison and 7/14/30-day length, all admissible block starts and supported dates. Every internal calendar step is asserted; the sample remains 700 dates with no gap-spanning blocks. `error_distribution`, `scored_error_ledger`, `har_date_contributions` and `har_influence_sensitivity` support the metric-disagreement analysis. Influence diagnostics never change headline scores, resampling or model selection. `tree_floor_sensitivity`, forecast and signed-error/contribution PNGs, reports, and a checksummed `proposed_final_protocol.json` complete the run.
+
+These generated artifacts remain ignored. See [M4 results](m4-results.md) for actual numbers and [the proposed final-test protocol](final-test-protocol.md) for review before M5. The protocol proposes HAR under the existing primary uncertainty/simplicity rule; no tree retuning, 2025 acquisition, final-test execution or dashboard follows automatically from M4.
+
+Executed offline replays `m4-training-replay` / `m4-validation-replay` reproduce **51 training and 45 validation Parquet tables exactly**, ignoring only actual execution/fitting/prediction durations/timestamps. Selection, all fold scales/scores, predictions, paired losses, intervals and seeded draws agree; JSON differs only in those measured times and the resulting freeze checksum. The saved check is `reports/m4-replay-verification.json`. Final verification passes 105 tests in 4.99 seconds with local `reports/m4-tests.xml`; compilation and document/whitespace checks pass. To save a fresh verification report:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --junitxml=reports/m4-tests-new.xml
+.\.venv\Scripts\python.exe -m compileall -q src tests
+```
+
+## M5: accepted pre-access freeze and final-year replay
+
+The accepted protocol is **`m5-20261105T095723703934Z`**, versioned in `protocols/` with model/configuration/document snapshots and SHA-256 companions. [Protocol JSON](../protocols/m5-20261105T095723703934Z/protocol.json) SHA-256 is **`68a44d1938dd9ade329f6301ef44bb87093c58785609d50664ce322b93ae99ff`**; [models JSON](../protocols/m5-20261105T095723703934Z/models.json) is **`43c7365d6065f5639c1e03c6329d0e2274b2da1ff8650414b244a2ae85a3ad5a`**. The source snapshots retain original bytes, including their original document-relative links; use the active documentation for navigation.
+
+Use the existing isolated packages with the permitted exact-version interpreter, from the project root:
+
+```powershell
+$projectPython = Join-Path (Get-Location) '.python/cpython-3.12.12-windows-x86_64-none/python.exe'
+$env:PYTHONPATH = (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'src')
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+& $projectPython -m eth_volatility_lab.m5 --stage execute --protocol protocols/m5-20261105T095723703934Z/protocol.json --run-id m5-final-replay-new --offline
+& $projectPython -m pytest -q --junitxml=reports/m5-tests-new.xml
+& $projectPython -m compileall -q src tests
+```
+
+Choose fresh IDs/report filenames on repeats. Offline mode makes **no requests**, verifies the twelve final ZIP/checksum/cache records and the 62 original development ZIPs, and fails on missing/corrupt inputs. All accepted source report/daily/bar hashes, frozen code/configuration and model/protocol checksums must match. Exact replay requires the original accepted M1/M2/M4 metadata and verified byte snapshots; rebuilding metadata with new timestamps is not the original frozen input identity. Environment installation on another machine follows the locked setup above; those platforms/policies are not independently validated.
+
+### Historical first-execution order; already completed
+
+Before any final-data access, `& $projectPython -m eth_volatility_lab.m5 --stage freeze` ran all 125 synthetic tests, verified the original sequential selection rule, reproduced all previous development forecasts/availability exactly, and checked the old seven-day paired intervals. It saved the timestamped protocol/model specification, original source document/configuration bytes, code hashes and initial development-only HAR coefficients. Freeze time was **2026-11-05 09:57:31.738708 UTC**. The [preflight run](../reports/m5-20261105T095723703934Z-preflight/tests.xml) and protocol manifest preserve that evidence.
+
+The online command was then `& $projectPython -m eth_volatility_lab.m5 --stage execute --protocol protocols/m5-20261105T095723703934Z/protocol.json --run-id m5-final`. Before any final-year request, it saved `reports/m5-first-access.json` at **09:58:03.588861 UTC**, bound to the original protocol checksum. It downloaded twelve monthly 2025 archives into a separate `final-2025` raw cache and saved their checksums/provenance and terms snapshot. The original development files and manifest remain untouched.
+
+**Do not run a new freeze now.** The runner rejects preregistration after final-year files/access exist. Replays use the original protocol, never a new candidate/settings choice or claimed fresh holdout. Code/configuration changes after freeze fail verification and require an explicit integrity audit before any repair, rather than silent refreezing. There were no such post-access changes or defects in the accepted run.
+
+### Data, quality and fitting contracts
+
+The archive type permits exactly the twelve 2025 monthly ETHUSDT spot/5m files and declares **microseconds** explicitly; development archives remain milliseconds. `timestamp_unit_audit` saves raw integer/parsed date endpoints and counts. The verified December 31, 2024 23:55 candle supplies the preceding close in milliseconds; `check_bars` handles the mixed native-unit close quantums without changing return/day assignment. Invalid, missing and conflicting bars remain in ledgers; there is no price/return imputation or time compression.
+
+Quality gates run before scoring: 288 valid adjacent returns and preceding close per valid RV day, at least 95% complete final days and 90% shared eligible targets. Failed gates save diagnostics and withhold metrics. The accepted final sample has **365 complete and shared days with zero exclusions**. Existing development history supplies prior 30-day components and training labels; no state reset occurs at January 1.
+
+HAR and the descriptive frozen tree refit on twelve first-of-month origins using completed labels only. The exact-full-2025 opt-in date argument does not change features, estimation or settings. Default development calls remain sealed. HAR's January coefficients exactly match the model specification fitted before acquisition; later observed labels may update monthly coefficients under the locked adaptive procedure. Predictions are saved before outcome scoring. Nonfinite/failed fits stop the comparison, not selectively remove dates or invoke a fallback.
+
+### Artifact locations and verification
+
+Accepted runs: **`reports/m5-final/`** and **`reports/m5-final-replay/`**, with corresponding `data/processed/<run_id>/` directories. Generated artifacts stay ignored; protocol/model specifications and authored results are versionable.
+
+- `inputs.json`: twelve archive URLs, published/computed hashes, source units, bytes/times, terms hash and original development snapshot identity.
+- `timestamp_unit_audit`, `daily_quality`, `bar_issues`, `quality.json`, `excluded_dates`, `eligibility_summary` and `eligibility_dates`: complete date/source/unit/quality and operational/own/common ledgers.
+- Processed `bars.parquet`: 2025 plus preceding anchor; `daily.parquet`: unchanged December-2019/2020-2024 history plus final daily RV. No development target is recalculated or overwritten.
+- Separate model `*_predictions.parquet`, `har_monthly_fits`, `har_fit_training_rows`, descriptive tree fitting/row ledgers: timing/availability, coefficients/scales, completed-label boundaries and failures.
+- `common_metrics`, `paired_differences`, `paired_daily_losses`: equal-day-weighted overall/quarterly results. The sole primary contrast is HAR minus persistence in QLIKE; MAE and all other pairs/breakdowns are secondary/exploratory and unadjusted.
+- `paired_block_intervals`, `bootstrap_calendar_audit`, per-length block starts/covered dates and all seeded paired draws: unchanged 7-day primary/14-/30-day sensitivity procedure, 2,000 replicates, seed 42, no source blocks bridging gaps, minimum 20 blocks. Full/supported counts/means are explicit.
+- `floor_sensitivity`, `largest_har_qlike_errors`, `largest_har_mae_pp_errors`, `forecast_bias` and `extreme_subgroup_*`: exploratory diagnostics. The subgroup threshold is the pre-access 2020-2022 training RV 90th percentile, not a final quantile.
+- `report.json/.md` and `final_forecasts_and_losses.png`: final conclusions, protocol linkage and actual observations. `implementation_defects_after_access` is empty; final candidate/settings are unchanged.
+
+The accepted offline replay makes **0 requests with 12 cache hits** and reproduces **51 Parquet tables exactly**, including the two processed tables. Forecasts, coefficients, fit rows, quality/exclusions, losses, supported blocks and seeded draws agree. Numerical JSON reports agree after ignoring actual run times/durations, run paths/acquisition counters and the resulting input-report checksum. [Verification](../reports/m5-replay-verification.json) records this and confirms the freeze-before-access chronology and unchanged frozen code. The full suite passes **125 tests**; [final JUnit](../reports/m5-tests.xml), compilation, whitespace/document checks and visual inspection are complete.
+
+### Portable reconstruction from a clean checkout
+
+The original archival replay above intentionally requires historical run metadata whose hashes were frozen. Those generated reports are not committed. The separate **`scripts/rebuild_dashboard_artifacts.py`** route reconstructs the dashboard's numerical evidence without pretending to recreate historical execution timestamps or creating a new preregistration.
+
+After the root locked research setup, with the explicit managed interpreter/package path from the README:
+
+```powershell
+& $projectPython scripts/rebuild_dashboard_artifacts.py
+```
+
+It reads the original immutable protocol/model specification and verifies the frozen research code/configuration. `configs/source-checksums.json` contains **only 74 accepted archive filenames, URLs, declared units and SHA-256 checksums**; it contains no OHLCV observations or generated report content. Files are acquired through the existing bounded, checksum-verified downloader. The exact development/preceding-close/final grids are rebuilt, then the original feature, HAR/EWMA/tree/persistence and scoring/bootstrap functions are called with the frozen settings. There is no hyperparameter search, new selection rule, observation removal or final-year redesign.
+
+The command creates `reports/m4-validation-reviewed/` and `reports/m5-final/` when both are absent. These are labeled **independent reconstruction of the opened study**, not the original historical run metadata. All required saved dashboard tables and report projections must match the versioned numerical digests in `dashboard/evidence.json` before success is reported. The existing strict M5 archival verifier remains unchanged. The original protocol, models and checksums are never rewritten.
+
+For cached reproduction with no network requests:
+
+```powershell
+& $projectPython scripts/rebuild_dashboard_artifacts.py --offline --cache-root C:/path/to/accepted/binance/spot/ETHUSDT/5m
+```
+
+The cache root contains the 62 development/warm-up/anchor ZIP/checksum records and the `final-2025/` subdirectory containing the twelve final ZIP/checksum records. Existing verified terms/manifest records are required offline. Defaults use the project's own ignored raw cache; a shared cache is optional. Upstream bytes differing from the accepted source configuration cause a stop, even if the exchange publishes a new checksum. Reproduction does not silently adopt revisions.
+
+Existing output directories cause a clear error and are not overwritten. Supply fresh `--development-run ID` and `--final-run ID` values, then set the matching dashboard environment variables when needed. To reconstruct the optional historical-repeat test's second final run, execute again with `--development-run reconstructed-development-repeat --final-run m5-final-replay`. Without that extra run, the single test requiring it is explicitly skipped. Source-only tests likewise skip evidence-dependent tests until local artifacts are rebuilt.
+
+Once artifacts exist, install the separate dashboard extra and run the dashboard/full test commands below. The reconstruction produces the local files needed by the reader, not every historical exploratory plot/training-grid ledger; original M1-M4 stage commands remain available for those. No downloaded dataset, reconstructed report, cache or environment belongs in Git. See the [publication verification record](publication-check.md) for clean-checkout checks and their limits.
+
+Read [M5 results](m5-results.md) for the actual primary/secondary evidence, negative quarter/subgroup findings and uncertainty. The final year is now opened. A saved-artifact application can present it, but a new model design requires a new prospective evaluation period.
+
+## M6: optional local read-only dashboard
+
+The dashboard reads accepted `reports/m5-final/` and `reports/m4-validation-reviewed/` artifacts, not exchange APIs. It uses a separate optional environment/lock to leave the **original M5 root `pyproject.toml`, `uv.lock`, model code and results unchanged**. The original M5 protocol verifier still passes. Frozen result hashes/numerical digests are checked by the viewer; there is no in-app regeneration or fallback data.
+
+From the repository root, install once (package installation requires network access; subsequent launch does not):
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) '.python'
+uv sync --project dashboard --extra app --locked --python .python/cpython-3.12.12-windows-x86_64-none/python.exe
+```
+
+Launch with the permitted managed interpreter; the launcher supplies the optional package path and dashboard working directory/configuration:
+
+```powershell
+.\.python\cpython-3.12.12-windows-x86_64-none\python.exe dashboard/run.py
+```
+
+Open **http://127.0.0.1:8501**. Loopback binding, headless startup, disabled usage telemetry and file watching are configured in `dashboard/.streamlit/config.toml`. `--port 8502` selects another local instance. Ctrl+C stops a foreground server. Root research packages/settings are not modified by launch.
+
+The default final view shows the complete frozen 365-date primary comparison and saved interval/margin, with MAE secondary in percentage points. Explorer date/day filters and Q3/extreme examples are descriptive. The methodology view provides local documentation links, separately labeled 2023-2024 development results and descriptive 2025 alternatives. None of these controls changes the annual headline, executes training/download commands or selects models.
+
+`dashboard/evidence.json` records numerical digests of the original M4/M5 evidence and exact protocol/model hashes. Run timestamps/durations are excluded so an exactly reproduced saved run can be viewed. `ETH_VOLATILITY_FINAL_RUN` / `ETH_VOLATILITY_DEVELOPMENT_RUN` select simple local report-directory names; otherwise defaults remain unchanged. Missing/mismatched evidence shows a clear error, expected path and exact fresh-run reproduction commands. Execute those outside the app, preserving prior outputs and the original final protocol. The reader accepts only matching numerical results; it never updates its digest file.
+
+Run all research and optional dashboard tests:
+
+```powershell
+$env:PYTHONPATH = (Join-Path (Get-Location) 'dashboard/.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'dashboard') + ';' + (Join-Path (Get-Location) 'src')
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'
+.\.python\cpython-3.12.12-windows-x86_64-none\python.exe -m pytest -q --junitxml=reports/m6-tests-new.xml
+```
+
+The accepted run passes **140 tests in 8.54 seconds**, including the original 125 and fifteen evidence/UI tests. The three views are rendered by Streamlit `AppTest`, with range/day/Q3/extreme controls, local documentation deep links, primary values/units/intervals, missing/corrupt evidence and rejection of unsafe paths checked. A test forbids external connections/DNS while allowing Windows asyncio's local loopback pair. The launched server's health/HTML and 60 bundled local assets return HTTP 200. All 222 protected research/results files retain their hashes; [verification record](../reports/m6-verification.json) and [JUnit](../reports/m6-tests.xml) are local ignored artifacts.
+
+**Browser acceptance remains pending.** Native Chrome access timed out, the integrated browser host was unavailable, and Computer Use stopped because it could not determine the current Windows browser URL confidently enough to enforce policy. No browser input followed that stop. Automated control/chart-spec tests and server smoke checks do not replace a rendered browser review. No main-view screenshot is supplied. Open the local URL in a permitted browser session to finish that acceptance step. See [M6 results](m6-results.md) and [dashboard setup](../dashboard/README.md).

@@ -1,0 +1,18 @@
+[project]
+name = "eth-volatility-lab-dashboard"
+version = "0.1.0"
+description = "Local read-only viewer for the frozen ETH volatility experiment"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+app = [
+    "streamlit>=1.50,<1.67",
+    "altair>=5,<7",
+    "numpy==2.3.5",
+    "pandas==2.3.3",
+    "pyarrow==24.0.0",
+]
+
+[tool.uv]
+package = false

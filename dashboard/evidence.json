@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m5-20261105T095723703934Z",
+  "protocol_sha256": "68a44d1938dd9ade329f6301ef44bb87093c58785609d50664ce322b93ae99ff",
+  "models_sha256": "43c7365d6065f5639c1e03c6329d0e2274b2da1ff8650414b244a2ae85a3ad5a",
+  "note": "Numerical digests of original saved evidence; execution timestamps and durations excluded for exact offline replay compatibility.",
+  "final": {
+    "report": "57b3eb5880e3cba5528fbd13d25d0862240d29282eca407a9b6c80dabe77c552",
+    "paired_daily_losses": "b809491d9028c28d100e60bcc428166690e30e2c39465d3fb4a62a76dd5b255b",
+    "common_metrics": "651707282924b16bb429ac3d7adc56f269c9b8666820ebc0486a2863136e8a8f",
+    "paired_block_intervals": "ea6728f05ce4ae854b2320053befb9a51f4c0732a12aebf3ac9162b450f68451",
+    "har_predictions": "8e75d2ae8e8570e760fa2e9e775a1ed46ec112bd2b6c03f7b09c9318cd42fb43",
+    "persistence_predictions": "50232315787c0cc5cb694a3f0c66fb2eb7e0c594ab924d1b41a4be96536d0dad",
+    "extreme_subgroup_metrics": "45db14806c4b7dad33e2d6e2beb80edca8ea37904bbd0aaa7450ec1b47465402"
+  },
+  "development": {
+    "report": "d332603ee81165b2943de2bb03af50e92874c0f0f63b64d8a3698e3bc82b4f6f",
+    "common_metrics": "35d4dd709219bf2980a7aae02dbdd3a2389058aefe469637d6fe679035b2544b",
+    "paired_differences": "044a75d1fd1a6cbef2e08070729a9be5b37fef98acb984afc1da30a8f4c2298b",
+    "paired_block_intervals": "cc6ef70053afe1491613d0bfd64819c097bb61f268d74a3683f32e01129f1405"
+  }
+}

@@ -1,0 +1,17 @@
+schema_version = 1
+target_scale = "variance_levels"
+estimator = "ordinary_least_squares"
+windows_calendar_days = [1, 7, 30]
+fit_intercept = true
+training_start = "2020-01-01"
+initial_training_end = "2022-12-31"
+validation_start = "2023-01-01"
+validation_end = "2024-12-31"
+refit_frequency = "monthly_expanding"
+minimum_training_rows = 60
+maximum_standardized_condition = 1e8
+forecast_floor = 1e-12
+bootstrap_seed = 42
+bootstrap_replicates = 2000
+bootstrap_block_days = [7, 14, 30]
+practical_qlike_reduction = 0.01

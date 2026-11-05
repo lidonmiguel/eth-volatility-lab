@@ -1,1 +1,1 @@
-"""Research tools for forecasting 24-hour ETH volatility."""
+"""Reproducible next-UTC-calendar-day ETH volatility research."""

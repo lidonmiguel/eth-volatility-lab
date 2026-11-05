@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m5-20261105T095723703934Z",
+  "status": "locked_before_final_data_access",
+  "frozen_at_utc": "2026-11-05T09:57:31.738708+00:00",
+  "client_review_date": "2026-11-05",
+  "config": {
+    "schema_version": 1,
+    "primary_candidate": "har",
+    "primary_comparator": "persistence",
+    "primary_metric": "qlike_logh_y_over_h",
+    "secondary_metric": "volatility_mae_percentage_points",
+    "test_start": "2025-01-01",
+    "test_end": "2025-12-31",
+    "training_start": "2020-01-01",
+    "refit_frequency": "monthly_expanding",
+    "har_windows_calendar_days": [
+      1,
+      7,
+      30
+    ],
+    "target_scale": "variance_levels",
+    "fit_intercept": true,
+    "minimum_training_rows": 60,
+    "maximum_standardized_condition": 100000000.0,
+    "forecast_floor": 1e-12,
+    "floor_sensitivity": [
+      1e-14,
+      1e-10
+    ],
+    "minimum_valid_day_fraction": 0.95,
+    "minimum_common_fraction": 0.9,
+    "common_history_calendar_days": 30,
+    "timestamp_unit_2025": "us",
+    "timestamp_unit_development": "ms",
+    "request_interval_seconds": 1.0,
+    "maximum_attempts": 5,
+    "connect_timeout_seconds": 10,
+    "read_timeout_seconds": 60,
+    "bootstrap_seed": 42,
+    "bootstrap_replicates": 2000,
+    "bootstrap_block_days": [
+      7,
+      14,
+      30
+    ],
+    "primary_block_days": 7,
+    "practical_qlike_reduction": 0.01,
+    "minimum_bootstrap_blocks": 20,
+    "extreme_training_quantile": 0.9
+  },
+  "config_sha256": "5d008a647c2ef08ac91fe67ad2d6af4e6a9a67afd984b7515f198c50c4ed1ea1",
+  "code_sha256": "e9209686d4b4aefaf35a3ac5ba9a71e85b608cef8e719782eea6b9fe2b34abf8",
+  "code_files": {
+    "pyproject.toml": "1bf6f320c1f1356d5e6189b32a3b6ee5589e1bfcb5f8a42b2e9573f381cb73d3",
+    "src/eth_volatility_lab/__init__.py": "29577840e91555930aef0e9aeab0d8d769f8aaa79fc6878fc9fd8fc1e50060bc",
+    "src/eth_volatility_lab/__main__.py": "84d084f03f6329825a02a0693b3570cc228edbc0d38fcf4a54656449873994f3",
+    "src/eth_volatility_lab/acquisition.py": "616c169b9e084c2bf992e6f1b3024ec28604d1ee40b2e823c896fa1c4093213f",
+    "src/eth_volatility_lab/baselines.py": "b8d7b5c74e1f008fc87cb3dd3dfd298f1ba8a83dc0d441410a93bb767121dc7a",
+    "src/eth_volatility_lab/comparison.py": "b05fed55a8c96dee36ebcb41540971b2e2110ec09ffc347a0b317040ae7919cc",
+    "src/eth_volatility_lab/config.py": "75821d636139f5268b181d7820b6c3a2cb136a39817025ef66fc2170c0dc90ab",
+    "src/eth_volatility_lab/evaluation.py": "8d57ca21ca8ee9983339a55d05d94eac2768f182a22f12da4230d9455d3cdc3a",
+    "src/eth_volatility_lab/exploration.py": "463eeb86175cd49aa0a52d7f7d9a274f745cc195f9e2891aaf402d8b734e752f",
+    "src/eth_volatility_lab/har.py": "33192d00050d54570972997b969a751f42f6a06771817c83e3274a7aa3186070",
+    "src/eth_volatility_lab/m2.py": "ae92b940cc8a42f04c0547c68c2251979da81c6fdb6ab502eb3a3a8e352dcb41",
+    "src/eth_volatility_lab/m3.py": "9630af00918af25f4bd4e249243d984c07a989c101c18a722dbd36ec2081b1d1",
+    "src/eth_volatility_lab/m4.py": "c7db98de76fadbacdbfcdb2fe144df59b9cec593164b062e9a0c6d33f0dcb269",
+    "src/eth_volatility_lab/m5.py": "857be4a0975c09924ca8aac7678d286a3ef6d8131adb77da9f4612a25c6c9e2a",
+    "src/eth_volatility_lab/pipeline.py": "c34a188fe01c6d690d47c82beb6bb3ac9bc7b28b1aedb0e50854280425a94290",
+    "src/eth_volatility_lab/quality.py": "f5d4ffc1ba9bda7f2a2171c2b53e24b5157e762594860dd5abb628e0d4a46c6a",
+    "src/eth_volatility_lab/schemas.py": "0f43cea5d82b0ed8cd1d9b7c326cc3c1206948f438501acede190fd8bbd2c8ac",
+    "src/eth_volatility_lab/tree.py": "69dfb25c5f3201d47d5cc72163733d06c1a2a697f64df063e114f60232ff04a0",
+    "uv.lock": "f95e3418eb7308979f3ff89a5130e68a68ac1e12f89a874084e1537f93bff742"
+  },
+  "models_sha256": "43c7365d6065f5639c1e03c6329d0e2274b2da1ff8650414b244a2ae85a3ad5a",
+  "source": {
+    "source_run": "m1-development",
+    "m1_report_sha256": "e1da6427fe11398f85994d15d55297d2891614ec6172d359893123af67099ec8",
+    "inputs_sha256": "7ffc4a887dd00ace61d119a211a297853222b3c572b7066c8b60dfec127b1140",
+    "daily_sha256": "7bb047983d457be95caef0727121e46d535edde966d827d3abeff55ece6e01ba",
+    "bars_sha256": "618b08d091e3976c32d4e8fb7ea2ae80a3906c8d2a3a556239b6080c22ee6eba",
+    "archive_count": 62
+  },
+  "snapshots": {
+    "final-test-protocol.md": "4f35a6ff258b781a9273f61b579768b86c98efa4a22b2e336fda60a4f5f3ad01",
+    "methodology.md": "f92d1fa10c5ae428d3d1ab4d0b11ca2d959e9026bcebaa2c13391255b708be7f",
+    "m5.toml": "5d008a647c2ef08ac91fe67ad2d6af4e6a9a67afd984b7515f198c50c4ed1ea1"
+  },
+  "selection_review": {
+    "candidate": "har",
+    "decisions": [
+      {
+        "candidate": "ewma",
+        "incumbent_before": "persistence",
+        "comparison": "ewma_minus_persistence",
+        "replace": false,
+        "delta_qlike": -0.07451032778187017,
+        "ci_low": -0.15937416347955558,
+        "ci_high": 0.02456596986963763
+      },
+      {
+        "candidate": "har",
+        "incumbent_before": "persistence",
+        "comparison": "har_minus_persistence",
+        "replace": true,
+        "delta_qlike": -0.14162044091209627,
+        "ci_low": -0.3152944129885628,
+        "ci_high": -0.03080413554178638
+      },
+      {
+        "candidate": "tree",
+        "incumbent_before": "har",
+        "comparison": "tree_minus_har",
+        "replace": false,
+        "delta_qlike": -0.04914371723692369,
+        "ci_low": -0.09215908981245997,
+        "ci_high": 0.008398209938391141
+      }
+    ],
+    "rule": "Original sequential simplicity order; mean candidate-minus-incumbent QLIKE < -0.01 and seven-day 95% upper bound < 0.",
+    "inconclusive_tree_har_does_not_establish_equivalence": true
+  },
+  "reviewed_code_extensions": [
+    {
+      "file": "src/eth_volatility_lab/acquisition.py",
+      "before_sha256": "74b3f879aca12020e1fedfbf09cf8192f6081a57f99174a7bad7231188342747",
+      "after_sha256": "616c169b9e084c2bf992e6f1b3024ec28604d1ee40b2e823c896fa1c4093213f",
+      "purpose": "Explicit final-year authorization/units only; original development behavior regression-tested exactly."
+    },
+    {
+      "file": "src/eth_volatility_lab/har.py",
+      "before_sha256": "ea40e2356ced2f6aa7a28c1bd3e9baf0297ac2999088c3e8f81d52b4095385c9",
+      "after_sha256": "33192d00050d54570972997b969a751f42f6a06771817c83e3274a7aa3186070",
+      "purpose": "Explicit final-year authorization/units only; original development behavior regression-tested exactly."
+    },
+    {
+      "file": "src/eth_volatility_lab/tree.py",
+      "before_sha256": "d83aad1024fd00ab7aa77d0524b8e9646f87b4e68fbfa179ac01f34f8e8d20cd",
+      "after_sha256": "69dfb25c5f3201d47d5cc72163733d06c1a2a697f64df063e114f60232ff04a0",
+      "purpose": "Explicit final-year authorization/units only; original development behavior regression-tested exactly."
+    }
+  ],
+  "m4_selection_sha256": "bf82dbcf6915756b5d34220a10063771649d34f939fb9316b3641087a6a0975a",
+  "m4_validation_sha256": "033f678470ad6fc0cd0175ac9e25eb84a254bf93989255eceacbeab74e577c7c",
+  "m4_proposal_sha256": "cb6ab5ea8c4b0e2ab6badba809cacb2e18b5e31b3f1dbf091df9690f31d62676",
+  "preaccess_tests_sha256": "f33764475709b6859d52342a5c05b4f2898dbc4299ffb3db6c282d305b2c9a60",
+  "preflight_directory": "reports\\m5-20261105T095723703934Z-preflight",
+  "existing_final_archives": 0,
+  "locked_model_order": [
+    "persistence",
+    "ewma",
+    "har",
+    "tree"
+  ],
+  "primary_comparison": "har_minus_persistence",
+  "primary_inference": "Require full and block-supported mean QLIKE difference < -0.01 and seven-day percentile 95% upper bound < 0; otherwise meaningful improvement not established.",
+  "secondary_inference": "MAE is secondary/exploratory; report signed effect and seven-day interval without changing candidate.",
+  "additional_analyses": "Other pairwise contrasts, quarters, training-p90 subgroup, errors and 14/30-day/floor sensitivities are descriptive/exploratory and unadjusted.",
+  "quality_policy": "288 valid adjacent returns and preceding close; no imputation; null incomplete days; common complete prior 30 calendar days; no model-failure exclusions.",
+  "bootstrap_policy": "Unchanged M2 complete contiguous moving blocks; 2000 replicates, seed 42; minimum 20 candidate blocks; trim to supported unique-date count; save full/supported means.",
+  "no_final_outcome_model_changes": true,
+  "implementation_defects_policy": "Stop and record defect/effect on test integrity before any fix/replay; never silently refreeze after access.",
+  "python_executable": "C:\\Users\\mikil\\Documents\\Repositorios\\eth-volatility-lab\\.python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+  "python_version": "3.12.12 (main, Feb 12 2026, 00:40:26) [MSC v.1944 64 bit (AMD64)]",
+  "environment_note": "Existing managed CPython 3.12.12 with project .venv site-packages; Windows blocked only the .venv launcher. No security policy or dependency change."
+}

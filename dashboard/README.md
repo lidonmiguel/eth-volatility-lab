@@ -1,0 +1,37 @@
+# Local portfolio dashboard
+
+Read-only Streamlit views over the accepted M4/M5 artifacts. No pipeline, model fitting, acquisition or trading code is imported by the application.
+
+The separate optional environment preserves the frozen root `pyproject.toml`, `uv.lock` and M5 code fingerprint. Research NumPy/pandas/PyArrow versions are reused; Streamlit 1.66.1 and Altair 6.3.0 are locked here. The optional extra must be selected explicitly.
+
+From the repository root, install once:
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) '.python'
+uv sync --project dashboard --extra app --locked --python .python/cpython-3.12.12-windows-x86_64-none/python.exe
+```
+
+Launch:
+
+```powershell
+.\.python\cpython-3.12.12-windows-x86_64-none\python.exe dashboard/run.py
+```
+
+Open **http://127.0.0.1:8501**. The launcher uses the existing permitted CPython with `dashboard/.venv` packages, reads the dashboard's local configuration, binds only to loopback and disables usage telemetry. It does not change the research environment or Windows policy. Use `--port 8502` for a separate local instance. A foreground server stops with Ctrl+C.
+
+The final view always shows the complete frozen 365-date comparison. Explorer filters are descriptive and cannot replace headline metrics. Dates use UTC; volatility is percent per day and errors are percentage points. Q3 and extreme-day diagnostics come from saved M5 outputs. The 2023-2024 development table is separately labeled; 2025 tree results are descriptive, without reselection.
+
+Defaults read `reports/m5-final/` and `reports/m4-validation-reviewed/`. `evidence.json` pins numerical report/table digests plus exact protocol/model hashes. Execution-time metadata is excluded from numerical digests, allowing verified offline replays. It is not updated by the app. A changed/missing artifact produces a visible error and exact external reproduction commands; the app never executes those commands or silently substitutes data. After an external replay, `ETH_VOLATILITY_FINAL_RUN` / `ETH_VOLATILITY_DEVELOPMENT_RUN` can point to a fresh local report run with identical accepted numerical evidence. Only simple run-directory names are accepted.
+
+On a clean checkout, first use the research setup in the root README, then run:
+
+```powershell
+& $projectPython scripts/rebuild_dashboard_artifacts.py
+```
+
+This creates the two default report directories from the accepted source archive checksums and frozen model settings, without historical ignored report metadata. Add `--offline --cache-root PATH` when using an existing verified archive cache. It is an independent reproduction of the already-opened study, not a new preregistration. It refuses overwrites, upstream checksum changes and numerical evidence mismatches. The app remains a reader; reconstruction is a separate explicit command.
+
+Documentation links open an allowlisted local document reader. No remote images, remote data feeds, uploads, data editing or training buttons are included. Memory caching invalidates on artifact changes and does not persist evidence to disk. Frozen results and protocol snapshots remain untouched.
+
+For tests and actual verification results, see [M6 results](../docs/m6-results.md) and [reproduction](../docs/reproduction.md). The native browser's policy stopped interactive verification, so the requested manual browser check/screenshot remains pending; automated UI and offline checks pass. This is a local research viewer. Public hosting is a separate task subject to the recorded dataset/display conditions.

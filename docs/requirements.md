@@ -1,6 +1,6 @@
 # Requirements and feasibility
 
-Status: planning only. **Documentation and metadata checked: 2026-11-04.** References are official exchange/library documentation and primary research. Technical access does not establish complete coverage or unrestricted reuse rights.
+Status: **M1-M5 implemented**; the application remains planned. Source-comparison evidence below is retained from planning, checked **2026-11-04**; M5 rechecked Binance unit/terms documentation **2026-11-05**. References are official documentation and primary research. Technical access does not establish complete coverage or unrestricted reuse rights. See [reproduction](reproduction.md) for the environment/commands and [M5 results](m5-results.md) for the completed final evaluation. M5 reuses the locked stack, acquires twelve final-year microsecond archives after freezing, and preserves the development source; no new dependency is introduced.
 
 ## 1. Market-data comparison
 
@@ -10,9 +10,9 @@ Compare three exchange-specific spot sources. Aggregated prices or futures would
 | --- | --- | --- | --- |
 | Binance public archives / `ETHUSDT` | Daily/monthly spot kline archives support `5m` and checksums [B1]. Three checksum probes at the proposed endpoints/warm-up succeeded; bars and intervening months remain unverified. | Public downloads need no API key; dataset access is free under its terms [B2]. B1 gives no numeric archive-download quota: one sequential request/second is our conservative policy, not a guaranteed allowance. | Recommended for non-commercial historical research, subject to conditions below. |
 | Coinbase Exchange REST / `ETH-USD` | Five-minute candles use `granularity=300`, maximum 300 candles/request. History may be incomplete; no-tick intervals are omitted. No start date or continuous sample coverage is guaranteed [C1]. | Public market-data API [C3]; C1/C3 specify no paid candle subscription. Public limits: 10 requests/second/IP, burst 15 [C2]. | True USD quotes, but current usage restrictions make it unsuitable for this ML/public-application plan without written permission [C4]. |
-| Kraken downloadable OHLCVT / ETH/USD | Five-minute history is described from each pair's first trade through 2026-06-30. The current complete multi-pair/interval bundle is about five 2-GB parts. No-trade intervals are omitted [K1]. Pair-level completeness is unverified. | Public download links; K1 states no price or credential requirement. REST advises one public call/second or less [K3]; OHLC returns only the latest 720 entries and includes an unfinished bar [K2]. | USD alternative with a much larger download. REST OHLC cannot backfill years. Reuse rights remain unestablished; review regional terms [K4]. |
+| Kraken downloadable OHLCVT / ETH/USD | Five-minute history is described from each pair's first trade through 2026-09-30. The current complete multi-pair/interval bundle is about five 2-GB parts. No-trade intervals are omitted [K1]. Pair-level completeness is unverified. | Public download links; K1 states no price or credential requirement. REST advises one public call/second or less [K3]; OHLC returns only the latest 720 entries and includes an unfinished bar [K2]. | USD alternative with a much larger download. REST OHLC cannot backfill years. Reuse rights remain unestablished; review regional terms [K4]. |
 
-These are historical-candle access conditions, not exchange trading fees or commercial-feed prices. Recheck documentation/terms when acquisition begins. No market dataset was downloaded during this task.
+These are historical-candle access conditions, not exchange trading fees or commercial-feed prices. M1 acquired only development data and preserved its terms snapshot. M5 subsequently acquired the final 2025 archives only after protocol freezing; [M5 results](m5-results.md) distinguish actual complete coverage from the planning probes below.
 
 ### Recommendation and evidence
 
@@ -50,7 +50,7 @@ Plan connection/read timeouts; at most five attempts for transient network/5xx f
 
 ## 2. Minimal Python stack
 
-Keep the Python >=3.11 scaffold. At M1 choose one supported minor version, resolve compatible dependencies, and lock the environment. No packages were installed or added to `pyproject.toml` for planning; compatibility remains to be tested.
+M1 selects CPython 3.12.12, restricts the project to the tested 3.12 minor series, and resolves dependencies in `uv.lock`. The isolated `.venv`, managed `.python` interpreter and `.cache` are project-local and ignored. NumPy is bounded below 2.4 for the tested pandas 2.x combination. M4 adds only the planned tree stack and thread control; application packages are not installed.
 
 | Dependency | Milestone | Purpose and official documentation |
 | --- | --- | --- |
@@ -60,15 +60,17 @@ Keep the Python >=3.11 scaffold. At M1 choose one supported minor version, resol
 | pandas | M1 | Timezone-aware tables, UTC grids, calendar-aligned windows, grouping and quality summaries. [Time-series guide](https://pandas.pydata.org/docs/user_guide/timeseries.html). |
 | PyArrow | M1 | Typed compressed Parquet and column-selective reads for bars/daily targets/predictions. [Parquet guide](https://arrow.apache.org/docs/python/parquet/parquet.html). |
 | pytest, development only | M1 | Synthetic fixtures, temporary files, parametrization, and mocked HTTP failures; ordinary tests require no network. [Mocking guide](https://docs.pytest.org/en/stable/how-to/monkeypatch.html). |
-| Matplotlib | M2 | Exportable development and final-report figures. [Quick start](https://matplotlib.org/stable/users/explain/quick_start.html). |
-| scikit-learn | M3-M4 | `LinearRegression` for HAR and one `HistGradientBoostingRegressor`; no separate boosting library. [OLS](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html), [histogram boosting](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html). |
+| Matplotlib | M1 | Required pilot/validation forecast-versus-observed plot; also supports later development/report figures. [Quick start](https://matplotlib.org/stable/users/explain/quick_start.html). |
+| NumPy least squares | M3, already installed | The small HAR OLS/intercept fit reuses `linalg.lstsq`, with train-only predictor scaling and explicit rank/condition diagnostics. [Least squares](https://numpy.org/doc/2.3/reference/generated/numpy.linalg.lstsq.html), [condition number](https://numpy.org/doc/2.3/reference/generated/numpy.linalg.cond.html). This replaces the planned scikit-learn OLS wrapper without changing the statistical model. |
+| scikit-learn | M4, locked 1.9.1 | One `HistGradientBoostingRegressor`; no separate boosting library. [Histogram boosting](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html). SciPy/joblib/narwhals/cloudpickle are locked transitive requirements. |
+| threadpoolctl | M4, locked 3.7.0 | Explicit direct dependency controlling existing numeric/OpenMP pools at one thread during fitting/prediction; also required by scikit-learn. This avoids machine-dependent thread oversubscription. [Parallelism guidance](https://scikit-learn.org/stable/computing/parallelism.html). |
 | Streamlit, optional application extra | M6 | Small local UI with tables/charts and cached saved-artifact reads. [Dataframes](https://docs.streamlit.io/develop/api-reference/data/st.dataframe), [caching](https://docs.streamlit.io/develop/concepts/architecture/caching). |
 
-Use one lock workflow, such as uv's project lock, when implementation begins; uv is a development tool, not a runtime library. No database, cloud platform, exchange SDK, CCXT, GPU dependency, experiment server, or separate frontend is justified. Notebooks may illustrate analysis but are not a required execution dependency; reusable logic belongs in the package. No secrets or `.env.example` are required for public archives.
+Use `uv sync --locked`; uv is a development tool, not a runtime library. No database, cloud platform, exchange SDK, CCXT, GPU dependency, experiment server, or separate frontend is justified. Notebooks may illustrate analysis but are not a required execution dependency; reusable logic belongs in the package. No secrets or `.env.example` are required for public archives.
 
 ## 3. Planned local architecture and contracts
 
-One package, one configuration file, ordinary functions and a small CLI. Proposed modules: `acquisition.py`, `quality.py`, `targets.py`, `baselines.py`, `features.py`, `evaluation.py`, then `models.py`. These modules do not exist yet. The later application reads saved artifacts and never downloads or fits during interaction.
+One package, small milestone configuration files, ordinary functions and command-line stages. M1 has `config.py`, `schemas.py`, `acquisition.py`, `quality.py` (including target construction), `baselines.py`, `evaluation.py` and `pipeline.py`. M2 adds `exploration.py`, `comparison.py` and `m2.py`; M3 adds calendar HAR features/fits in `har.py` and an offline freeze/evaluation runner in `m3.py`. M4 adds calendar tree features/fits in `tree.py` and training-selection/four-model comparison in `m4.py`. M5 adds the original-protocol-gated final runner `m5.py`, reusing the same quality/models/losses and a separate exact-2025 archive type. Actual processed paths include the run ID as documented in [reproduction](reproduction.md); the contracts below describe logical products. The later application will only read saved artifacts.
 
 | Planned artifact | Minimum contract |
 | --- | --- |
@@ -76,7 +78,7 @@ One package, one configuration file, ordinary functions and a small CLI. Propose
 | `data/processed/bars.parquet` | Unique exchange/pair/bar-open UTC, interval, OHLC, ETH base volume, USDT quote volume, trade count, source hash and validation flags; preserve original timestamp integer/unit in provenance. |
 | `data/processed/daily.parquet` | UTC date, RV in squared decimal-return units, volatility percent, daily log return, volume totals, expected/observed bars, valid-return count, validity/reasons and source version. Invalid dates remain with null targets. |
 | `data/processed/features.parquet` | Feature/target dates, logical cutoff, maximum source timestamp, feature values and eligibility reasons; retain calendar gaps. |
-| `reports/<run_id>/predictions.parquet` | Model, target date, cutoff, training cutoff, fit ID, raw/adjusted variance forecast, volatility percent, eligibility/failure, dataset/config identifiers. Join outcomes separately after prediction. |
+| `reports/<run_id>/predictions.parquet` | Unique run/model/target-date key; target interval start/end UTC, logical cutoff, actual run/publication time, maximum source-bar end, training cutoff, fit ID, raw/adjusted variance forecast, volatility percent, eligibility/failure, dataset/config identifiers. Historical actual run time must not be presented as an observed historical publication time. Join outcomes separately after prediction. |
 | Evaluation run directory | Paired losses, block/overall scores, intervals, exclusion/repair ledger, configuration, environment/lock, seed, code commit plus dirty-diff hash where applicable, dataset hashes and figures. |
 
 Keep generated data/reports ignored by Git. Version small configuration/manifests or sanitized copies during implementation; do not commit archives. Explicit schema versions, deterministic row ordering, hashes and a local run directory are sufficient; no artifact server is needed.
@@ -97,11 +99,11 @@ Assume complete five-minute bars, one market and decimal MB; no tick downloads. 
 
 ## 5. Outstanding conditions and decision log
 
-- **Coverage/access:** validate every 2019-12/2020-2025 archive, preceding anchor, schema and usable-day count in M1. Three metadata probes do not establish complete history.
-- **Timestamp migration:** Binance spot archives switch milliseconds to microseconds on 2025-01-01 [B1]. Require explicit units and a boundary test; parser defaults are unsafe.
+- **Coverage/access resolved through M5:** 62 development/warm-up/anchor ZIPs and twelve final-year ZIPs are checksum-verified. Development has the documented gaps; 2025 has 365 complete/common days and zero exclusions. Planning probes alone did not establish this; actual quality ledgers do.
+- **Timestamp migration implemented:** Binance spot archives switch milliseconds to microseconds on 2025-01-01 [B1]. M5 explicitly parses microseconds and audits each monthly endpoint, with a tested millisecond preceding-close boundary. No magnitude guessing is used.
 - **Point-in-time limits:** archived bars may be revised; historical receipt times are unavailable. Freeze hashes and disclose an idealized availability backtest, without claims of proven midnight deployment.
 - **Public display:** record that the chosen non-commercial portfolio/display use and derived-output notices fit B2 before publication. Monetization/incompatible use requires permission or a redesigned source; no fallback is presumed license-compatible.
-- **Environment:** this review found `uv` on PATH but no `python`, `python3` or `py` command. An interpreter may exist elsewhere; M1 must locate/provision a runnable one and verify a compatible lock. Planning does not change the environment.
+- **Environment resolved in M1:** CPython 3.12.12 is installed project-locally without registry/global PATH changes; `.venv` uses the locked dependencies. Use the explicit interpreter commands in [reproduction](reproduction.md).
 - **Failure policy:** if terms, access or quality gates fail, document the failure and amend the design before examining final performance. Do not silently shift markets/dates to obtain better scores. None of these prevents documenting the plan now.
 
 ## 6. Official source register
@@ -117,7 +119,7 @@ All checked **2026-11-04**; capture relevant versions again at acquisition.
 - **C2:** [Coinbase REST rate limits](https://docs.cdp.coinbase.com/exchange/rest-api/rate-limits).
 - **C3:** [Coinbase Exchange introduction](https://docs.cdp.coinbase.com/exchange/introduction/welcome).
 - **C4:** [Coinbase market-data terms](https://www.coinbase.com/legal/market_data), dated 2026-08-07.
-- **K1:** [Kraken historical OHLCVT](https://support.kraken.com/ca/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data), updated 2026-09-16.
+- **K1:** [Kraken historical OHLCVT](https://support.kraken.com/ca/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data), updated 2026-11-02; the refreshed page supersedes the earlier June-2026 coverage entry.
 - **K2:** [Kraken OHLC endpoint](https://docs.kraken.com/api-reference/market-data/get-ohlc-data).
 - **K3:** [Kraken API rate limits](https://support.kraken.com/gb/articles/206548367-what-are-the-api-rate-limits-), updated 2026-10-01.
 - **K4:** [Kraken regional terms index](https://www.kraken.com/legal); this review did not establish a redistribution grant.

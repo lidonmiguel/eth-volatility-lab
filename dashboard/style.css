@@ -1,0 +1,28 @@
+html, body, [class*="css"], .stApp { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.stMainBlockContainer { max-width: 1280px; padding: 1.7rem 2.2rem 2rem; }
+header[data-testid="stHeader"] { background: transparent; }
+h1 { font-size: 2.65rem !important; font-weight: 650 !important; letter-spacing: -.065rem; padding-bottom: .25rem !important; }
+h2 { font-size: 1.4rem !important; letter-spacing: -.02rem; }
+h3 { font-size: 1.1rem !important; }
+a { color: #13766b !important; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 1.15rem; color: #526173; font-size: .76rem; font-weight: 650; letter-spacing: .12rem; }
+.brand-symbol { display: inline-grid; place-items: center; background: #182f43; color: #d9eee9; width: 30px; height: 30px; border-radius: 8px; font-size: 23px; font-weight: 400; }
+.brand-right { margin-left: auto; letter-spacing: .04rem; font-weight: 500; color: #66768a; }
+.eyebrow { color: #13766b; font-size: .73rem; font-weight: 700; letter-spacing: .10rem; margin: .1rem 0 .15rem; text-transform: uppercase; }
+.subtitle { color: #5a687b; font-size: 1rem; line-height: 1.6; margin-bottom: .5rem; }
+.footnote { color: #657488; font-size: .77rem; line-height: 1.7; margin-top: .5rem; }
+.divider { border-top: 1px solid #e0e6ee; margin-top: 1.1rem; padding-top: .7rem; }
+.finding { padding: .9rem 1.1rem; background: #e9f3ef; border-left: 3px solid #13766b; border-radius: 4px; color: #264d45; line-height: 1.6; font-size: .88rem; }
+.finding strong { color: #163f35; }
+div[data-testid="stVerticalBlockBorderWrapper"] > div { background: #ffffff; border-color: #e0e6ee !important; border-radius: 12px !important; }
+div[data-testid="stMetricValue"] { font-size: 1.9rem; font-weight: 620; color: #1d3047; }
+div[data-testid="stMetricLabel"] { color: #596a7d; font-size: .82rem; }
+div[data-testid="stRadio"] { margin-bottom: .35rem; }
+div[data-testid="stRadio"] div[role="radiogroup"] { gap: 1.25rem; }
+div[data-testid="stDataFrame"] { border-radius: 8px; }
+div[data-testid="stAlert"] { border-radius: 8px; }
+@media (max-width: 700px) {
+ .stMainBlockContainer { padding: 1.2rem 1rem; }
+ h1 { font-size: 2rem !important; }
+ .brand-right { display: none; }
+}
