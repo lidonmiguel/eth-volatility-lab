@@ -301,7 +301,7 @@ The accepted run passes **140 tests in 8.54 seconds**, including the original 12
 
 ## First improvement: training correlations and next protocol
 
-The [next evaluation protocol](next-evaluation-protocol.md) is **finalized but unregistered** for the **2026-01-01 through 2026-10-31 UTC additional historical holdout**, following the owner's confirmation of no forecast-performance inspection. It retains primary HAR/persistence and secondary HAR/EWMA (0.80), with the original M5 primary criterion. The separate runner/registration utility and synthetic tests were completed on **2026-11-17**. [Exact registration steps](next-evaluation-registration.md) specify approved clean-source freezing, the hash bundle and independent receipt. No new-period data access, real evaluation or actual registration command is run in this readiness task.
+The [additional evaluation protocol](next-evaluation-protocol.md) was finalized before access for the **2026-01-01 through 2026-10-31 UTC historical holdout**, following the owner's confirmation of no forecast-performance inspection. It retains primary HAR/persistence and secondary HAR/EWMA (0.80), with the original M5 primary criterion. The separate runner/registration utility and synthetic tests were completed on **2026-11-17**, followed by the separately authorized registration and real evaluation documented [below](#registered-january-october-2026-historical-holdout). The earlier readiness task itself did not open data or register anything.
 
 The correlation generator runs entirely offline against an **accepted local M1 development snapshot**. It verifies the existing M5 code/protocol and M1 source checksums, then reads only daily RV/validity observations from December 2019 through **2022-12-31**, with scored/described target rows restricted to **2020-01-01 through 2022-12-31**. December is warm-up only. Hash verification may cover the existing development source files through 2024; no validation outcomes are read into the analysis. It performs no model fit, search or acquisition and leaves all existing results unchanged.
 
@@ -358,7 +358,7 @@ New synthetic fixtures exercise dates, gaps, ties, next-day alignment and source
 
 ## Separate 2026 historical-holdout runner: readiness only
 
-The separate runner is verified as of **2026-11-17**. Real 2026 remains unopened and registration/commit/push remain pending. [Runner contract and actual verification](holdout-runner.md) documents temporal alignment, full/support scores, influence/block rebuilding, package contents and limitations. [Registration instructions](next-evaluation-registration.md) give the exact future publication/receipt/real-execution commands; do not run real mode before registration.
+The following is the **historical readiness record**, completed before registration/data access on **2026-11-17**. Its frozen [runner contract](holdout-runner.md) documents temporal alignment, full/support scores, influence/block rebuilding, package contents and limitations. The subsequently authorized registration and real execution are documented in the next section. The pre-access documents are preserved as evidence rather than edited after outcomes.
 
 With the existing research interpreter/package path, perform a fully offline synthetic check and replay using fresh IDs:
 
@@ -376,3 +376,56 @@ Actual checks: **115 relevant tests passed**, and the **complete 196-test suite 
 The two saved synthetic runs reproduce **36 Parquet tables** exactly apart from actual execution timestamps. Full/support counts are 281/281 for the base fixture, 276/272 after five-date deletion and 271/262 after ten-date deletion; unsupported dates lie in short retained calendar runs. This is pipeline validation only. Full/support QLIKE and MAE are separate fields, not implicitly interchangeable scores.
 
 Real `--offline` forbids market downloads but still performs authenticated independent registration verification on GitHub. Fully network-free provenance cannot be established by a plain unsigned local receipt; only synthetic replay is fully offline here. No actual GitHub publication is exercised in this milestone; service evidence is mocked in tests, while real mode implements fail-closed server/tag/asset checks.
+
+## Registered January-October 2026 historical holdout
+
+**Completed 2026-11-17**, after separate owner authorization to register and execute. [Results and integrity record](2026-holdout-results.md) distinguish this additional historical holdout from M5 and prospective evaluation. Original protocol/configuration/runner bytes and the registration tag stay frozen. Do not prepare a new pre-access registration for this now-opened period.
+
+The [registration workflow](next-evaluation-registration.md) was followed in the existing **private** `lidonmiguel/eth-volatility-lab` repository. Source commit `1ab32eda5b5727accd9d3c9f074995d5b86e4558` preceded a clean-source publishable freeze; registration commit `eaf54bce09f56f55ef10e90189821be5114159b6` contains the exact 53-file snapshot and manifest/companion. The fixed ID is `additional-holdout-2026-20261117T104405965421Z`. The [receipt](../protocols/additional-holdout-2026-20261117T104405965421Z/receipt.json) records live release/tag/asset verification and the independent **10:44:53 UTC** timestamp; first access was **10:45:32.853063 UTC**. No public publication was required.
+
+With the existing locked research environment, the executed preparation, receipt and run commands were:
+
+```powershell
+$projectPython = Join-Path (Get-Location) '.python/cpython-3.12.12-windows-x86_64-none/python.exe'
+$env:PYTHONPATH = (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'src')
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+
+# Historical preparation only, after reviewed source commit and passing full suite:
+& $projectPython scripts/holdout_registration.py prepare --for-registration --preflight reports/holdout-runner-full-tests.xml --output .cache/holdout-registration
+# Snapshot commit/push and private release creation followed registration guide section 3.
+& $projectPython scripts/holdout_registration.py capture-receipt --manifest .cache/holdout-registration/registration.json --release-id 448484816 --registration-commit eaf54bce09f56f55ef10e90189821be5114159b6 --output .cache/holdout-registration-receipt.json
+if ($LASTEXITCODE -ne 0) { throw 'Receipt failed; do not open the holdout.' }
+& $projectPython scripts/evaluate_2026_holdout.py --mode real --manifest .cache/holdout-registration/registration.json --receipt .cache/holdout-registration-receipt.json --run-id holdout-2026-registered
+```
+
+The **304 valid/common dates pass both unchanged coverage gates**; ten monthly refits succeed. No code defect or protocol deviation required a correction. Cached replay used:
+
+```powershell
+& $projectPython scripts/evaluate_2026_holdout.py --mode real --manifest .cache/holdout-registration/registration.json --receipt .cache/holdout-registration-receipt.json --run-id holdout-2026-registered-replay --offline
+```
+
+Use a fresh run ID for each further replay; existing outputs are never overwritten. The cached replay made **zero market requests**, used ten verified cache hits and reproduced all **35 Parquet tables** exactly apart from actual forecast execution timestamps. Registration authentication still contacts GitHub. Numerical verification must preserve the original source settings and source-archive bytes, not select another candidate based on these results.
+
+If the ignored package directory is absent, recover the **same registered bundle**, not a new freeze, using a fresh package directory:
+
+```powershell
+$registrationId = 'additional-holdout-2026-20261117T104405965421Z'
+$package = Join-Path (Get-Location) '.cache/holdout-registration'
+if (Test-Path -LiteralPath $package) { throw 'Package path exists; inspect it or choose a fresh path.' }
+gh release download $registrationId --repo lidonmiguel/eth-volatility-lab --pattern ($registrationId + '.zip') --dir $package
+if ($LASTEXITCODE -ne 0) { throw 'Cannot recover the independently registered bundle.' }
+$bundle = Join-Path $package ($registrationId + '.zip')
+$expected = (Get-Content -LiteralPath ('protocols/' + $registrationId + '/bundle.sha256') -Raw).Trim()
+if ((Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Bundle checksum mismatch.' }
+Expand-Archive -LiteralPath $bundle -DestinationPath $package
+# ZIP contains files/, registration.json and registration.sha256; restore ZIP checksum companion.
+Copy-Item -LiteralPath ('protocols/' + $registrationId + '/bundle.sha256') -Destination (Join-Path $package 'bundle.sha256')
+& $projectPython scripts/evaluate_2026_holdout.py --mode real --manifest (Join-Path $package 'registration.json') --receipt ('protocols/' + $registrationId + '/receipt.json') --run-id holdout-2026-new-replay --offline
+```
+
+This replay also requires the four exact accepted pre-2026 history files pinned in the manifest, the unchanged bound source and the verified 2026 archive/terms cache. A fresh machine without the cache can omit `--offline` **only after** verifying the same registration; accepted-history hashes still must match. A source-only clone is not sufficient to reproduce the original pinned local provenance without recovering those accepted inputs. A machine with 2026 archives but no original first-access marker stops for an access audit rather than silently creating a backdated marker; preserve `reports/holdout-access/<registration_id>.json` with an authorized backup when migrating the accepted cache. Do not fabricate history, receipts or access markers to bypass these checks.
+
+Generated tables/provenance remain in ignored `reports/holdout-2026-registered/`, `reports/holdout-2026-registered-replay/`, `reports/holdout-2026-verification.json` and `data/processed/holdout-2026-registered/`. The English results document and registration receipt/checksums are versioned; observations, ZIPs, numerical report artifacts and environments are not. The report JSON SHA-256 is `fa873f105064d8dab8aaf230200d87c503bd3c35dd2e8683b04e19533b40356c`.
+
+Before registration, the full **196-test** suite passed in 18.20 seconds using the same managed interpreter/locked packages, fresh host-owned pytest paths and warmed optional UI imports as described in the readiness record. No code changed afterward. All 222 protected original files, the M5 fingerprint and the registration manifest were checked again after real execution and replay. Gap/support audits identify January 1 as unsupported after five-date deletion, plus August 18 after ten-date deletion; no source block crosses the deletions. No claim of full/support equality is made for those sensitivities.

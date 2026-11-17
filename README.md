@@ -10,7 +10,7 @@ A reproducible study of **next UTC calendar-day ETH volatility** using five-minu
 
 The **2025 final test is now opened and evaluated**. The pre-access simplicity/uncertainty rule selected **HAR versus persistence**; an inconclusive tree-versus-HAR development comparison does not establish equivalence. On all 365 final dates HAR improves primary QLIKE under the frozen rule, and overall secondary volatility MAE also favors HAR. Results are limited to this historical market/year and locked adaptive procedure; they do not establish an optimal model or guaranteed future gains. See [M5 findings](docs/m5-results.md) and the [accepted frozen protocol](docs/final-test-protocol.md).
 
-**M6 local dashboard is implemented**, with passing automated UI/evidence tests. The original browser review is completed, as confirmed in the subsequent improvement request; its earlier pending status is superseded. The first improvement adds a fourth, training-only correlation view and a [finalized additional historical holdout protocol](docs/next-evaluation-protocol.md) for **2026-01-01 through 2026-10-31 UTC**, awaiting registration. No new evaluation data are opened, and the frozen research files/results remain unchanged. See [M6 checks](docs/m6-results.md) and [improvement findings](docs/improvement-1-results.md).
+**M6 local dashboard is implemented**, with passing automated UI/evidence tests. The original browser review is completed, as confirmed in the subsequent improvement request; its earlier pending status is superseded. The first improvement adds a fourth, training-only correlation view. The **2026-01-01 through 2026-10-31 additional historical holdout is registered and evaluated**, with 304 valid/common dates. HAR meets the frozen primary QLIKE criterion against persistence (difference -0.135542, 95% interval [-0.243094, -0.046098]) but has worse secondary volatility MAE. The ten-date influence interval crosses zero; HAR versus frozen EWMA is inconclusive. See [registered results and provenance](docs/2026-holdout-results.md), [M6 checks](docs/m6-results.md) and [improvement findings](docs/improvement-1-results.md). Original M5 files/results remain unchanged, and the dashboard keeps its frozen 2025 headline.
 
 ## Local dashboard
 
@@ -99,9 +99,10 @@ This is historical research with a local interactive application reading saved p
 - [M5 final results](docs/m5-results.md): primary effect/interval, secondary MAE, complete coverage, descriptive stability, offline verification and application scope.
 - [M6 dashboard](docs/m6-results.md): original three read-only views, optional environment, artifact integrity and review history.
 - [First improvement](docs/improvement-1-results.md): training-only HAR correlations, sample/exclusions, offline tests and commands.
-- [Next evaluation protocol](docs/next-evaluation-protocol.md): finalized 304-date additional historical holdout with unchanged M5 primary criterion; no new-period data accessed.
-- [Registration procedure](docs/next-evaluation-registration.md) and [configuration](configs/next-evaluation.toml): exact future preflight, snapshot/hash, timestamped registration and access-gate steps; not executed yet.
-- [Separate holdout runner](docs/holdout-runner.md): implemented receipt-gated real mode, offline synthetic replay, full/support metrics, influence diagnostics, package inventory and verification. Real 2026 remains unopened.
+- [Additional holdout protocol](docs/next-evaluation-protocol.md): frozen 304-date design with unchanged M5 primary criterion; pre-access wording is preserved as registration evidence.
+- [Registration procedure](docs/next-evaluation-registration.md) and [configuration](configs/next-evaluation.toml): frozen preflight, snapshot/hash, timestamped registration and access-gate steps, executed on 2026-11-17.
+- [Separate holdout runner](docs/holdout-runner.md): receipt-gated execution, full/support metrics, influence diagnostics and the historical readiness record.
+- [Registered 2026 results](docs/2026-holdout-results.md): actual private registration/receipt, coverage, primary and secondary findings, sensitivities, M5 integrity and cached replay.
 
 ## Locked 2025 final evidence
 
@@ -227,4 +228,4 @@ The tested environment uses **CPython 3.12.12** and `uv.lock`. Managed Python, `
 
 ## Next step
 
-The **2026-01-01–2026-10-31 historical-holdout runner is implemented and verified**, with a review-only package and offline synthetic replay. Review it, then follow the [registration procedure](docs/next-evaluation-registration.md) in a later approved task before opening that period. No real 2026 observations or performance are accessed. Registration, commit, push and actual evaluation remain pending. Ablation, cumulative-error diagnostics, position-sizing simulation and hosting remain separate. See [runner evidence](docs/holdout-runner.md) and the [roadmap](docs/roadmap.md).
+The registered **2026-01-01–2026-10-31 historical holdout is complete**. Review its [QLIKE/MAE disagreement and influence sensitivity](docs/2026-holdout-results.md) before choosing a later improvement; this period is now opened and cannot be reused as unseen evaluation. Ablation, cumulative-error diagnostics, position-sizing simulation, dashboard extensions and hosting remain separate tasks. No model/settings change is made from these results. See the [roadmap](docs/roadmap.md).

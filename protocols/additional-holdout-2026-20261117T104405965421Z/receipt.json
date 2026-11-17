@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "lidonmiguel/eth-volatility-lab",
+  "release_id": 448484816,
+  "registration_commit": "eaf54bce09f56f55ef10e90189821be5114159b6",
+  "registration_id": "additional-holdout-2026-20261117T104405965421Z",
+  "manifest_sha256": "0a4e3d5a53e424167e85fd7610f54fc28bd461a0a27893859730f26b92f1ac8b",
+  "bundle_sha256": "08b219ef95ac8690b7e8d2d279613003b3d9071b7ab2b33c7e2d320287280984",
+  "asset_id": 758654199,
+  "published_at_utc": "2026-11-17T10:44:53+00:00",
+  "registered_at_utc": "2026-11-17T10:44:53+00:00",
+  "release_url": "https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z"
+}
