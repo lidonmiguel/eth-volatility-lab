@@ -1,6 +1,6 @@
 # Experimental methodology
 
-Status: **M1-M5 implemented, 2026-11-05**. This replaces the scaffold's rolling-next-24-hours wording with a fixed **next UTC calendar-day** forecast. Acquisition, quality checks, persistence, training exploration, EWMA, monthly variance-level HAR, one training-selected histogram boosting model and the locked 2025 final evaluation are implemented. The application remains pending. Dates, thresholds, grids and schedules below were frozen before final access, not chosen from final results.
+Status: **M1-M6 implemented, 2026-11-05**. This replaces the scaffold's rolling-next-24-hours wording with a fixed **next UTC calendar-day** forecast. Acquisition, quality checks, persistence, training exploration, EWMA, monthly variance-level HAR, one training-selected histogram boosting model, the locked 2025 final evaluation and local saved-evidence application are implemented. Dates, thresholds, grids and schedules below were frozen before final access, not chosen from final results. The subsequent training-only correlation view does not change the model or these original contracts; [the next evaluation protocol](next-evaluation-protocol.md) is finalized for the additional 2026-01-01–2026-10-31 historical holdout, awaiting registration with that period's data unopened.
 
 ## 1. Target and UTC convention
 

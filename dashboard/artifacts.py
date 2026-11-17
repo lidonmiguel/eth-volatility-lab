@@ -26,6 +26,9 @@ TABLES = {
     "development": ["common_metrics", "paired_differences", "paired_block_intervals"],
 }
 DOCS = {
+    "next-protocol": ("Additional historical holdout protocol (finalized)", "docs/next-evaluation-protocol.md"),
+    "next-registration": ("Historical holdout registration steps", "docs/next-evaluation-registration.md"),
+    "improvement-1": ("Training correlations and next protocol", "docs/improvement-1-results.md"),
     "m5-results": ("M5 final results", "docs/m5-results.md"),
     "final-protocol": ("Accepted final-test protocol", "docs/final-test-protocol.md"),
     "methodology": ("Experimental methodology", "docs/methodology.md"),

@@ -10,7 +10,7 @@ A reproducible study of **next UTC calendar-day ETH volatility** using five-minu
 
 The **2025 final test is now opened and evaluated**. The pre-access simplicity/uncertainty rule selected **HAR versus persistence**; an inconclusive tree-versus-HAR development comparison does not establish equivalence. On all 365 final dates HAR improves primary QLIKE under the frozen rule, and overall secondary volatility MAE also favors HAR. Results are limited to this historical market/year and locked adaptive procedure; they do not establish an optimal model or guaranteed future gains. See [M5 findings](docs/m5-results.md) and the [accepted frozen protocol](docs/final-test-protocol.md).
 
-**M6 local dashboard is implemented**, with three read-only views and passing automated UI/evidence tests. Interactive browser acceptance and the requested screenshot remain pending because Computer Use stopped under its browser-URL policy. The frozen research files and results remain unchanged. See [M6 checks and remaining acceptance](docs/m6-results.md).
+**M6 local dashboard is implemented**, with passing automated UI/evidence tests. The original browser review is completed, as confirmed in the subsequent improvement request; its earlier pending status is superseded. The first improvement adds a fourth, training-only correlation view and a [finalized additional historical holdout protocol](docs/next-evaluation-protocol.md) for **2026-01-01 through 2026-10-31 UTC**, awaiting registration. No new evaluation data are opened, and the frozen research files/results remain unchanged. See [M6 checks](docs/m6-results.md) and [improvement findings](docs/improvement-1-results.md).
 
 ## Local dashboard
 
@@ -20,9 +20,19 @@ From the repository root, after the [one-time optional installation](dashboard/R
 .\.python\cpython-3.12.12-windows-x86_64-none\python.exe dashboard/run.py
 ```
 
-Open **http://127.0.0.1:8501**. The three views are **Final evaluation**, **Forecast explorer**, and **Methodology & provenance**. The final view always shows the frozen 365-date result. Explorer date/day controls and saved Q3/extreme-day examples are descriptive; the app does not train, acquire market data, edit evidence or produce trading signals. Repository documentation opens locally inside the app. Missing evidence shows the exact external reproduction command.
+Open **http://127.0.0.1:8501**. The four views are **Final evaluation**, **Forecast explorer**, **Training correlations**, and **Methodology & provenance**. The final view always shows the frozen 365-date result. Explorer date/day controls and saved Q3/extreme-day examples are descriptive; the app does not train, acquire market data, edit evidence or produce trading signals. Repository documentation opens locally inside the app. Missing evidence shows the exact external reproduction command.
 
-`dashboard/pyproject.toml` has an optional `app` extra and its own lock/environment, preserving the original M5 root lock and code fingerprint. The complete suite now contains **145 tests**, including reconstruction checks. [Launch/install details](dashboard/README.md) · [M6 verification record](docs/m6-results.md).
+Generate the optional correlation view from the accepted local M1 daily data, using the research interpreter/package setup below:
+
+```powershell
+& $projectPython scripts/build_training_correlations.py --source-run m1-development --run-id har-training-correlations
+```
+
+Both correlation matrices use the same **740 complete 2020–2022 target rows**, with **356 excluded dates**. Pearson/Spearman input-pair maxima are the 1-day/7-day components (**0.581743 / 0.766115**); the strongest target association is the 1-day component (**0.613884 / 0.679561**). Nested-window association does not establish incremental forecast value. This view reads its own local artifact and can open independently of M4/M5 reports. [Source setup and repeat commands](docs/reproduction.md#first-improvement-training-correlations-and-next-protocol).
+
+The saved eligibility audit verifies **9 invalid-target-only + 341 history-only + 6 both = 356** exclusions. The dashboard explains these categories and annual coverage; the 23 excluded dates in 2022 reflect December-2021 history, not invalid 2022 targets. The sample and correlation values are unchanged.
+
+`dashboard/pyproject.toml` has an optional `app` extra and its own lock/environment, preserving the original M5 root lock and code fingerprint. The complete suite now passes **196 tests**, including reconstruction, correlation/exclusion and holdout-runner guards. [Launch/install details](dashboard/README.md) · [M6 verification record](docs/m6-results.md).
 
 ## Clean checkout: setup, tests and dashboard evidence
 
@@ -56,7 +66,7 @@ The reconstruction downloads/checks **74 archives** listed in `configs/source-ch
 
 For an existing accepted archive cache, add `--offline`; `--cache-root PATH` can read a shared local cache. Existing report directories are never overwritten: choose fresh `--development-run` / `--final-run` values and set `ETH_VOLATILITY_DEVELOPMENT_RUN` / `ETH_VOLATILITY_FINAL_RUN` to view them. This portable reconstruction is separate from the stricter original M5 archival replay, which still requires its historical metadata. [Full reconstruction contract and commands](docs/reproduction.md#portable-reconstruction-from-a-clean-checkout).
 
-Verified in an independent clean checkout with newly created research/dashboard environments: **130 passed, 15 skipped** before optional installation; **131 passed, 14 skipped** with the optional environment but no reports; **145 passed** after two accepted offline reconstructions. To run the complete suite after reconstruction and optional installation, prepend the dashboard packages:
+At publication, before the correlation improvement, verification in an independent clean checkout with newly created research/dashboard environments gave **130 passed, 15 skipped** before optional installation; **131 passed, 14 skipped** with the optional environment but no reports; **145 passed** after two accepted offline reconstructions. These historical counts remain in the publication record; the current 196-test suite also covers correlation/exclusion and runner/registration guards. To run the suite after reconstruction and optional installation, prepend the dashboard packages:
 
 ```powershell
 $env:PYTHONPATH = (Join-Path (Get-Location) 'dashboard/.venv/Lib/site-packages') + ';' + $env:PYTHONPATH
@@ -87,7 +97,11 @@ This is historical research with a local interactive application reading saved p
 - [M4 findings](docs/m4-results.md): training-only 12-configuration search, four-model comparison, bias/error/influence diagnostics and proposed candidate.
 - [Accepted final-test protocol](docs/final-test-protocol.md): exact 2025 dates, frozen settings, primary contrast, exclusions, uncertainty and no-retuning rule, with immutable pre-access snapshots.
 - [M5 final results](docs/m5-results.md): primary effect/interval, secondary MAE, complete coverage, descriptive stability, offline verification and application scope.
-- [M6 dashboard](docs/m6-results.md): three read-only views, optional environment, artifact integrity, automated/offline checks and pending browser screenshot.
+- [M6 dashboard](docs/m6-results.md): original three read-only views, optional environment, artifact integrity and review history.
+- [First improvement](docs/improvement-1-results.md): training-only HAR correlations, sample/exclusions, offline tests and commands.
+- [Next evaluation protocol](docs/next-evaluation-protocol.md): finalized 304-date additional historical holdout with unchanged M5 primary criterion; no new-period data accessed.
+- [Registration procedure](docs/next-evaluation-registration.md) and [configuration](configs/next-evaluation.toml): exact future preflight, snapshot/hash, timestamped registration and access-gate steps; not executed yet.
+- [Separate holdout runner](docs/holdout-runner.md): implemented receipt-gated real mode, offline synthetic replay, full/support metrics, influence diagnostics, package inventory and verification. Real 2026 remains unopened.
 
 ## Locked 2025 final evidence
 
@@ -146,7 +160,7 @@ uv sync --locked
 .\.venv\Scripts\python.exe -m eth_volatility_lab --mode development --run-id development
 ```
 
-Choose new run IDs when repeating; existing outputs are preserved. Add `--offline` to reuse verified cached inputs without network access. Development expansion requires a passed pilot matching the current code/configuration. The suite contains the original 125 research tests, five reconstruction tests and fifteen optional dashboard tests. On this machine the `.venv` launcher is now blocked by Windows Application Control; the permitted same-version managed interpreter and exact locked-package path are used in the M5 commands below. The earlier commands describe the original milestone entry points; substitute `& $projectPython` after the M5 interpreter setup when needed.
+Choose new run IDs when repeating; existing outputs are preserved. Add `--offline` to reuse verified cached inputs without network access. Development expansion requires a passed pilot matching the current code/configuration. The suite contains the original 125 research tests, five reconstruction tests, fifteen optional dashboard tests, seventeen correlation/exclusion contracts and 34 holdout-runner/registration tests. On this machine the `.venv` launcher is blocked; use the permitted same-version managed interpreter and locked-package path below. Substitute `& $projectPython` for the earlier milestone entry points when needed.
 
 ## Run M2 from accepted M1 artifacts
 
@@ -213,4 +227,4 @@ The tested environment uses **CPython 3.12.12** and `uv.lock`. Managed Python, `
 
 ## Next step
 
-Complete **M6 browser acceptance and the main-view screenshot** in a permitted browser session. The app and automated checks are delivered; visual verification remains blocked by the Computer Use browser-URL policy. Preserve the frozen result while checking date controls, charts and layout. Public hosting remains a separate task subject to the recorded data-use review. See the [roadmap](docs/roadmap.md).
+The **2026-01-01–2026-10-31 historical-holdout runner is implemented and verified**, with a review-only package and offline synthetic replay. Review it, then follow the [registration procedure](docs/next-evaluation-registration.md) in a later approved task before opening that period. No real 2026 observations or performance are accessed. Registration, commit, push and actual evaluation remain pending. Ablation, cumulative-error diagnostics, position-sizing simulation and hosting remain separate. See [runner evidence](docs/holdout-runner.md) and the [roadmap](docs/roadmap.md).

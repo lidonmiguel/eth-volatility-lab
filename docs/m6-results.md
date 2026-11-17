@@ -1,6 +1,6 @@
 # M6: Local read-only portfolio dashboard
 
-Implemented **2026-11-05**. The dashboard reads accepted M4/M5 reports and forecasts; it does not train models, acquire market data, change results or produce trading signals. **Automated validation passes; interactive browser verification and the requested screenshot remain pending because Computer Use stopped under its browser-URL policy.** No new Git operations, commit or push are part of this milestone beyond the initial read-only status inspection.
+Implemented **2026-11-05**. The dashboard reads accepted M4/M5 reports and forecasts; it does not train models, acquire market data, change results or produce trading signals. **Automated validation passes; the original browser review is completed, as confirmed by the owner in the subsequent improvement request.** The earlier pending status is superseded. This document retains the original M6 automated test counts; [publication checks](publication-check.md) and [the first improvement](improvement-1-results.md) record later verification. No commit or push is included in the first improvement.
 
 ## Delivered views
 
@@ -39,9 +39,9 @@ The reader additionally checks exact frozen protocol/model SHA-256 values and ve
 
 ## Missing or changed artifacts
 
-The default evidence roots are `reports/m5-final/` and `reports/m4-validation-reviewed/`. Missing files show their exact repository-relative path and a copyable PowerShell reproduction sequence, run **outside** the app. M5 commands reuse the original protocol and verified cache with a fresh output run ID; no new freeze is proposed. M4 commands repeat the documented training-only selection and validation under fresh IDs. The corresponding `ETH_VOLATILITY_FINAL_RUN` / `ETH_VOLATILITY_DEVELOPMENT_RUN` setting selects the externally rebuilt run. The digest contract must still match accepted numerical evidence.
+The original default evidence roots are `reports/m5-final/` and `reports/m4-validation-reviewed/`. Missing files show their exact repository-relative path and a copyable PowerShell reproduction sequence, run **outside** the app. The publication helper `scripts/rebuild_dashboard_artifacts.py` now reconstructs both numerical artifacts from pinned sources and frozen settings with fresh IDs; it requires no new freeze or original ignored run metadata. The corresponding `ETH_VOLATILITY_FINAL_RUN` / `ETH_VOLATILITY_DEVELOPMENT_RUN` setting selects the externally rebuilt run. The digest contract must still match accepted numerical evidence.
 
-Integrity failures stop the display instead of showing stale/fabricated fallback values. Missing versioned protocol files must be restored from the repository. Reconstruction still needs the original accepted research metadata/cache described in [reproduction](reproduction.md); this viewer cannot turn the already-opened final year into a fresh holdout. There are no data upload/editing, training, download or execution controls in the app.
+Integrity failures stop the display instead of showing stale/fabricated fallback values. Missing versioned protocol files must be restored from the repository. The stricter historical replay still needs original run metadata; the portable helper uses pinned raw sources. Neither can turn the already-opened final year into a fresh holdout. There are no data upload/editing, training, download or execution controls in the app. The later training-correlation view has its own independent local artifact and command, documented in [reproduction](reproduction.md).
 
 ## Launch and tests
 
@@ -83,10 +83,10 @@ The launched server's health endpoint and main HTML return **HTTP 200**, as do *
 
 Official [Streamlit app testing](https://docs.streamlit.io/develop/api-reference/app-testing), [date inputs](https://docs.streamlit.io/develop/api-reference/widgets/st.date_input), [Altair charts](https://docs.streamlit.io/develop/api-reference/charts/st.altair_chart) and [configuration](https://docs.streamlit.io/develop/api-reference/configuration/config.toml) documentation were checked **2026-11-05**.
 
-## Pending browser acceptance
+## Completed original browser review: status correction
 
-Native Chrome automation first timed out waiting for app access. The integrated browser host was unavailable. Computer Use then stopped with: **“could not determine the current browser URL on Windows with enough confidence to enforce policy.”** No further browser/computer input was attempted after that stop.
+The first automated browser attempt was blocked by a browser-URL policy check, which explains the original pending entry. The owner subsequently confirmed that the original dashboard review was completed. This supersedes the current-status blocker; it does not change or backdate the original automated-check record.
 
-The requested **interactive browser check and main-view screenshot are therefore not delivered**. Open the local URL in Chrome and complete a new permitted browser session to verify the rendered layout/date controls/charts and capture it. Automated tests have verified those controls' values and outputs, but do not replace visual browser acceptance. No screenshot or visual-QA result is invented.
+No new native-browser review or screenshot is claimed by the first improvement. Its new correlation view is verified separately through offline Streamlit rendering, saved matrices, chart specifications and alignment tests. No screenshot file is linked here because one is not present in the repository; the review completion is recorded from the owner's update rather than invented browser actions.
 
-The remaining milestone work is this browser acceptance/capture, followed by any issues it reveals. Public publication remains a separate, unexecuted task conditional on dataset/display rights; no hosting or Git change was performed.
+Original browser acceptance is no longer the next milestone. The owner selected the additional 2026-01-01–2026-10-31 historical holdout; its separate runner is verified as of 2026-11-17 and awaits review/registration, not another design choice. Hosting remains separate and subject to dataset/display rights.

@@ -1,6 +1,6 @@
 # Local portfolio dashboard
 
-Read-only Streamlit views over the accepted M4/M5 artifacts. No pipeline, model fitting, acquisition or trading code is imported by the application.
+Read-only Streamlit views over the accepted M4/M5 artifacts and a separate training-only correlation artifact. No pipeline, model fitting, acquisition or trading code is imported by the application.
 
 The separate optional environment preserves the frozen root `pyproject.toml`, `uv.lock` and M5 code fingerprint. Research NumPy/pandas/PyArrow versions are reused; Streamlit 1.66.1 and Altair 6.3.0 are locked here. The optional extra must be selected explicitly.
 
@@ -34,4 +34,16 @@ This creates the two default report directories from the accepted source archive
 
 Documentation links open an allowlisted local document reader. No remote images, remote data feeds, uploads, data editing or training buttons are included. Memory caching invalidates on artifact changes and does not persist evidence to disk. Frozen results and protocol snapshots remain untouched.
 
-For tests and actual verification results, see [M6 results](../docs/m6-results.md) and [reproduction](../docs/reproduction.md). The native browser's policy stopped interactive verification, so the requested manual browser check/screenshot remains pending; automated UI and offline checks pass. This is a local research viewer. Public hosting is a separate task subject to the recorded dataset/display conditions.
+## Training correlations
+
+After the root research setup and an accepted local M1 development run:
+
+```powershell
+& $projectPython scripts/build_training_correlations.py --source-run m1-development --run-id har-training-correlations
+```
+
+Open **Training correlations**. It independently reads `reports/har-training-correlations/`, so the new view does not require M4/M5 report artifacts. The two matrices use the same complete 2020–2022 target rows and explicitly label next-day RV as the target. Saved report/sample/eligibility checksums and matrix/count/date alignment are validated on load. The app neither constructs HAR features nor writes this artifact; the external generator reuses the original research feature function.
+
+Existing run directories are preserved. For a repeat, choose a fresh `--run-id`, then set `ETH_VOLATILITY_CORRELATION_RUN` to that ID before launch. Missing/corrupt evidence shows the exact external generation command and no substitute matrices. No validation, 2025 or new-period outcomes enter this view. See [source/reproduction instructions](../docs/reproduction.md#first-improvement-training-correlations-and-next-protocol).
+
+For tests and actual verification results, see [M6 results](../docs/m6-results.md), [first improvement](../docs/improvement-1-results.md) and [reproduction](../docs/reproduction.md). The original browser review is completed as confirmed in the improvement request, superseding its earlier pending status. Automated offline checks cover the new view separately. This is a local research viewer. Public hosting remains subject to the recorded dataset/display conditions.

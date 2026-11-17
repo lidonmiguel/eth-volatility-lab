@@ -6,6 +6,23 @@ import pandas as pd
 COLORS = ["#243b53", "#13766b", "#c87938"]
 
 
+def correlation_chart(matrix, labels):
+    """Use the saved four-variable matrix; do not calculate a filtered correlation."""
+    rows = [dict(left=labels[left], right=labels[right], correlation=float(matrix.loc[left, right]))
+            for left in matrix.index for right in matrix.columns]
+    order = [labels[column] for column in matrix.columns]
+    base = alt.Chart(pd.DataFrame(rows)).encode(
+        x=alt.X("right:N", title=None, sort=order, axis=alt.Axis(labelAngle=-30, labelLimit=180)),
+        y=alt.Y("left:N", title=None, sort=order, axis=alt.Axis(labelLimit=180)),
+        tooltip=[alt.Tooltip("left:N", title="Variable"), alt.Tooltip("right:N", title="Variable"),
+                 alt.Tooltip("correlation:Q", title="Correlation", format=".6f")])
+    cells = base.mark_rect(stroke="white", strokeWidth=2).encode(
+        color=alt.Color("correlation:Q", title="Correlation", scale=alt.Scale(domain=[-1, 1], scheme="blueorange", reverse=True)))
+    text = base.mark_text(fontSize=13).encode(text=alt.Text("correlation:Q", format=".3f"),
+        color=alt.condition("abs(datum.correlation) > 0.65", alt.value("white"), alt.value("#243b53")))
+    return alt.layer(cells, text).properties(height=285).configure_view(stroke=None)
+
+
 def interval_chart(interval, margin):
     data = pd.DataFrame([dict(low=interval["ci_low"], high=interval["ci_high"], estimate=interval["full_mean"], y=0)])
     axis = alt.Axis(title="HAR minus persistence · QLIKE", format=".2f", grid=True, tickCount=6)

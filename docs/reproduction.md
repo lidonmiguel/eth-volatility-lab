@@ -297,4 +297,82 @@ $env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'
 
 The accepted run passes **140 tests in 8.54 seconds**, including the original 125 and fifteen evidence/UI tests. The three views are rendered by Streamlit `AppTest`, with range/day/Q3/extreme controls, local documentation deep links, primary values/units/intervals, missing/corrupt evidence and rejection of unsafe paths checked. A test forbids external connections/DNS while allowing Windows asyncio's local loopback pair. The launched server's health/HTML and 60 bundled local assets return HTTP 200. All 222 protected research/results files retain their hashes; [verification record](../reports/m6-verification.json) and [JUnit](../reports/m6-tests.xml) are local ignored artifacts.
 
-**Browser acceptance remains pending.** Native Chrome access timed out, the integrated browser host was unavailable, and Computer Use stopped because it could not determine the current Windows browser URL confidently enough to enforce policy. No browser input followed that stop. Automated control/chart-spec tests and server smoke checks do not replace a rendered browser review. No main-view screenshot is supplied. Open the local URL in a permitted browser session to finish that acceptance step. See [M6 results](m6-results.md) and [dashboard setup](../dashboard/README.md).
+**Original browser review completed:** the owner confirmed completion in the first improvement request, superseding the initial automation-blocked pending status. Historical M6/publication counts above are retained. Automated rendering of the new training-correlation view is recorded separately below; it is not presented as a new native-browser review or screenshot. See [M6 review history](m6-results.md) and [dashboard setup](../dashboard/README.md).
+
+## First improvement: training correlations and next protocol
+
+The [next evaluation protocol](next-evaluation-protocol.md) is **finalized but unregistered** for the **2026-01-01 through 2026-10-31 UTC additional historical holdout**, following the owner's confirmation of no forecast-performance inspection. It retains primary HAR/persistence and secondary HAR/EWMA (0.80), with the original M5 primary criterion. The separate runner/registration utility and synthetic tests were completed on **2026-11-17**. [Exact registration steps](next-evaluation-registration.md) specify approved clean-source freezing, the hash bundle and independent receipt. No new-period data access, real evaluation or actual registration command is run in this readiness task.
+
+The correlation generator runs entirely offline against an **accepted local M1 development snapshot**. It verifies the existing M5 code/protocol and M1 source checksums, then reads only daily RV/validity observations from December 2019 through **2022-12-31**, with scored/described target rows restricted to **2020-01-01 through 2022-12-31**. December is warm-up only. Hash verification may cover the existing development source files through 2024; no validation outcomes are read into the analysis. It performs no model fit, search or acquisition and leaves all existing results unchanged.
+
+From the repository root, use the locked research environment:
+
+```powershell
+$projectPython = Join-Path (Get-Location) '.python/cpython-3.12.12-windows-x86_64-none/python.exe'
+$env:PYTHONPATH = (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'src')
+& $projectPython scripts/build_training_correlations.py --source-run m1-development --run-id har-training-correlations
+```
+
+If an accepted M1 run is absent in a source-only checkout, first follow the root locked setup and run the original M1 pilot/development commands using fresh IDs:
+
+```powershell
+& $projectPython -m eth_volatility_lab --mode pilot --run-id correlation-source-pilot
+& $projectPython -m eth_volatility_lab --mode development --run-id correlation-source-development
+& $projectPython scripts/build_training_correlations.py --source-run correlation-source-development --run-id har-training-correlations
+```
+
+Those separate M1 commands acquire **development data only, ending 2024**, if absent; they do not access a new evaluation period. Use `--offline` on those M1 commands when the required verified cache/terms are already present. A newly reconstructed M1 snapshot is a new provenance record, not historical M5 run metadata. The correlation command always consumes saved local data and itself has no download mode. Portable M4/M5-only reconstruction does not produce the M1 processed daily table, so it is not a substitute for this prerequisite.
+
+Outputs, all ignored by Git, are:
+
+- `reports/har-training-correlations/sample.parquet`: the same complete four-variable rows for both methods, with target/cutoff/feature/label-end timestamps.
+- `eligibility.parquet`: all 1,096 training target dates, included flags and explicit exclusion reasons, including calendar gaps.
+- `report.json` / `report.sha256`: scope/provenance, sample counts/dates, two four-variable matrices, computed strongest associations and table hashes.
+
+Pearson is computed in variance levels; Spearman is Pearson on each column's average ranks, retaining ties and valid zeros. No pairwise deletion, imputation, sample-specific normalization, feature selection or inferential p-values are used. Both matrices are recomputed from the same saved complete sample during read validation. The accepted artifact has **740 included / 356 excluded** dates; 15 invalid targets and 347 incomplete origins overlap on six dates.
+
+The dashboard additionally derives mutually exclusive exclusion counts directly from that same saved ledger: **9 target-only + 341 history-only + 6 both = 356**. Its annual table shows **149, 184 and 23** exclusions for 2020/2021/2022. January 1–23, 2022 are excluded because the invalid December 24, 2021 day remains in their prior-30-day windows; no 2022 target is invalid. The saved daily-quality/bar-issue records establish missing bars on 14 invalid days and invalid close timestamps on seven days, with six overlapping. The independent quality-window test verifies all original eligibility flags without changing the artifacts or sample. See [the exclusion audit](improvement-1-results.md#verified-exclusion-audit-no-sample-change).
+
+For an independent repeat, never overwrite the first run:
+
+```powershell
+& $projectPython scripts/build_training_correlations.py --source-run m1-development --run-id har-training-correlations-replay
+$env:ETH_VOLATILITY_CORRELATION_RUN = 'har-training-correlations-replay'
+& $projectPython dashboard/run.py
+```
+
+Without an override the new view uses `har-training-correlations`. Existing views keep their original accepted run defaults. Select **Training correlations** or open `http://127.0.0.1:8501/?view=correlations`. Source-run names may be overridden explicitly; saved metadata records the actual run/hash. Report directories are never overwritten. A missing-artifact message includes a command for a separate rebuilt run and its matching environment variable; if that ID already exists, select another fresh ID.
+
+Run the relevant contracts, or the complete suite:
+
+```powershell
+$env:PYTHONPATH = (Join-Path (Get-Location) 'dashboard/.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'dashboard') + ';' + (Join-Path (Get-Location) 'src')
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'
+& $projectPython -m pytest -q tests/test_correlations.py tests/test_dashboard.py tests/test_har.py tests/test_m5.py
+& $projectPython -m pytest -q --junitxml=reports/improvement-1-tests-new.xml
+```
+
+New synthetic fixtures exercise dates, gaps, ties, next-day alignment and source-only missing-artifact rendering; optional saved-evidence checks compare against the real original HAR training rows. All empirical findings in [the improvement report](improvement-1-results.md) use the verified real artifact. No Git operations or registration/data-access commands are run by generation, tests or the application.
+
+## Separate 2026 historical-holdout runner: readiness only
+
+The separate runner is verified as of **2026-11-17**. Real 2026 remains unopened and registration/commit/push remain pending. [Runner contract and actual verification](holdout-runner.md) documents temporal alignment, full/support scores, influence/block rebuilding, package contents and limitations. [Registration instructions](next-evaluation-registration.md) give the exact future publication/receipt/real-execution commands; do not run real mode before registration.
+
+With the existing research interpreter/package path, perform a fully offline synthetic check and replay using fresh IDs:
+
+```powershell
+& $projectPython scripts/evaluate_2026_holdout.py --mode synthetic --run-id holdout-synthetic-new --offline
+& $projectPython scripts/evaluate_2026_holdout.py --mode synthetic --run-id holdout-synthetic-new-replay --replay-run holdout-synthetic-new --offline
+& $projectPython -m pytest -q tests/test_holdout_runner.py tests/test_har.py tests/test_quality.py tests/test_ewma.py tests/test_forecasts.py tests/test_comparison.py tests/test_acquisition.py tests/test_gates.py --junitxml=reports/holdout-runner-preflight-new.xml
+& $projectPython scripts/holdout_registration.py prepare --preflight reports/holdout-runner-preflight-new.xml --output .cache/holdout-registration-review-new
+```
+
+The last command creates a **review-only** candidate, never a registration, commit, push or release. It includes exact snapshots/digests and accepted pre-2026 history hashes, but no market observations. Executable edits after the preflight require new tests. A publishable candidate additionally requires `--for-registration` and clean approved committed source. A review candidate cannot unlock real mode, even with a locally fabricated receipt.
+
+Actual checks: **115 relevant tests passed**, and the **complete 196-test suite passed** using the same locked interpreter/packages under the host user with fresh scratch/cache paths. When alternating Windows users, use fresh project-local `--basetemp=.cache/pytest-own-new` and `-o cache_dir=.cache/pytest-cache-own-new` to avoid another user's scratch permissions. The initial native-import/UI cold-start delay was resolved without changing libraries or frozen M5 files. See the runner record for exact measurements and the benign pytest warning.
+
+The two saved synthetic runs reproduce **36 Parquet tables** exactly apart from actual execution timestamps. Full/support counts are 281/281 for the base fixture, 276/272 after five-date deletion and 271/262 after ten-date deletion; unsupported dates lie in short retained calendar runs. This is pipeline validation only. Full/support QLIKE and MAE are separate fields, not implicitly interchangeable scores.
+
+Real `--offline` forbids market downloads but still performs authenticated independent registration verification on GitHub. Fully network-free provenance cannot be established by a plain unsigned local receipt; only synthetic replay is fully offline here. No actual GitHub publication is exercised in this milestone; service evidence is mocked in tests, while real mode implements fail-closed server/tag/asset checks.

@@ -10,9 +10,11 @@ import streamlit as st
 
 from artifacts import (ArtifactError, DOCS, DEVELOPMENT_RUN, FINAL_RUN, PROTOCOL_ID, ROOT,
     artifact_key, inspect_day, load_evidence, read_document, window)
-from charts import forecast_chart, interval_chart
+from charts import correlation_chart, forecast_chart, interval_chart
+from correlations import (CORRELATION_RUN, LABELS, CorrelationArtifactError, correlation_key,
+    exclusion_tables, load_correlations, strongest)
 
-VIEWS = dict(final="Final evaluation", explorer="Forecast explorer", methodology="Methodology & provenance")
+VIEWS = dict(final="Final evaluation", explorer="Forecast explorer", correlations="Training correlations", methodology="Methodology & provenance")
 CASES = dict(all="Full year", q3="Q3 · higher HAR MAE", extreme="Extreme days · higher HAR MAE")
 
 st.set_page_config(page_title="ETH Volatility Lab", page_icon="◈", layout="wide", initial_sidebar_state="collapsed")
@@ -22,6 +24,69 @@ st.markdown("<style>" + (Path(__file__).parent / "style.css").read_text(encoding
 @st.cache_data(show_spinner=False)
 def cached_evidence(final_run, development_run, signature):
     return load_evidence(ROOT, final_run, development_run)
+
+
+@st.cache_data(show_spinner=False)
+def cached_correlations(run, signature):
+    return load_correlations(ROOT, run)
+
+
+def correlation_view(data):
+    st.markdown('<div class="eyebrow">2020–2022 training targets only · descriptive evidence</div>', unsafe_allow_html=True)
+    st.title("How much do HAR inputs overlap?")
+    st.markdown("The **1-day window is inside both longer windows**, and all seven daily observations in the "
+        "7-day mean also appear in the 30-day mean. These inputs share observations and describe related volatility history.")
+    report = data.report
+    left, middle, right = st.columns(3)
+    left.metric("Complete rows · both matrices", str(report["included_n"]))
+    middle.metric("Excluded target dates", str(report["excluded_n"]))
+    right.metric("Requested calendar dates", str(report["calendar_n"]))
+    st.caption(f"Included target dates: {report['first_included_target']} through {report['last_included_target']} UTC. "
+        f"Requested targets: {report['target_start']} through {report['target_end']}. Excluded dates remain gaps; no zero fill or pairwise deletion.")
+    st.markdown("Each row forecasts target day **D** at **D 00:00 UTC**, after D−1 completes. "
+        "The inputs use RV through D−1; **Next-day RV (target)** means RV[D], the following day relative to that last completed input day. "
+        "The target is known only after D ends. All four variables are variance levels in squared decimal-return units.")
+    columns = st.columns(2)
+    for column, method in zip(columns, ["pearson", "spearman"], strict=True):
+        matrix = data.matrix(method)
+        finding = strongest(matrix)
+        pair, target = finding["predictor_pair"], finding["target_association"]
+        with column:
+            st.subheader(method.title())
+            st.caption("Linear association in variance levels." if method == "pearson" else "Rank association with average ranks for ties.")
+            st.altair_chart(correlation_chart(matrix, LABELS), width="stretch", key=f"training-{method}")
+            st.markdown(f"**Strongest input pair:** {LABELS[pair[0]]} and {LABELS[pair[1]]}: **{pair[2]:+.6f}**.  \n"
+                f"**Strongest association with next-day RV:** {LABELS[target[0]]}: **{target[2]:+.6f}**.")
+            st.dataframe(matrix.rename(index=LABELS, columns=LABELS).style.format("{:.6f}"), width="stretch")
+    st.info("The windows overlap by construction. A high marginal correlation does not show that an input adds forecast value "
+        "after the other inputs are included. This view does not select features, fit an ablation or establish causality; "
+        "it uses no validation, 2025 or new-period outcomes.")
+    st.caption(f"Quality exclusions: {report['invalid_target_n']} invalid target days; "
+        f"{report['incomplete_origin_n']} dates without 30 complete prior days. Reasons can overlap; "
+        f"the union is {report['excluded_n']} excluded dates. No inferential p-values are reported for these dependent rows.")
+    st.subheader("Why were dates excluded?")
+    categories, annual = exclusion_tables(data.eligibility)
+    invalid_only, history_only, both = categories["Dates"].tolist()
+    st.markdown(f"**{invalid_only} invalid-target-only + {history_only} history-only + {both} both = {report['excluded_n']} excluded dates.** "
+        "An invalid target fails the existing requirement for 288 valid adjacent returns and the preceding close. "
+        "A history-only date may have a fully valid target, but an invalid day in its previous 30 calendar days prevents a complete HAR window. "
+        "Each invalid day can affect the following 30 origins; overlapping affected windows are counted once, not added repeatedly.")
+    st.dataframe(categories, hide_index=True, width="stretch")
+    st.dataframe(annual, hide_index=True, width="stretch")
+    for row in annual.to_dict("records"):
+        if row["Invalid targets"] == 0 and row["Excluded"] > 0:
+            st.caption(f"{row['Target year']}: {row['Excluded']} dates are excluded despite no invalid target days in that year; "
+                "the missing history carries over from the preceding year. This is an eligibility effect, not deletion of valid volatility observations.")
+    with st.expander("Excluded dates and artifact provenance"):
+        excluded = data.eligibility.loc[~data.eligibility["included"], ["target_date", "exclusion_reason"]].copy()
+        excluded["target_date"] = excluded["target_date"].dt.strftime("%Y-%m-%d")
+        st.dataframe(excluded, hide_index=True, width="stretch")
+        st.markdown(f"Saved source: `{report['source']['source_run']}`. Both methods use the same complete four-variable rows. "
+            "Existing HAR calendar construction and accepted M1 source checks are reused outside the viewer.")
+        st.code(report["source"]["daily_sha256"], language=None)
+        st.caption("Source daily-table SHA-256. Report and saved sample checksums are verified locally on load.")
+    st.markdown("[Findings and reproduction](?view=methodology&doc=improvement-1) · "
+        "[Additional historical holdout protocol · finalized, not registered](?view=methodology&doc=next-protocol)")
 
 
 def update_view():
@@ -208,20 +273,29 @@ if "view" not in st.session_state:
     st.session_state["view"] = initial if initial in VIEWS else "final"
 st.radio("View", list(VIEWS), format_func=VIEWS.get, key="view", horizontal=True, label_visibility="collapsed", on_change=update_view)
 try:
-    final_run = os.environ.get("ETH_VOLATILITY_FINAL_RUN", FINAL_RUN)
-    development_run = os.environ.get("ETH_VOLATILITY_DEVELOPMENT_RUN", DEVELOPMENT_RUN)
-    data = cached_evidence(final_run, development_run, artifact_key(ROOT, final_run, development_run))
+    if st.session_state["view"] == "correlations":
+        correlation_run = os.environ.get("ETH_VOLATILITY_CORRELATION_RUN", CORRELATION_RUN)
+        data = cached_correlations(correlation_run, correlation_key(ROOT, correlation_run))
+    else:
+        final_run = os.environ.get("ETH_VOLATILITY_FINAL_RUN", FINAL_RUN)
+        development_run = os.environ.get("ETH_VOLATILITY_DEVELOPMENT_RUN", DEVELOPMENT_RUN)
+        data = cached_evidence(final_run, development_run, artifact_key(ROOT, final_run, development_run))
 except (ArtifactError, ValueError) as error:
     st.error(str(error))
     if isinstance(error, ArtifactError):
-        st.markdown("Reproduce the missing or mismatched saved run **outside this app**, from the repository root, then restart the dashboard with the shown run setting:")
+        st.markdown("Reproduce the missing or mismatched saved run **outside this app**, from the repository root, then restart the dashboard with the shown run setting. Choose a fresh output ID if the shown rebuilt directory already exists:")
         st.code(error.command, language="powershell")
-        st.caption("The external reconstruction uses the original protocol and accepted source checksums; it downloads only missing inputs. Versioned protocol files must be restored from the repository if absent; do not create a new freeze after final access.")
+        if isinstance(error, CorrelationArtifactError):
+            st.caption("Correlation generation requires the accepted local M1 development snapshot. It reads only 2020–2022 targets and prior warm-up, performs no download or fit, and leaves M5 unchanged. See docs/reproduction.md for source setup.")
+        else:
+            st.caption("The external reconstruction uses the original protocol and accepted source checksums; it downloads only missing inputs. Versioned protocol files must be restored from the repository if absent; do not create a new freeze after final access.")
     st.stop()
 if st.session_state["view"] == "final":
     final_view(data)
 elif st.session_state["view"] == "explorer":
     explorer_view(data)
+elif st.session_state["view"] == "correlations":
+    correlation_view(data)
 else:
     methodology_view(data)
 st.markdown('<div class="footnote divider">ETH/USDT, not ETH/USD · UTC calendar days · Daily volatility in %, errors in percentage points · '

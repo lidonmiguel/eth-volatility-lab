@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: **M1-M5 completed; M6 implemented with automated validation, 2026-11-05**. M6's interactive browser acceptance/screenshot remain pending under a Computer Use policy block. The complete suite passes **140 tests** with the optional app environment. [M1](m1-results.md), [M2](m2-results.md), [M3](m3-results.md), [M4](m4-results.md), [M5](m5-results.md), [M6](m6-results.md) and [reproduction](reproduction.md) document evidence/commands. The accepted final protocol and results remain unchanged; 2025 cannot become an untouched tuning period again.
+Status: **M1-M6 implemented; first improvement and protocol finalization delivered, 2026-11-05**. The original dashboard browser review is completed as confirmed in the improvement request, superseding the previous pending status. The improvement adds a training-correlation view with an audited unchanged sample and a finalized additional historical-holdout protocol awaiting registration. [M1](m1-results.md), [M2](m2-results.md), [M3](m3-results.md), [M4](m4-results.md), [M5](m5-results.md), [M6](m6-results.md), [improvement findings](improvement-1-results.md) and [reproduction](reproduction.md) document evidence/commands. The accepted final protocol and results remain unchanged; 2025 cannot become an untouched tuning period again.
 
 Objective: one forecast per day of the next UTC calendar day's ETH/USDT realized variance, displayed as daily volatility percent. The [methodology](methodology.md) defines the experimental contract; [requirements](requirements.md) documents sources, access conditions, stack and estimates.
 
@@ -123,11 +123,29 @@ The implemented runner has only pilot and development modes, with explicit rejec
 
 **Acceptance criteria:** application/report agree; coverage and evaluation dates are visible; no synthetic numbers are presented as market results, trading signals or price-direction forecasts. Rebuild is documented from inputs/environment/configuration. Public display requires actual rights, not mere technical reachability.
 
-**Verification:** all 140 tests pass, including automated three-view rendering, matching metrics/intervals/units, range/day/preset controls, frozen annual headlines, local document links, corrupted/missing artifact states and external-network-blocked execution. Local health/HTML and 60 bundled static assets return HTTP 200. All 222 protected research/protocol/M4/M5 files and the original M5 fingerprint are unchanged. **Pending:** actual browser visual/date/chart verification and the main-view screenshot; Computer Use stopped because it could not verify the current Windows browser URL confidently. This is not represented as completed visual QA. See [M6 results](m6-results.md).
+**Original verification:** 140 tests passed, including automated three-view rendering, matching metrics/intervals/units, range/day/preset controls, frozen annual headlines, local document links, corrupted/missing artifact states and external-network-blocked execution. Local health/HTML and 60 bundled static assets returned HTTP 200. All 222 protected research/protocol/M4/M5 files and the original M5 fingerprint were unchanged. The initial browser automation block is historical; the owner subsequently confirmed the original review completed. The publication suite later reached 145 tests. See [M6 results](m6-results.md) and the separate new-view verification below.
+
+## Improvement 1: next protocol and training correlations
+
+**Purpose:** prepare an honest out-of-period replication and explain the overlap of existing HAR inputs without selecting new features.
+
+**Delivered:** [finalized next evaluation protocol](next-evaluation-protocol.md), awaiting registration for the owner-selected **2026-01-01 through 2026-10-31 UTC** additional historical holdout; primary HAR/persistence replication using the original M5 criterion; secondary HAR/frozen-EWMA (0.80); fixed timing/monthly refits, common eligibility, gap-aware bootstrap and absolute paired-loss influence ranking for excluding 5/10 dates descriptively. The owner confirms no forecast-performance inspection for this period; no prospective claim is made. [Configuration](../configs/next-evaluation.toml) and [exact registration steps](next-evaluation-registration.md) are saved. No new-period acquisition or execution occurs.
+
+**Outputs:** offline saved correlation generator, complete-row sample, full exclusion ledger, checksummed report, Pearson/Spearman matrices and fourth dashboard view. Both matrices use 740 identical 2020–2022 target rows; 356 of 1,096 calendar dates are excluded. Prior December-2019 observations provide warm-up only. Existing HAR features and quality/UTC rules are reused; M5 source/configuration/locks/protocol/results are preserved.
+
+**Exclusion audit:** the original ledger gives 9 invalid-target-only, 341 history-only and 6 overlapping exclusions. Annual excluded counts are 149/184/23; the 23 dates in 2022 are January 1–23, carrying the invalid December 24, 2021 observation in their 30-day windows. Independent daily-quality reconstruction matches every flag. No saved sample or correlation result is changed.
+
+**Dependencies:** accepted local M1 development snapshot and existing locked research/dashboard environments. No dependency installation, new model, feature selection or revised final-test claim is needed.
+
+**Meaningful tests:** hand-calculated feature/target values; invalid and absent calendar dates; post-training mutation invariance; target-day exclusion from predictors; identical complete cases with average-rank ties; saved sample/matrix/date/count/hash integrity; missing-artifact commands; offline rendering independent of M5 artifacts; equality with original HAR training rows.
+
+**Acceptance criteria:** same row set for all variables/methods; all target dates within 2020–2022; source availability no later than forecast origin; explicit sample/exclusion bounds; strongest pairs calculated from saved matrices; no causal/incremental-value claim; frozen M5 verifier passes and protected results remain unchanged. See [actual results and verification](improvement-1-results.md).
 
 ## Exact next implementation milestone
 
-Complete M6's **permitted interactive browser review and screenshot**, using the already-running local app. Verify rendered layout, date controls and charts without changing the frozen evidence. If needed, fix presentation only and repeat relevant UI checks. Public hosting, further research and any Git operation are separate tasks; no model reselection or final-year tuning belongs in this acceptance step.
+**Runner readiness delivered, 2026-11-17:** the separate runner/registration utility are implemented outside M5's source tree. 115 relevant tests and the full 196-test suite pass; offline synthetic replay reproduces 36 tables and ten monthly refits. Full/support metrics, gap ledgers, influence re-ranking/block reconstruction and receipt verification are implemented. The primary rule matches M5; no full/support equality requirement is added. All 222 protected original files remain unchanged. See [readiness evidence and limitations](holdout-runner.md).
+
+Review the implementation and review-only registration candidate. A later approved task can commit reviewed source, prepare a clean-source publishable package and follow [registration steps](next-evaluation-registration.md) to verify the independent receipt before new-period access. Registration, commit, push and actual 2026 evaluation remain pending. Ablation, cumulative-error diagnostics and position-sizing simulation remain later milestones.
 
 ## Genuine execution gates
 
