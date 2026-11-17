@@ -154,3 +154,8 @@ The registered historical evaluation and its read-only presentation are complete
 ## Genuine execution gates
 
 M1 resolved the local interpreter, source/anchor access and yearly quality/eligibility gates. Remaining limitations are explicit missing/invalid dates and historical availability/revision uncertainty. M6 retains a separate reuse/display gate for public presentation. If a later gate fails, record the concrete failure before changing design; never evade access restrictions, replace the market silently or promise ML outperformance.
+
+
+## Local auditability improvement
+
+The active root test harness isolates frozen registration tests from the real opened-period cache using synthetic hash-only fixtures. A separate standard-library audit verifies original snapshot bytes and distinguishes CRLF/LF checkout differences from actual source changes. README findings are organized around the research question and separately labeled 2025/2026 evidence. A compact aggregate summary and file-by-file publication inventory are prepared for owner review; subsequent owner authorization covers only commit/push to the existing private repository, without public sharing, licensing or model changes. [Actual checkout verification and limitations](auditability.md) - [Draft publication inventory](publication-inventory.md).

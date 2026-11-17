@@ -1,54 +1,36 @@
 # ETH Volatility Lab
 
-A reproducible study of **next UTC calendar-day ETH volatility** using five-minute price and volume data from one spot exchange.
+**Can next-day ETH volatility be forecast more accurately than simple recent-volatility baselines?**
 
-**Research question:** Can we forecast next-day ETH volatility more accurately than simple recent-volatility baselines?
+This reproducible study forecasts realized variance for the next UTC calendar day from Binance spot **ETH/USDT five-minute candles**. HAR uses the preceding 1, 7 and 30 calendar days, with monthly expanding refits. Displayed daily volatility is `100 * sqrt(variance)`; volatility MAE is measured in **percentage points**. ETH/USDT is not ETH/USD.
 
-## Current status
+## Findings and their limits
 
-**M1-M5 implemented and exercised, 2026-11-05.** The project has an isolated locked Python environment, checksum-verified Binance acquisition/cache, explicit schemas/UTC units, conservative quality checks, daily RV, persistence, training-only exploration, frozen EWMA, monthly expanding-window HAR, one training-selected histogram boosting model and the completed locked 2025 final evaluation. All empirical outputs use verified real data; synthetic data are confined to tests.
+Two separately frozen historical evaluations support HAR's primary QLIKE improvement over persistence under the original rule: both full and seven-day-block-supported mean differences below -0.01, with the primary 95% interval below zero. QLIKE is `log(h) + y/h`; negative scores are valid. Differences below are **HAR minus persistence**, so negative favors HAR.
 
-The **2025 final test is now opened and evaluated**. The pre-access simplicity/uncertainty rule selected **HAR versus persistence**; an inconclusive tree-versus-HAR development comparison does not establish equivalence. On all 365 final dates HAR improves primary QLIKE under the frozen rule, and overall secondary volatility MAE also favors HAR. Results are limited to this historical market/year and locked adaptive procedure; they do not establish an optimal model or guaranteed future gains. See [M5 findings](docs/m5-results.md) and the [accepted frozen protocol](docs/final-test-protocol.md).
+| Evaluation | Full / supported dates | QLIKE difference | Primary 95% interval | HAR / persistence volatility MAE (pp) | Tracked findings |
+| --- | ---: | ---: | --- | --- | --- |
+| 2025 final evaluation, Jan 1-Dec 31 | 365 / 365 | -0.125484 | [-0.181799, -0.076448] | 0.975247 / 1.056913 | [M5 report](docs/m5-results.md) |
+| Additional 2026 historical holdout, Jan 1-Oct 31 | 304 / 304 | -0.135542 | [-0.243094, -0.046098] | 0.811552 / 0.730129 | [2026 report](docs/2026-holdout-results.md) |
 
-**M6 local dashboard is implemented**, with passing automated UI/evidence tests. The original browser review is completed, as confirmed in the subsequent improvement request; its earlier pending status is superseded. The first improvement adds a fourth, training-only correlation view. The **2026-01-01 through 2026-10-31 additional historical holdout is registered and evaluated**, with 304 valid/common dates. HAR meets the frozen primary QLIKE criterion against persistence (difference -0.135542, 95% interval [-0.243094, -0.046098]) but has worse secondary volatility MAE. The ten-date influence interval crosses zero; HAR versus frozen EWMA is inconclusive. See [registered results and provenance](docs/2026-holdout-results.md), [M6 checks](docs/m6-results.md) and [improvement findings](docs/improvement-1-results.md). Original M5 files/results remain unchanged, and the dashboard keeps its frozen 2025 headline.
+**MAE varies by period:** HAR has lower annual MAE in 2025, but worse MAE in 2025 Q3/the fixed extreme subgroup and over January-October 2026. QLIKE success does not establish superiority on every metric or day.
 
-## Local dashboard
+The **2026 HAR-versus-frozen-EWMA comparison (lambda = 0.80) is inconclusive**: QLIKE difference -0.024263, exploratory 95% interval [-0.126851, +0.044853]. This does not establish equivalence. After excluding the ten most influential primary-loss dates, the HAR/persistence sensitivity interval includes zero: [-0.064412, +0.001392], on 294 full / 292 supported dates. All valid influential observations stay in the headline. Secondary comparisons and sensitivities are exploratory and unadjusted.
 
-From the repository root, after the [one-time optional installation](dashboard/README.md):
+These are historical results for one venue and pair, not prospective forecasts or trading recommendations. Both periods are now opened and cannot be reused as unseen tests. [Compact aggregate summary](docs/results-summary.json) ? [Methodology](docs/methodology.md) ? [Original M5 protocol](docs/final-test-protocol.md) ? [2026 protocol](docs/next-evaluation-protocol.md).
 
-```powershell
-.\.python\cpython-3.12.12-windows-x86_64-none\python.exe dashboard/run.py
-```
+## Verify the evidence without downloading market data
 
-Open **http://127.0.0.1:8501**. The five views are **2025 final evaluation**, **2026 historical holdout**, **Forecast explorer**, **Training correlations**, and **Methodology & provenance**. The default 2025 view always shows its frozen 365-date result; the separately labeled 2026 view shows the registered 304-date replication. Explorer date/day controls and saved Q3/extreme-day examples refer to 2025 and are descriptive. The app does not train, acquire market data, edit evidence or produce trading signals. Repository documentation opens locally inside the app. Missing evidence shows the exact external reproduction command.
-
-Open the additional holdout directly at **http://127.0.0.1:8501/?view=holdout**. It reads `reports/holdout-2026-registered/report.json` and four saved summary tables, verified against versioned numerical digests and the saved registration receipt. It loads independently of the M4/M5 report artifacts. For an identical registered replay, set `ETH_VOLATILITY_HOLDOUT_RUN` to its fresh run ID. See [artifact prerequisites and reproduction](docs/reproduction.md#2026-dashboard-view-saved-artifacts-and-verification); the app never runs recovery or evaluation commands itself.
-
-The **2026-01-01 through 2026-10-31 additional historical holdout** met the registered HAR-versus-persistence QLIKE criterion on **304 full / 304 bootstrap-supported dates**, with both paired means **-0.135542** and the seven-day 95% interval **[-0.243094, -0.046098]**. The frozen rule requires both means below -0.01 and the interval below zero. This is historical replication evidence, not prospective forecasting.
-
-- **HAR versus frozen EWMA (0.80): inconclusive**, difference -0.024263, 95% interval [-0.126851, +0.044853]; not evidence of equivalence.
-- **Persistence has lower secondary volatility MAE:** 0.730129 versus HAR 0.811552 percentage points.
-- **Ten-date influence sensitivity includes zero:** difference -0.013577, interval [-0.064412, +0.001392], with 294 full / 292 supported dates. These valid influential dates remain in the headline; sensitivity intervals are exploratory and unadjusted.
-
-[Full 2026 report](docs/2026-holdout-results.md) · [Reproduction guide](docs/reproduction.md#registered-january-october-2026-historical-holdout) · [Private registration](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z). The original M5 protocol/results and the registered release remain unchanged.
-
-Generate the optional correlation view from the accepted local M1 daily data, using the research interpreter/package setup below:
+Use a full clone with the original registration commit. The standard-library audit checks every registered snapshot byte, compares the original registration Git object and diagnoses the live checksum manifest separately:
 
 ```powershell
-& $projectPython scripts/build_training_correlations.py --source-run m1-development --run-id har-training-correlations
+$projectPython = Join-Path (Get-Location) '.python/cpython-3.12.12-windows-x86_64-none/python.exe'
+& $projectPython -m audit
 ```
 
-Both correlation matrices use the same **740 complete 2020–2022 target rows**, with **356 excluded dates**. Pearson/Spearman input-pair maxima are the 1-day/7-day components (**0.581743 / 0.766115**); the strongest target association is the 1-day component (**0.613884 / 0.679561**). Nested-window association does not establish incremental forecast value. This view reads its own local artifact and can open independently of M4/M5 reports. [Source setup and repeat commands](docs/reproduction.md#first-improvement-training-correlations-and-next-protocol).
+The registered checksum JSON uses CRLF; the historical pre-fix Git blob used LF. Their JSON values agree, but their byte hashes differ. This auditability commit preserves the original CRLF bytes for that specific live file in future clones. The audit never replaces the frozen hash with a normalized hash. [Exact checks, checkout states and limitations](docs/auditability.md).
 
-The saved eligibility audit verifies **9 invalid-target-only + 341 history-only + 6 both = 356** exclusions. The dashboard explains these categories and annual coverage; the 23 excluded dates in 2022 reflect December-2021 history, not invalid 2022 targets. The sample and correlation values are unchanged.
-
-`dashboard/pyproject.toml` has an optional `app` extra and its own lock/environment, preserving the original M5 root lock and code fingerprint. The 2026 presentation adds **13 passing tests in the real repository**; the full **209-test suite passes in an isolated fixture copy without the opened-period raw cache**. Frozen pre-access registration fixtures otherwise reject that cache by design; no guard is weakened. [Launch/install details](dashboard/README.md) · [Current verification and limitations](docs/2026-holdout-results.md#dashboard-publication-2026-11-17) · [Historical M6 record](docs/m6-results.md).
-
-## Clean checkout: setup, tests and dashboard evidence
-
-Market data, generated reports, caches and environments are intentionally absent from Git. Protocol/model specifications, their original checksums, source-archive checksum configuration and both dependency locks are versioned. `.gitattributes` preserves the exact bytes covered by the M5 fingerprints across checkouts.
-
-From a fresh clone on Windows PowerShell, with `uv` available:
+For a fresh Windows checkout with `uv`, create the locked research environment and run tests:
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
@@ -60,30 +42,35 @@ $env:PYTHONPATH = (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (
 $env:OMP_NUM_THREADS = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
 & $projectPython -m pytest -q
+& $projectPython -m audit
 ```
 
-The source-only checkout runs the synthetic research tests. Tests that compare the dashboard against saved empirical evidence are explicitly skipped until that evidence is rebuilt; no synthetic market results replace it. Installing the optional dashboard environment also enables its missing-artifact UI test.
+The active root test harness isolates the frozen registration tests from real caches and uses only synthetic hash fixtures. It leaves the original tests and real access guards unchanged. Source-only checkouts explicitly skip empirical checks when their local accepted artifacts are absent; they never substitute synthetic performance results. No data download or actual registration is performed by the tests or audit.
 
-Regenerate the dashboard's required local M4/M5 artifacts from the exact accepted source archives, using the already-frozen models and settings:
+The original 2026 registration is in the [existing private GitHub release](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z). Authorized reviewers can inspect its server metadata, resolved tag and bundle hashes. A later public copy would establish later availability, not a new pre-outcome timestamp. [File-by-file publication inventory and owner decisions](docs/publication-inventory.md). No public release or licensing decision is made here.
+
+## Reproduce numerical results and open the dashboard
+
+The tracked reports above are readable on GitHub. Paths such as `reports/m5-final/`, `reports/holdout-2026-registered/` and `data/processed/` refer to **local generated outputs**, deliberately absent from Git. Recover accepted data/provenance and regenerate results outside the viewer using the [exact reproduction guide](docs/reproduction.md). The registered 2026 runner additionally requires its verified receipt, pinned history and access provenance; a source-only clone is sufficient for snapshot verification, not complete empirical replay.
+
+For M4/M5 reconstruction after the locked setup:
 
 ```powershell
 & $projectPython scripts/rebuild_dashboard_artifacts.py
+```
+
+It verifies the accepted source checksums and frozen numerical evidence, refuses overwrites and creates local ignored outputs. Add `--offline` only with an accepted cache. It does not issue a new protocol freeze or retune models. [Portable reconstruction details](docs/reproduction.md#portable-reconstruction-from-a-clean-checkout).
+
+Install the separate optional dashboard environment and launch:
+
+```powershell
 uv sync --project dashboard --extra app --locked --python $projectPython
 & $projectPython dashboard/run.py
 ```
 
-The reconstruction downloads/checks **74 archives** listed in `configs/source-checksums.json`, applies the original quality rules and fixed models, and verifies every dashboard numerical digest against the accepted evidence. It creates `reports/m4-validation-reviewed/` and `reports/m5-final/` only when absent. It needs no ignored historical run metadata and does **not** issue a new freeze, retune models or claim a fresh holdout. Changed upstream archive bytes or numerical results cause a failure. All regenerated data/reports remain ignored by Git.
+Open **http://127.0.0.1:8501**. The five read-only views are **2025 final evaluation** (the unchanged default), **2026 historical holdout**, **Forecast explorer** (2025), **Training correlations** (2020-2022 only), and **Methodology & provenance**. The app never fits models, downloads data or produces trading signals. Missing artifacts show external reproduction commands. [Dashboard setup and five-file 2026 artifact contract](dashboard/README.md).
 
-For an existing accepted archive cache, add `--offline`; `--cache-root PATH` can read a shared local cache. Existing report directories are never overwritten: choose fresh `--development-run` / `--final-run` values and set `ETH_VOLATILITY_DEVELOPMENT_RUN` / `ETH_VOLATILITY_FINAL_RUN` to view them. This portable reconstruction is separate from the stricter original M5 archival replay, which still requires its historical metadata. [Full reconstruction contract and commands](docs/reproduction.md#portable-reconstruction-from-a-clean-checkout).
-
-At publication, before the correlation improvement, verification in an independent clean checkout with newly created research/dashboard environments gave **130 passed, 15 skipped** before optional installation; **131 passed, 14 skipped** with the optional environment but no reports; **145 passed** after two accepted offline reconstructions. These historical counts remain in the publication record; the current 196-test suite also covers correlation/exclusion and runner/registration guards. To run the suite after reconstruction and optional installation, prepend the dashboard packages:
-
-```powershell
-$env:PYTHONPATH = (Join-Path (Get-Location) 'dashboard/.venv/Lib/site-packages') + ';' + $env:PYTHONPATH
-& $projectPython -m pytest -q
-```
-
-See the [publication verification record](docs/publication-check.md) for exact checks and limitations, including the second reconstruction needed by the historical-repeat test.
+No existing dashboard screenshot was found in the local capture audit, so none is presented as a screenshot. Public screenshot/data-display rights and author/privacy choices remain for owner review. [Publication inventory](docs/publication-inventory.md).
 
 ## Recommended design
 
@@ -228,8 +215,10 @@ src/eth_volatility_lab/    Acquisition, quality, targets, baselines, HAR, tree, 
 configs/                  Development-only M1 and frozen M2-M5 configurations
 protocols/                Versionable timestamped M5 protocol/model specifications and hashes
 scripts/                  Local environment setup and optional pilot gap audit
+audit/                    Read-only registered-snapshot and Git-byte verification
 notebooks/                Future development-only exploration
 tests/                    Synthetic fixtures, temporal contracts and pipeline checks
+conftest.py               Active isolated paths for unchanged frozen registration tests
 data/                     Local data and derived tables; ignored by Git
 reports/                  Generated outputs; ignored by Git
 ```

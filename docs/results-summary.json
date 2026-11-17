@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "publication_status": "Draft for owner review; derived-output sharing terms and code licensing are not approved.",
+  "market": "Binance spot ETH/USDT",
+  "target": "Daily realized variance; unannualized volatility MAE in percentage points",
+  "qlike": "log(h) + y/h; lower is better; differences are HAR minus comparator",
+  "primary_criterion": "full mean < -0.01 AND seven-day supported mean < -0.01 AND available 95% interval upper bound < 0",
+  "periods": [
+    {
+      "label": "2025 final evaluation",
+      "dates": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "full_n": 365,
+      "supported_n": 365,
+      "primary_qlike_difference": -0.1254840158597332,
+      "supported_qlike_difference": -0.1254840158597332,
+      "primary_95_interval": [
+        -0.18179949674884874,
+        -0.07644793609685221
+      ],
+      "models": {
+        "har": {
+          "qlike": -5.611225738469585,
+          "volatility_mae_pp": 0.9752470761000925
+        },
+        "persistence": {
+          "qlike": -5.485741722609852,
+          "volatility_mae_pp": 1.0569129495352243
+        }
+      },
+      "tracked_report": "docs/m5-results.md"
+    },
+    {
+      "label": "2026 additional historical holdout",
+      "dates": [
+        "2026-01-01",
+        "2026-10-31"
+      ],
+      "full_n": 304,
+      "supported_n": 304,
+      "primary_qlike_difference": -0.13554191958527675,
+      "supported_qlike_difference": -0.13554191958527675,
+      "primary_95_interval": [
+        -0.24309372368764892,
+        -0.04609789677838633
+      ],
+      "models": {
+        "har": {
+          "qlike": -6.117896145609481,
+          "volatility_mae_pp": 0.8115520977123597
+        },
+        "persistence": {
+          "qlike": -5.982354226024205,
+          "volatility_mae_pp": 0.7301286908546522
+        }
+      },
+      "tracked_report": "docs/2026-holdout-results.md",
+      "secondary_har_minus_frozen_ewma": {
+        "lambda": 0.8,
+        "difference": -0.024263042988965023,
+        "95_interval": [
+          -0.1268512163041748,
+          0.0448530712776961
+        ],
+        "interpretation": "Inconclusive; not equivalence."
+      },
+      "exclude_ten_influential_dates": {
+        "full_n": 294,
+        "supported_n": 292,
+        "full_difference": -0.013577049665640066,
+        "supported_difference": -0.01808040640163438,
+        "95_interval": [
+          -0.0644119676471044,
+          0.0013915530684813393
+        ],
+        "interpretation": "Exploratory sensitivity interval includes zero."
+      }
+    }
+  ]
+}

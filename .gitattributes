@@ -6,4 +6,6 @@
 /uv.lock -text
 /src/eth_volatility_lab/*.py -text
 /configs/*.toml -text
+# This registered checksum manifest was frozen with CRLF bytes. Preserve only it.
+/configs/source-checksums.json -text whitespace=cr-at-eol
 /protocols/** -text whitespace=cr-at-eol

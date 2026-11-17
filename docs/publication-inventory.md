@@ -1,0 +1,209 @@
+# Draft publication inventory - owner review required
+
+Prepared locally on **2026-11-17**, with subsequent owner authorization to commit/push the auditability materials to the existing private repository. **Nothing is approved for public publication, redistribution, monetization or licensing by this inventory.** The repository stays private and the registered release/visibility remain unchanged. The owner has not supplied an author-identity preference or selected a code/data license. The conservative default is to hold personal/account details and data-derived display until reviewed.
+
+## Timing and what a reviewer can verify
+
+An authorized reviewer with access to the **original private GitHub repository** can inspect registration commit `eaf54bce09f56f55ef10e90189821be5114159b6`, its tag/release metadata, the published bundle, manifest/companion and receipt. They can independently compare asset bytes/hashes with the 53-file snapshot and query GitHub's publication/asset-update times. The effective recorded registration time is **2026-11-17 10:44:53 UTC**. `python -m audit` checks local snapshot/Git-object identity; it does not itself query GitHub or prove an independent timestamp.
+
+The local first-access marker is later than registration, but is a locally authored record. The registration and owner's declaration cannot prove that no person inspected performance elsewhere. This was a January-October **historical** holdout, registered after its market period ended, not prospective forecasting. GitHub releases can be mutable; unchanged hashes/tag/receipt and asset timestamps are evidence to verify, not an immutable-deposit claim.
+
+A later public copy would establish **public availability of those bytes at that later publication time**. A copied local hash, receipt or document date would not retroactively establish a public preregistration or pre-outcome timestamp. Granting reviewers access to the original private registration, or providing independently verifiable archived evidence, is a separate owner decision. If privacy requires a new sanitized repository without original history, identify it as a later copy; do not imply it contains original Git-object/timing proof. The default full `python -m audit` requires the original registration Git object; a history-free public copy can support checksum comparisons but cannot supply that missing original-object verification.
+
+## Privacy and sharing decisions still open
+
+- **Author/committer identity:** original Git history may disclose names, email addresses, timestamps and signatures, even when working files are sanitized. Do not publish `.git`, a mirror or original history without owner review. Redacting history changes commit IDs; preserve the private original and explain any public-copy relationship.
+- **Account links:** exact files flagged below reveal the current GitHub owner/repository. These may be necessary for registration provenance, but are an identity decision. Do not redact original frozen evidence in place; any sanitized excerpt must be a separately labeled derivative with its own hash.
+- **Local paths/secrets:** the initial tracked-text scan found owner-account links but no matching personal Windows user paths or email-address patterns. This limited pattern scan is not a complete secret/privacy certification. Ignored diagnostics, receipts/access copies, JUnit, caches and Git metadata require separate review and are not proposed for direct publication.
+- **Code license:** no license file/grant is chosen. Review ownership and third-party dependencies/notices before selecting one. Dependency locks identify packages; they do not grant rights to market datasets or generated output.
+- **Derived market output:** aggregate metrics, figures, correlations, fitted coefficients/thresholds and dashboard screenshots are derived from Binance data. Their non-commercial/public-display, attribution, notice and redistribution conditions **still require verification** against the applicable captured/current source terms. Technical availability and this inventory are not permission. No raw candle archive or daily time series is proposed.
+- **Screenshot:** no existing dashboard capture was found; the original M6 screenshot record is null. No image is added. A future capture needs checks for visible identity/path/browser details and data-display conditions. Saved forecast plots are not substituted for a dashboard screenshot.
+
+## Small summary and verification candidates
+
+`docs/results-summary.json` contains only aggregate 2025/2026 metrics, sample counts, intervals and caution labels, derived from accepted local outputs. It includes neither prices nor per-day losses/forecasts and carries owner-review status. Its sharing terms remain pending. `docs/auditability.md` is the compact verification record; full JUnit/logs remain local to avoid accidental machine/user-path disclosure. Dashboard digest manifests contain hashes, not raw observations, but can fingerprint private evidence and require provenance/identity review.
+
+## File-by-file proposed inventory
+
+This table enumerates every current tracked file and local candidate source/document file. **Candidate** means suitable to consider, never permission or a publication instruction. Original frozen copies must retain exact bytes/hashes. Generated/ignored exclusions follow the table.
+
+| File | Proposed handling | Required review / limits |
+| --- | --- | --- |
+| `.gitattributes` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `.gitignore` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `.python-version` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `README.md` | Documentation candidate | Code/content license, source attribution and identity review; owner account link |
+| `audit/__init__.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `audit/__main__.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `audit/verification.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `configs/m1.toml` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `configs/m2.toml` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `configs/m3.toml` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `configs/m4.toml` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `configs/m5.toml` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `configs/next-evaluation.toml` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `configs/source-checksums.json` | Configuration/checksum metadata candidate | Preserve registered copies; metadata/notice review |
+| `conftest.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/.streamlit/config.toml` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/README.md` | Documentation candidate | Code/content license, source attribution and identity review; owner account link |
+| `dashboard/app.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/artifacts.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/charts.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/correlations.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/evidence.json` | Small summary/hash candidate | Derived-output sharing terms and provenance/identity review |
+| `dashboard/holdout-evidence.json` | Small summary/hash candidate | Derived-output sharing terms and provenance/identity review |
+| `dashboard/holdout.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied; owner account link |
+| `dashboard/pyproject.toml` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/run.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/style.css` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `dashboard/uv.lock` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `data/.gitkeep` | Empty placeholder candidate | No observations included |
+| `docs/2026-holdout-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy; owner account link |
+| `docs/auditability.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/final-test-protocol.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/holdout-runner.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/improvement-1-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/m1-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/m2-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/m3-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/m4-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/m5-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/m6-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
+| `docs/methodology.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/next-evaluation-protocol.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/next-evaluation-registration.md` | Documentation candidate | Code/content license, source attribution and identity review; owner account link |
+| `docs/publication-check.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/publication-inventory.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/reproduction.md` | Documentation candidate | Code/content license, source attribution and identity review; owner account link |
+| `docs/requirements.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/results-summary.json` | Small summary/hash candidate | Derived-output sharing terms and provenance/identity review |
+| `docs/roadmap.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `notebooks/.gitkeep` | Empty placeholder candidate | No observations included |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/bundle.sha256` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/configs/m5.toml` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/configs/next-evaluation.toml` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/configs/source-checksums.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/docs/holdout-runner.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/docs/next-evaluation-protocol.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/docs/next-evaluation-registration.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place; owner account link |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/final-test-protocol.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/m5.toml` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/methodology.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/models.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/models.sha256` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/protocol.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/protocols/m5-20261105T095723703934Z/protocol.sha256` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/pyproject.toml` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/scripts/build_training_correlations.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/scripts/evaluate_2026_holdout.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/scripts/holdout_registration.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place; owner account link |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/scripts/probe_pilot_gaps.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/scripts/rebuild_dashboard_artifacts.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/__init__.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/__main__.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/acquisition.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/baselines.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/comparison.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/config.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/evaluation.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/exploration.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/har.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/m2.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/m3.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/m4.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/m5.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/pipeline.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/quality.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/schemas.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/src/eth_volatility_lab/tree.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/conftest.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_acquisition.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_comparison.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_correlations.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_dashboard.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_ewma.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_forecasts.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_gates.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_har.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_holdout_runner.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_m3_contract.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_m4_contract.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_m5.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_quality.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_reconstruction.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/tests/test_tree.py` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/files/uv.lock` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/receipt.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place; owner account link |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/registration.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/additional-holdout-2026-20261117T104405965421Z/registration.sha256` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/final-test-protocol.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/m5.toml` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/methodology.md` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/models.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/models.sha256` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/protocol.json` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `protocols/m5-20261105T095723703934Z/protocol.sha256` | Original evidence candidate; preserve bytes | Protocol/derived metadata, privacy and notices; never redact in place |
+| `pyproject.toml` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `reports/.gitkeep` | Empty placeholder candidate | No observations included |
+| `scripts/bootstrap.ps1` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `scripts/build_training_correlations.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `scripts/evaluate_2026_holdout.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `scripts/holdout_registration.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied; owner account link |
+| `scripts/probe_pilot_gaps.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `scripts/rebuild_dashboard_artifacts.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/__init__.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/__main__.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/acquisition.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/baselines.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/comparison.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/config.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/evaluation.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/exploration.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/har.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/m2.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/m3.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/m4.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/m5.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/pipeline.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/quality.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/schemas.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `src/eth_volatility_lab/tree.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/.gitkeep` | Empty placeholder candidate | No observations included |
+| `tests/audit/test_verification.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/conftest.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/dashboard_holdout/test_holdout_view.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_acquisition.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_comparison.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_correlations.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_dashboard.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_ewma.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_forecasts.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_gates.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_har.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_holdout_runner.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_m3_contract.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_m4_contract.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_m5.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_quality.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_reconstruction.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `tests/test_tree.py` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+| `uv.lock` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
+
+
+## Explicitly not proposed for direct publication
+
+| Local path / material | Handling | Reason |
+| --- | --- | --- |
+| `data/raw/**` (including all ten 2026 monthly ZIPs) | Exclude | Raw market observations; no redistribution decision |
+| `data/processed/**` | Exclude | Candle/RV/features and accepted-history artifacts; data-derived series |
+| `reports/**` except empty `.gitkeep` | Exclude bulk originals | Per-day predictions/losses, numerical draws, logs and machine-specific metadata; select sanitized aggregates only after terms review |
+| `reports/m5-final/final_forecasts_and_losses.png` and other research plots | Hold for separate review | Derived time-series/display terms; not a dashboard screenshot |
+| `reports/holdout-access/**` and ignored registration-receipt copies | Hold for separate review | Local provenance/paths; use versioned original receipt selectively, with identity review |
+| `.cache/**`, `.venv/**`, `.python/**`, package caches | Exclude | Environment/generated bulk and potential host details |
+| `.env*`, credentials, tokens, private keys | Exclude | Secrets; only placeholder-only examples could be considered if introduced |
+| `.git/**` / original history export | Hold | Author/committer/email/signature/privacy review; do not make private history public by accident |
+| Future dashboard screenshot | Not available / not approved | Owner identity and derived-data-display review required before capture/export |
+
+## Owner decisions before any publication
+
+Choose whether the GitHub identity/original history may be exposed; choose a code/content license after ownership/dependency review; establish the applicable derived-output/display terms and notices; select exact evidence and any later screenshot; decide whether reviewers receive private-original access or a clearly labeled later public copy. No default approval is inferred from this preparation.
