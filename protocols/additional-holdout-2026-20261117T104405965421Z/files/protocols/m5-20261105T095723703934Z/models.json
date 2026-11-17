@@ -1,0 +1,72 @@
+{
+  "primary_candidate": "har",
+  "primary_comparator": "persistence",
+  "har": {
+    "schema_version": 1,
+    "target_scale": "variance_levels",
+    "estimator": "ordinary_least_squares",
+    "windows_calendar_days": [
+      1,
+      7,
+      30
+    ],
+    "fit_intercept": true,
+    "training_start": "2020-01-01",
+    "initial_training_end": "2022-12-31",
+    "validation_start": "2023-01-01",
+    "validation_end": "2024-12-31",
+    "refit_frequency": "monthly_expanding",
+    "minimum_training_rows": 60,
+    "maximum_standardized_condition": 100000000.0,
+    "forecast_floor": 1e-12,
+    "bootstrap_seed": 42,
+    "bootstrap_replicates": 2000,
+    "bootstrap_block_days": [
+      7,
+      14,
+      30
+    ],
+    "practical_qlike_reduction": 0.01
+  },
+  "har_equation": "h[D]=beta0+beta1*RV[D-1]+beta7*mean(RV[D-7:D-1])+beta30*mean(RV[D-30:D-1])",
+  "initial_har_training_rows": 1440,
+  "initial_har_coefficients": [
+    0.000474919380044113,
+    0.49997825431180987,
+    0.0871445918491702,
+    0.0805292997041079
+  ],
+  "initial_har_last_target": "2024-12-31 00:00:00+00:00",
+  "ewma_decay": 0.8,
+  "tree_parameters": {
+    "max_leaf_nodes": 3,
+    "max_iter": 200,
+    "l2_regularization": 0
+  },
+  "tree_fixed_parameters": {
+    "loss": "squared_error",
+    "learning_rate": 0.05,
+    "min_samples_leaf": 30,
+    "random_state": 42,
+    "early_stopping": false,
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "categorical_features": null,
+    "monotonic_cst": null,
+    "interaction_cst": null,
+    "warm_start": false
+  },
+  "tree_features": [
+    "rv_1d",
+    "rv_lag_1d",
+    "rv_lag_6d",
+    "rv_7d",
+    "rv_30d",
+    "daily_log_return",
+    "log1p_base_volume",
+    "log1p_volume_7d"
+  ],
+  "target_retransformation": "HAR variance levels; tree train-mean scaling inverted by multiplication; no log target.",
+  "initial_training_rv_p90": 0.005290408347323598
+}

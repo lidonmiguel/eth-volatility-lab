@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eth-volatility-lab"
+version = "0.1.0"
+description = "Reproducible next-calendar-day ETH volatility research"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2,<2.4",
+    "pandas>=2.2,<3",
+    "pyarrow>=18,<25",
+    "requests>=2.32,<3",
+    "matplotlib>=3.9,<4",
+    "scikit-learn>=1.7,<1.10",
+    "threadpoolctl>=3.5,<4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+eth-volatility-lab = "eth_volatility_lab.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --basetemp=.cache/pytest"
