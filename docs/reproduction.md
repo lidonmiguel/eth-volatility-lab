@@ -429,3 +429,39 @@ This replay also requires the four exact accepted pre-2026 history files pinned 
 Generated tables/provenance remain in ignored `reports/holdout-2026-registered/`, `reports/holdout-2026-registered-replay/`, `reports/holdout-2026-verification.json` and `data/processed/holdout-2026-registered/`. The English results document and registration receipt/checksums are versioned; observations, ZIPs, numerical report artifacts and environments are not. The report JSON SHA-256 is `fa873f105064d8dab8aaf230200d87c503bd3c35dd2e8683b04e19533b40356c`.
 
 Before registration, the full **196-test** suite passed in 18.20 seconds using the same managed interpreter/locked packages, fresh host-owned pytest paths and warmed optional UI imports as described in the readiness record. No code changed afterward. All 222 protected original files, the M5 fingerprint and the registration manifest were checked again after real execution and replay. Gap/support audits identify January 1 as unsupported after five-date deletion, plus August 18 after ten-date deletion; no source block crosses the deletions. No claim of full/support equality is made for those sensitivities.
+
+## 2026 dashboard view: saved artifacts and verification
+
+The app now separates **2025 final evaluation** from **2026 historical holdout**. The original 2025 headline/explorer and M4 development tables remain unchanged. Open `http://127.0.0.1:8501/?view=holdout` after the usual launch:
+
+```powershell
+.\.python\cpython-3.12.12-windows-x86_64-none\python.exe dashboard/run.py
+```
+
+The 2026 view requires only these five ignored files in `reports/holdout-2026-registered/`: `report.json`, `sample_metrics.parquet`, `paired_intervals.parquet`, `influence_metrics.parquet`, and `influence_intervals.parquet`. The versioned `dashboard/holdout-evidence.json` pins their accepted numerical content and the registered manifest/receipt/configuration hashes. It contains no prices, returns or observations. Preserve it rather than regenerating digests for different results. The app also reads the versioned registered manifest, receipt and configuration snapshot. No M4/M5 report is required to render this separate view, and no pipeline/research code is imported by the viewer.
+
+The [registered replay and bundle-recovery commands above](#registered-january-october-2026-historical-holdout) regenerate the five files outside the app with frozen settings and accepted inputs. They require exact pre-2026 history, the registered bundle and the verified archive cache/access provenance; a source-only checkout does not contain those inputs. Do not make a new registration or fabricate a marker for this opened period. To display an accepted identical replay, set its fresh report ID:
+
+```powershell
+$env:ETH_VOLATILITY_HOLDOUT_RUN = 'holdout-2026-registered-replay'
+& $projectPython dashboard/run.py
+```
+
+This is separate from `ETH_VOLATILITY_FINAL_RUN` (2025) and `ETH_VOLATILITY_DEVELOPMENT_RUN` (2023-2024). The app invalidates its memory cache when any required file changes or disappears, rejects mismatched numerical content and shows the exact external replay command plus prerequisites when files are absent. The app is offline; the external registered runner still contacts GitHub to verify its receipt, including with its market-download `--offline` option.
+
+Run the relevant real-workspace contracts after optional dashboard setup:
+
+```powershell
+$projectPython = Join-Path (Get-Location) '.python/cpython-3.12.12-windows-x86_64-none/python.exe'
+$env:PYTHONPATH = (Join-Path (Get-Location) 'dashboard/.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'dashboard') + ';' + (Join-Path (Get-Location) 'src')
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = 'false'
+& $projectPython -m pytest -q tests/dashboard_holdout tests/test_dashboard.py tests/test_correlations.py tests/test_m5.py --basetemp=.cache/pytest-dashboard-review-new -o cache_dir=.cache/pytest-dashboard-review-cache --junitxml=reports/dashboard-review-tests-new.xml
+```
+
+Choose fresh user-owned scratch paths when alternating Windows accounts. The 13 new tests include direct equality with accepted daily losses, both offline evaluation views, 2026 deep links independent of M5 reports, missing/corrupt evidence, local receipt hashes and the original M5/registered-package integrity checks. New tests are nested under `tests/dashboard_holdout/` so the already-registered top-level file inventory remains unchanged. No root dependency/lock, original research module, registered script or frozen test is edited.
+
+**Full-suite isolation requirement after opening 2026:** frozen `tests/test_holdout_runner.py` registration fixtures call `prepare` against their project root. The real 2026 raw cache now correctly prevents a fresh pre-access package, so a naive full-suite run in that opened root reports 12 registration-fixture failures/errors. It is not appropriate to delete the cache or weaken a frozen guard. For the full 209-test check, use a fresh ignored fixture workspace: copy current `src`, `scripts`, `tests`, `configs`, `docs`, `protocols`, root `pyproject.toml`/`uv.lock` and `dashboard` excluding environments/caches. Copy accepted summary report directories `m4-validation-reviewed`, `m5-final`, `m5-final-replay`, `har-training-correlations`, `m3-freeze-reviewed`, `m1-development`, `holdout-2026-registered` and `holdout-2026-registered-replay`, plus `data/processed/m5-final/{bars,daily}.parquet` and `data/processed/m1-development/daily.parquet`. **Do not copy `data/raw`**. Run pytest from that fixture root with the existing locked packages and fixture-root `src`/`dashboard` on `PYTHONPATH`; native/UI imports may need the same warmed host-user setup documented earlier. These are local test copies, not new market acquisition or actual registration. The accepted repository cache and release are untouched.
+
+Actual verification: **13 new tests and 65 broader relevant checks passed in the real repository; all 209 passed in the isolated workspace**. The initial opened-root run's 197 passes/one failure/11 setup errors are retained in its JUnit rather than silently hidden. [Presentation verification details](2026-holdout-results.md#dashboard-publication-2026-11-17) record times, warning and loopback health/route smoke. All displayed values still come from the original registered outputs; this update adds no performance analysis or model choice.

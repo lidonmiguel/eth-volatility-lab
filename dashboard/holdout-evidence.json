@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "registration_id": "additional-holdout-2026-20261117T104405965421Z",
+  "manifest_sha256": "0a4e3d5a53e424167e85fd7610f54fc28bd461a0a27893859730f26b92f1ac8b",
+  "receipt_sha256": "60b7e295a92f545c0251f8540160a9ab20f8e1812bc0b34e6b3ed28c1b862a26",
+  "config_sha256": "15ed4a69bd047c034aa605e9e2c52d4137d9d7176faca9aca410344b19a4b068",
+  "note": "Accepted numerical digests from the registered real run. No observations; execution timestamps excluded for identical replay compatibility.",
+  "report": "99acbc3e6f927581bf1fe644101a426acc19293f25d7116462b275642a431502",
+  "tables": {
+    "sample_metrics": "054659f999a693f210c5b9a0f5590077e80bebac0344e4ba884ea4fb54a7e5b4",
+    "paired_intervals": "61811788022158f0be4cc400ece33faed2df1561cffc9bc7a44b2e2100f7a94b",
+    "influence_metrics": "f9e91348cbb7f36042cd8fe0242ab28d72cdfb54d8c52eec37011dfd81f51659",
+    "influence_intervals": "ed9e20f62a73422036467e6cc30004cd1af6048555e7c7212ffe4bcd359d8df1"
+  }
+}

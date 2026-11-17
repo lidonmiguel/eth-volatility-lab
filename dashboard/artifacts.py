@@ -26,6 +26,7 @@ TABLES = {
     "development": ["common_metrics", "paired_differences", "paired_block_intervals"],
 }
 DOCS = {
+    "2026-results": ("Registered 2026 historical holdout results", "docs/2026-holdout-results.md"),
     "next-protocol": ("Additional historical holdout protocol (finalized)", "docs/next-evaluation-protocol.md"),
     "next-registration": ("Historical holdout registration steps", "docs/next-evaluation-registration.md"),
     "improvement-1": ("Training correlations and next protocol", "docs/improvement-1-results.md"),

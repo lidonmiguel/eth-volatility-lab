@@ -13,8 +13,11 @@ from artifacts import (ArtifactError, DOCS, DEVELOPMENT_RUN, FINAL_RUN, PROTOCOL
 from charts import correlation_chart, forecast_chart, interval_chart
 from correlations import (CORRELATION_RUN, LABELS, CorrelationArtifactError, correlation_key,
     exclusion_tables, load_correlations, strongest)
+from holdout import (HOLDOUT_RUN, REGISTRATION_ID, REGISTRATION_URL, HoldoutArtifactError,
+    holdout_key, load_holdout)
 
-VIEWS = dict(final="Final evaluation", explorer="Forecast explorer", correlations="Training correlations", methodology="Methodology & provenance")
+VIEWS = dict(final="2025 final evaluation", holdout="2026 historical holdout", explorer="Forecast explorer",
+    correlations="Training correlations", methodology="Methodology & provenance")
 CASES = dict(all="Full year", q3="Q3 · higher HAR MAE", extreme="Extreme days · higher HAR MAE")
 
 st.set_page_config(page_title="ETH Volatility Lab", page_icon="◈", layout="wide", initial_sidebar_state="collapsed")
@@ -29,6 +32,91 @@ def cached_evidence(final_run, development_run, signature):
 @st.cache_data(show_spinner=False)
 def cached_correlations(run, signature):
     return load_correlations(ROOT, run)
+
+
+@st.cache_data(show_spinner=False)
+def cached_holdout(run, signature):
+    return load_holdout(ROOT, run)
+
+
+def holdout_view(data):
+    st.markdown('<div class="eyebrow">Registered additional historical holdout · 01 Jan–31 Oct 2026</div>', unsafe_allow_html=True)
+    st.title("January–October 2026 historical holdout")
+    st.markdown("A replication of the fixed **HAR versus persistence** comparison on **304 UTC target dates**. "
+        "This is an additional historical holdout, not prospective forecasting or a replacement for the 2025 final evaluation.")
+    metrics, primary = data.metrics(), data.interval()
+    columns = st.columns([1, 1, 1.15, .85])
+    with columns[0]:
+        metric_card("HAR · primary QLIKE", f"{metrics.loc['har', 'full_qlike']:.6f}", "Registered candidate · lower is better")
+    with columns[1]:
+        metric_card("Persistence · primary QLIKE", f"{metrics.loc['persistence', 'full_qlike']:.6f}", "Primary comparator")
+    with columns[2]:
+        metric_card("Paired QLIKE difference", f"{primary['full_mean']:+.6f}", "HAR minus persistence")
+    with columns[3]:
+        metric_card("Paired dates", str(int(primary["common_n"])), "304 / 304 valid and common · zero exclusions")
+    left, right = st.columns([1.12, 1])
+    with left, st.container(border=True):
+        st.subheader("Registered primary result")
+        st.caption(f"95% paired interval [{primary['ci_low']:+.6f}, {primary['ci_high']:+.6f}]")
+        margin = data.config["practical_qlike_reduction"]
+        st.altair_chart(interval_chart(primary, margin), width="stretch", key="holdout-primary-interval")
+        st.markdown(f"**Full mean:** {primary['full_mean']:+.6f} on **{int(primary['common_n'])} dates**.  \n"
+            f"**Bootstrap-supported mean:** {primary['covered_mean']:+.6f} on **{int(primary['covered_n'])} dates**.")
+        st.caption(f"Original M5 criterion: both means strictly below -{margin:.2f} QLIKE units and an available "
+            "seven-day interval with upper bound below zero. Full and supported samples coincide here because every date has block support.")
+    with right, st.container(border=True):
+        st.subheader("Secondary: persistence has lower MAE")
+        h, p = st.columns(2)
+        h.metric("HAR · MAE (pp)", f"{metrics.loc['har', 'full_mae_pp']:.6f}")
+        p.metric("Persistence · MAE (pp)", f"{metrics.loc['persistence', 'full_mae_pp']:.6f}")
+        mae = data.interval(loss="delta_mae_pp")
+        st.markdown(f"HAR minus persistence: **{mae['full_mean']:+.6f} pp**.  \n"
+            f"Exploratory 95% interval **[{mae['ci_low']:+.6f}, {mae['ci_high']:+.6f}] pp**.")
+        st.caption("Percentage points of unannualized daily volatility. HAR's QLIKE improvement does not extend to volatility MAE.")
+    st.success("HAR met the registered primary QLIKE criterion against persistence on all 304 dates. "
+        "This does not establish superiority on every metric or every day.")
+    secondary = data.interval("ewma")
+    st.subheader("Secondary: HAR versus frozen EWMA (lambda = 0.80)")
+    st.markdown(f"Paired QLIKE difference: **{secondary['full_mean']:+.6f}** (full and supported: **304 dates**); "
+        f"95% interval **[{secondary['ci_low']:+.6f}, {secondary['ci_high']:+.6f}]**. "
+        "The interval includes zero: the comparison is **inconclusive**, which does not establish equivalence.")
+    st.caption("Secondary comparisons and MAE intervals are exploratory and unadjusted for multiple comparisons.")
+    score_table = metrics.reset_index()[["model", "full_qlike", "supported_qlike", "full_mae_pp"]].rename(columns={
+        "model": "Model", "full_qlike": "Full QLIKE", "supported_qlike": "Supported QLIKE", "full_mae_pp": "Volatility MAE (pp)"})
+    score_table["Model"] = score_table["Model"].map({"har": "HAR", "persistence": "Persistence", "ewma": "Frozen EWMA (0.80)"})
+    st.dataframe(score_table, hide_index=True, width="stretch", column_config={
+        key: st.column_config.NumberColumn(format="%.6f") for key in score_table.columns if key != "Model"})
+    st.subheader("Prespecified influential-date sensitivity")
+    rows = []
+    for count in [5, 10]:
+        row = data.interval(scenario=f"exclude_{count}")
+        rows.append({"Excluded influential dates": count, "Full dates": int(row["common_n"]),
+            "Supported dates": int(row["covered_n"]), "Full QLIKE difference": row["full_mean"],
+            "Supported QLIKE difference": row["covered_mean"], "95% lower": row["ci_low"], "95% upper": row["ci_high"]})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", column_config={
+        key: st.column_config.NumberColumn(format="%+.6f") for key in rows[0] if "difference" in key or "95%" in key})
+    ten = data.interval(scenario="exclude_10")
+    st.warning(f"After excluding the ten most influential dates, the interval includes zero "
+        f"[{ten['ci_low']:+.6f}, {ten['ci_high']:+.6f}]. The favorable uncertainty conclusion is sensitive to valid influential observations.")
+    st.caption("Rank each scenario independently from the original sample by absolute HAR-minus-persistence QLIKE difference, "
+        "ties by UTC date; exclude five or ten total without refitting. Rebuilt blocks never bridge gaps. "
+        "January 1 is unsupported after five deletions; January 1 and August 18 after ten, explaining 299/298 and 294/292. "
+        "These outcome-selected sensitivities are descriptive and cannot replace the headline test.")
+    st.markdown("[2026 report](?view=methodology&doc=2026-results) · "
+        "[Reproduction guide](?view=methodology&doc=reproduction) · "
+        f"[Private registration]({REGISTRATION_URL}) · [2025 final evaluation](?view=final)")
+    with st.expander("2026 coverage & registration provenance"):
+        st.markdown("**Market:** Binance spot ETH/USDT, not ETH/USD.  \n"
+            "**Targets:** 2026-01-01 through 2026-10-31 UTC.  \n"
+            "**Timing:** target-day 00:00 UTC information cutoff, nominal 00:05 processing delay.  \n"
+            f"**Monthly expanding HAR refits:** {data.report['monthly_refits']}; settings fixed before access.  \n"
+            "**Data quality:** checksum-verified archives, 304 valid/common targets, zero exclusions.")
+        st.code(REGISTRATION_ID, language=None)
+        st.caption(f"Saved verified receipt: {data.receipt['registered_at_utc']}. Registration commit: {data.receipt['registration_commit']}.")
+        st.caption(f"Saved run: {data.run}. The app validates local numerical evidence and saved registration hashes; "
+            "it does not contact GitHub to reverify publication, download data, fit models or produce trading signals.")
+    st.caption("QLIKE = log(h) + y/h on daily variance; negative scores are valid. Paired gap-aware bootstrap: "
+        "seven calendar days, 2,000 replicates, seed 42. This historical period is now opened; no retuning claim is made.")
 
 
 def correlation_view(data):
@@ -273,7 +361,10 @@ if "view" not in st.session_state:
     st.session_state["view"] = initial if initial in VIEWS else "final"
 st.radio("View", list(VIEWS), format_func=VIEWS.get, key="view", horizontal=True, label_visibility="collapsed", on_change=update_view)
 try:
-    if st.session_state["view"] == "correlations":
+    if st.session_state["view"] == "holdout":
+        holdout_run = os.environ.get("ETH_VOLATILITY_HOLDOUT_RUN", HOLDOUT_RUN)
+        data = cached_holdout(holdout_run, holdout_key(ROOT, holdout_run))
+    elif st.session_state["view"] == "correlations":
         correlation_run = os.environ.get("ETH_VOLATILITY_CORRELATION_RUN", CORRELATION_RUN)
         data = cached_correlations(correlation_run, correlation_key(ROOT, correlation_run))
     else:
@@ -285,18 +376,25 @@ except (ArtifactError, ValueError) as error:
     if isinstance(error, ArtifactError):
         st.markdown("Reproduce the missing or mismatched saved run **outside this app**, from the repository root, then restart the dashboard with the shown run setting. Choose a fresh output ID if the shown rebuilt directory already exists:")
         st.code(error.command, language="powershell")
-        if isinstance(error, CorrelationArtifactError):
+        if isinstance(error, HoldoutArtifactError):
+            st.caption("Requires the registered bundle, exact accepted pre-2026 history and verified 2026 cache. "
+                "The external runner verifies registration online even with --offline. The app performs no recovery or fitting. "
+                "See docs/reproduction.md, Registered January-October 2026 historical holdout, for bundle recovery and input prerequisites.")
+        elif isinstance(error, CorrelationArtifactError):
             st.caption("Correlation generation requires the accepted local M1 development snapshot. It reads only 2020–2022 targets and prior warm-up, performs no download or fit, and leaves M5 unchanged. See docs/reproduction.md for source setup.")
         else:
             st.caption("The external reconstruction uses the original protocol and accepted source checksums; it downloads only missing inputs. Versioned protocol files must be restored from the repository if absent; do not create a new freeze after final access.")
     st.stop()
 if st.session_state["view"] == "final":
     final_view(data)
+elif st.session_state["view"] == "holdout":
+    holdout_view(data)
 elif st.session_state["view"] == "explorer":
     explorer_view(data)
 elif st.session_state["view"] == "correlations":
     correlation_view(data)
 else:
     methodology_view(data)
+protocol_label = f"Registered holdout {REGISTRATION_ID}" if st.session_state["view"] == "holdout" else f"Frozen M5 protocol {PROTOCOL_ID}"
 st.markdown('<div class="footnote divider">ETH/USDT, not ETH/USD · UTC calendar days · Daily volatility in %, errors in percentage points · '
-    f'Frozen protocol {PROTOCOL_ID} · Local saved-artifact viewer</div>', unsafe_allow_html=True)
+    f'{protocol_label} · Local saved-artifact viewer</div>', unsafe_allow_html=True)

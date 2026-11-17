@@ -20,7 +20,17 @@ From the repository root, after the [one-time optional installation](dashboard/R
 .\.python\cpython-3.12.12-windows-x86_64-none\python.exe dashboard/run.py
 ```
 
-Open **http://127.0.0.1:8501**. The four views are **Final evaluation**, **Forecast explorer**, **Training correlations**, and **Methodology & provenance**. The final view always shows the frozen 365-date result. Explorer date/day controls and saved Q3/extreme-day examples are descriptive; the app does not train, acquire market data, edit evidence or produce trading signals. Repository documentation opens locally inside the app. Missing evidence shows the exact external reproduction command.
+Open **http://127.0.0.1:8501**. The five views are **2025 final evaluation**, **2026 historical holdout**, **Forecast explorer**, **Training correlations**, and **Methodology & provenance**. The default 2025 view always shows its frozen 365-date result; the separately labeled 2026 view shows the registered 304-date replication. Explorer date/day controls and saved Q3/extreme-day examples refer to 2025 and are descriptive. The app does not train, acquire market data, edit evidence or produce trading signals. Repository documentation opens locally inside the app. Missing evidence shows the exact external reproduction command.
+
+Open the additional holdout directly at **http://127.0.0.1:8501/?view=holdout**. It reads `reports/holdout-2026-registered/report.json` and four saved summary tables, verified against versioned numerical digests and the saved registration receipt. It loads independently of the M4/M5 report artifacts. For an identical registered replay, set `ETH_VOLATILITY_HOLDOUT_RUN` to its fresh run ID. See [artifact prerequisites and reproduction](docs/reproduction.md#2026-dashboard-view-saved-artifacts-and-verification); the app never runs recovery or evaluation commands itself.
+
+The **2026-01-01 through 2026-10-31 additional historical holdout** met the registered HAR-versus-persistence QLIKE criterion on **304 full / 304 bootstrap-supported dates**, with both paired means **-0.135542** and the seven-day 95% interval **[-0.243094, -0.046098]**. The frozen rule requires both means below -0.01 and the interval below zero. This is historical replication evidence, not prospective forecasting.
+
+- **HAR versus frozen EWMA (0.80): inconclusive**, difference -0.024263, 95% interval [-0.126851, +0.044853]; not evidence of equivalence.
+- **Persistence has lower secondary volatility MAE:** 0.730129 versus HAR 0.811552 percentage points.
+- **Ten-date influence sensitivity includes zero:** difference -0.013577, interval [-0.064412, +0.001392], with 294 full / 292 supported dates. These valid influential dates remain in the headline; sensitivity intervals are exploratory and unadjusted.
+
+[Full 2026 report](docs/2026-holdout-results.md) · [Reproduction guide](docs/reproduction.md#registered-january-october-2026-historical-holdout) · [Private registration](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z). The original M5 protocol/results and the registered release remain unchanged.
 
 Generate the optional correlation view from the accepted local M1 daily data, using the research interpreter/package setup below:
 
@@ -32,7 +42,7 @@ Both correlation matrices use the same **740 complete 2020–2022 target rows**,
 
 The saved eligibility audit verifies **9 invalid-target-only + 341 history-only + 6 both = 356** exclusions. The dashboard explains these categories and annual coverage; the 23 excluded dates in 2022 reflect December-2021 history, not invalid 2022 targets. The sample and correlation values are unchanged.
 
-`dashboard/pyproject.toml` has an optional `app` extra and its own lock/environment, preserving the original M5 root lock and code fingerprint. The complete suite now passes **196 tests**, including reconstruction, correlation/exclusion and holdout-runner guards. [Launch/install details](dashboard/README.md) · [M6 verification record](docs/m6-results.md).
+`dashboard/pyproject.toml` has an optional `app` extra and its own lock/environment, preserving the original M5 root lock and code fingerprint. The 2026 presentation adds **13 passing tests in the real repository**; the full **209-test suite passes in an isolated fixture copy without the opened-period raw cache**. Frozen pre-access registration fixtures otherwise reject that cache by design; no guard is weakened. [Launch/install details](dashboard/README.md) · [Current verification and limitations](docs/2026-holdout-results.md#dashboard-publication-2026-11-17) · [Historical M6 record](docs/m6-results.md).
 
 ## Clean checkout: setup, tests and dashboard evidence
 

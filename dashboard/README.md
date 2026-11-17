@@ -1,6 +1,6 @@
 # Local portfolio dashboard
 
-Read-only Streamlit views over the accepted M4/M5 artifacts and a separate training-only correlation artifact. No pipeline, model fitting, acquisition or trading code is imported by the application.
+Read-only Streamlit views over the accepted M4/M5 artifacts, registered January-October 2026 holdout summaries and a separate training-only correlation artifact. No pipeline, model fitting, acquisition or trading code is imported by the application.
 
 The separate optional environment preserves the frozen root `pyproject.toml`, `uv.lock` and M5 code fingerprint. Research NumPy/pandas/PyArrow versions are reused; Streamlit 1.66.1 and Altair 6.3.0 are locked here. The optional extra must be selected explicitly.
 
@@ -20,7 +20,7 @@ Launch:
 
 Open **http://127.0.0.1:8501**. The launcher uses the existing permitted CPython with `dashboard/.venv` packages, reads the dashboard's local configuration, binds only to loopback and disables usage telemetry. It does not change the research environment or Windows policy. Use `--port 8502` for a separate local instance. A foreground server stops with Ctrl+C.
 
-The final view always shows the complete frozen 365-date comparison. Explorer filters are descriptive and cannot replace headline metrics. Dates use UTC; volatility is percent per day and errors are percentage points. Q3 and extreme-day diagnostics come from saved M5 outputs. The 2023-2024 development table is separately labeled; 2025 tree results are descriptive, without reselection.
+**2025 final evaluation** remains the default and always shows the complete frozen 365-date comparison. **2026 historical holdout** is a separate registered 304-date comparison. Explorer filters are descriptive and cannot replace headline metrics; its Q3/extreme-day diagnostics remain explicitly 2025 M5 outputs. Dates use UTC; volatility is percent per day and errors are percentage points. The 2023-2024 development table is separately labeled; 2025 tree results are descriptive, without reselection.
 
 Defaults read `reports/m5-final/` and `reports/m4-validation-reviewed/`. `evidence.json` pins numerical report/table digests plus exact protocol/model hashes. Execution-time metadata is excluded from numerical digests, allowing verified offline replays. It is not updated by the app. A changed/missing artifact produces a visible error and exact external reproduction commands; the app never executes those commands or silently substitutes data. After an external replay, `ETH_VOLATILITY_FINAL_RUN` / `ETH_VOLATILITY_DEVELOPMENT_RUN` can point to a fresh local report run with identical accepted numerical evidence. Only simple run-directory names are accepted.
 
@@ -33,6 +33,35 @@ On a clean checkout, first use the research setup in the root README, then run:
 This creates the two default report directories from the accepted source archive checksums and frozen model settings, without historical ignored report metadata. Add `--offline --cache-root PATH` when using an existing verified archive cache. It is an independent reproduction of the already-opened study, not a new preregistration. It refuses overwrites, upstream checksum changes and numerical evidence mismatches. The app remains a reader; reconstruction is a separate explicit command.
 
 Documentation links open an allowlisted local document reader. No remote images, remote data feeds, uploads, data editing or training buttons are included. Memory caching invalidates on artifact changes and does not persist evidence to disk. Frozen results and protocol snapshots remain untouched.
+
+## Registered 2026 historical holdout
+
+Open **http://127.0.0.1:8501/?view=holdout** or select **2026 historical holdout**. The view reports the registered primary success, full/support means and counts, the HAR/EWMA inconclusive interval, worse HAR volatility MAE and both influence sensitivities. It never merges this historical period with the 2025 final-test headline or describes it as prospective.
+
+Required local artifacts, all generated and ignored by Git, are in `reports/holdout-2026-registered/`:
+
+- `report.json`.
+- `sample_metrics.parquet` and `paired_intervals.parquet`.
+- `influence_metrics.parquet` and `influence_intervals.parquet`.
+
+`holdout-evidence.json` versions only small numerical digests and the exact registration/configuration/receipt hashes; it contains no observations. The loader validates the tables, sample consistency, signs, units and saved criterion. Execution timestamps are excluded from the numerical report digest so an identical registered replay is accepted. Original M5 `evidence.json` stays unchanged. The 2026 view loads independently of M4/M5 report artifacts; it still needs the versioned registered manifest, receipt and configuration snapshot under `protocols/additional-holdout-2026-20261117T104405965421Z/`. Saved receipt checks are local; the app does not contact GitHub to reauthenticate publication.
+
+If these five local files are missing, use the [registered replay/recovery instructions](../docs/reproduction.md#registered-january-october-2026-historical-holdout) outside the app. With the exact accepted history, registration package, original access marker and verified cache already present:
+
+```powershell
+$projectPython = Join-Path (Get-Location) '.python/cpython-3.12.12-windows-x86_64-none/python.exe'
+$env:PYTHONPATH = (Join-Path (Get-Location) '.venv/Lib/site-packages') + ';' + (Join-Path (Get-Location) 'src')
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+& $projectPython scripts/evaluate_2026_holdout.py --mode real --manifest .cache/holdout-registration/registration.json --receipt protocols/additional-holdout-2026-20261117T104405965421Z/receipt.json --run-id dashboard-holdout-replay-1 --offline
+if ($LASTEXITCODE -ne 0) { throw 'Registered replay failed; do not substitute results.' }
+$env:ETH_VOLATILITY_HOLDOUT_RUN = 'dashboard-holdout-replay-1'
+& $projectPython dashboard/run.py
+```
+
+Choose a fresh ID if it exists. `--offline` prevents market downloads but the **external runner still verifies the registration on GitHub**; the dashboard itself is fully offline. A source-only clone cannot recreate pinned local provenance from five summaries alone: recover the accepted inputs/bundle as documented, without fabricating access markers or preparing another registration for this opened period. Missing/mismatched artifacts show a clear error, external replay command and prerequisites, with no substitute metrics.
+
+[2026 findings](../docs/2026-holdout-results.md) · [Reproduction](../docs/reproduction.md#2026-dashboard-view-saved-artifacts-and-verification) · [Private registration](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z).
 
 ## Training correlations
 
