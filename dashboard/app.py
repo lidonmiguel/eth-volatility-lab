@@ -25,7 +25,10 @@ st.markdown("<style>" + (Path(__file__).parent / "style.css").read_text(encoding
 
 
 @st.cache_data(show_spinner=False)
-def cached_evidence(final_run, development_run, signature):
+def cached_evidence(final_run, development_run, signature, preview=False, preview_signature=None):
+    if preview:
+        from reconstructed import load_reconstructed_preview
+        return load_reconstructed_preview(ROOT)
     return load_evidence(ROOT, final_run, development_run)
 
 
@@ -360,6 +363,11 @@ initial = st.query_params.get("view", "final")
 if "view" not in st.session_state:
     st.session_state["view"] = initial if initial in VIEWS else "final"
 st.radio("View", list(VIEWS), format_func=VIEWS.get, key="view", horizontal=True, label_visibility="collapsed", on_change=update_view)
+preview = os.environ.get("ETH_VOLATILITY_RECONSTRUCTION_PREVIEW") == "1"
+if preview:
+    st.warning("Independent numerical reconstruction preview. This does not replace original evidence or its exact hash checks. "
+        "Report scores pass the existing absolute tolerance 1e-12; per-cell identity with original predictions is not established. "
+        "See Numerical Reproduction CI for exact-check failures.")
 try:
     if st.session_state["view"] == "holdout":
         holdout_run = os.environ.get("ETH_VOLATILITY_HOLDOUT_RUN", HOLDOUT_RUN)
@@ -370,7 +378,10 @@ try:
     else:
         final_run = os.environ.get("ETH_VOLATILITY_FINAL_RUN", FINAL_RUN)
         development_run = os.environ.get("ETH_VOLATILITY_DEVELOPMENT_RUN", DEVELOPMENT_RUN)
-        data = cached_evidence(final_run, development_run, artifact_key(ROOT, final_run, development_run))
+        preview_paths = [ROOT / "reports/numerical-ci/result.json", ROOT / "ci/report-reference.json"]
+        preview_signature = tuple((str(path), path.stat().st_mtime_ns, path.stat().st_size) if path.is_file() else (str(path), None, None)
+            for path in preview_paths) if preview else None
+        data = cached_evidence(final_run, development_run, artifact_key(ROOT, final_run, development_run), preview, preview_signature)
 except (ArtifactError, ValueError) as error:
     st.error(str(error))
     if isinstance(error, ArtifactError):

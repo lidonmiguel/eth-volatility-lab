@@ -48,7 +48,9 @@ jobs:
           uv sync --locked --python 3.12.12
           uv sync --project dashboard --extra app --locked --python 3.12.12
       - name: Verify frozen evidence before market access
-        run: uv run --locked --no-sync python -m audit
+        run: |
+          uv run --locked --no-sync python -m audit
+          uv run --locked --no-sync python -m pytest -q tests/numerical_ci/test_guards.py tests/numerical_ci/test_preview.py -k 'not real_preview'
       - name: Reconstruct pinned M4 M5 evidence
         id: reconstruct
         run: uv run --locked --no-sync python ci/numerical_reproduction.py run --cache-root "$RUNNER_TEMP/eth-numerical-cache"
@@ -58,7 +60,7 @@ jobs:
       - name: Capture real dashboard and interactions
         if: ${{ !cancelled() && (steps.reconstruct.outcome == 'success' || steps.reconstruct.outcome == 'failure') }}
         run: |
-          uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py > reports/numerical-ci/server.log 2>&1 &
+          ETH_VOLATILITY_RECONSTRUCTION_PREVIEW=1 uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py > reports/numerical-ci/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node ci/capture_dashboard.mjs

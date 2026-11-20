@@ -179,6 +179,15 @@ def run(cache):
     result["archives_expected"] = len(archives)
     result["canonical_checks"] = compare()
     result["aggregate_differences"] = aggregate_diagnostics()
+    from reconstructed import checked_report_reference, report_changes
+    reference, _ = checked_report_reference(ROOT)
+    result["complete_report_changes"] = {}
+    for stage, run_id in [("development", "m4-validation-reviewed"), ("final", "m5-final")]:
+        path = ROOT / "reports" / run_id / "report.json"
+        if path.exists():
+            report = json.loads(path.read_text())
+            projection = {key: report[key] for key in REPORT_FIELDS[stage]}
+            result["complete_report_changes"][stage] = report_changes(reference["stages"][stage], projection)
     result["canonical_all_match"] = all(row["matched"] for row in result["canonical_checks"])
     if result["archives_verified"] == len(archives):
         result["correlations"] = training_correlations(rebuild, cache)

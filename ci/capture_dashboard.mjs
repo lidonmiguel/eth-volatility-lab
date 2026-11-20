@@ -8,7 +8,9 @@ const root = process.cwd();
 const output = path.join(root, 'reports/numerical-ci');
 const screenshots = path.join(output, 'share/screenshots');
 await fs.mkdir(screenshots, {recursive: true});
-const record = {status: 'started', source: 'Real local Streamlit UI in headless Chromium', views: [], interactions: [], external_requests_blocked: []};
+const record = {status: 'started', source: 'Real local Streamlit UI in headless Chromium',
+  evidence_mode: 'Explicit independent reconstruction preview; original exact acceptance unchanged',
+  views: [], interactions: [], external_requests_blocked: []};
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 let browser;
 
@@ -107,6 +109,7 @@ try {
 
   if (await view('final', 'HAR versus persistence', 'final-evaluation.png')) {
   const finalText = await text();
+  if (!finalText.includes('Independent numerical reconstruction preview')) throw new Error('Required reconstruction warning is absent.');
   for (const required of ['365', '-0.125484', '0.975247', '1.056913']) {
     if (!finalText.includes(required)) throw new Error('Final displayed metric is missing: ' + required);
   }

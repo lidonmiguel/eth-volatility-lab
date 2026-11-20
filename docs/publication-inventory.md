@@ -228,6 +228,8 @@ The owner authorized one-off private M4/M5 reproduction and private CI upload of
 | `.github/workflows/numerical-reproduction.yml` | Manual exact-SHA workflow | Private execution authorized; owner/account links need public review |
 | `ci/__init__.py`, `ci/numerical_reproduction.py`, `ci/capture_dashboard.mjs` | Verification and real-browser code | No market series; software licensing decision remains open |
 | `ci/aggregate-reference.json`, `ci/correlation-reference.json` | Small aggregate references with source hashes | Derived summaries; attribution/NC-SA notice applies, no daily series |
+| `ci/report-reference.json` | Complete original report projections, retaining numeric lexemes and bound to original report hashes | Aggregate metrics, interval/count/configuration metadata; no raw observations or prediction series; derived-output notice applies |
+| `dashboard/reconstructed.py`, updated `dashboard/app.py`, `tests/numerical_ci/test_preview.py` | Explicit reconstruction-preview loader, warning and isolation contracts | Original exact loader/evidence unchanged; software-license decision remains separate |
 | `ci/terms-review.json`, `ci/DATA_NOTICE.md` | Terms provenance and notices | Preserve attribution and scope; not a software license |
 | `tests/numerical_ci/test_guards.py`, `tests/numerical_ci/test_reconstructed_metrics.py` | Synthetic guards and optional reconstruction contracts | No market observations embedded |
 | `docs/ci/numerical-reproduction.md` | Commands, conditions and actual run record | Account/run links; review before public release |
