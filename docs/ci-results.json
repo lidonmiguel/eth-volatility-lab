@@ -1,157 +1,244 @@
 {
-    "schema_version":  1,
-    "checked_on":  "2026-11-20",
-    "repository_visibility":  "private",
-    "scope":  "Fresh source-only GitHub Actions verification, not empirical evaluation",
-    "workflow_path":  ".github/workflows/clean-checkout.yml",
-    "workflow_trigger":  "manual workflow_dispatch with explicit checkout_ref",
-    "historical_ref_requires_different_test_commands":  false,
-    "historical_dispatch_note":  "The workflow definition is hosted at the new main commit because d8a2556 has no workflow. Checkout source and workflow definition SHAs are recorded separately.",
-    "initial_dispatch_retry":  "Initial 404 occurred before GitHub indexed the newly pushed workflow. Retried after registration; no failed CI execution or source patch was required.",
-    "historical_local_counts_note":  "217 passed with local artifacts and 190 passed/27 skipped on Windows remain separately labeled historical records.",
-    "screenshot_status":  "Pending: the real application has not been launched/captured under an approved local runtime",
-    "runs":  [
-                 {
-                     "run_id":  44642710613,
-                     "url":  "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642710613",
-                     "conclusion":  "success",
-                     "created_at_utc":  "2026-11-20T00:03:29Z",
-                     "updated_at_utc":  "2026-11-20T00:04:01Z",
-                     "github_workflow_head_sha":  "7c630d97a07c53be64e571918b19adf6a68aabf6",
-                     "result":  {
-                                    "environment":  {
-                                                        "requested_ref":  "d8a2556f9ef0d9916428490d0f75310e82172113",
-                                                        "checked_out_sha":  "d8a2556f9ef0d9916428490d0f75310e82172113",
-                                                        "workflow_sha":  "7c630d97a07c53be64e571918b19adf6a68aabf6",
-                                                        "workflow_ref":  "lidonmiguel/eth-volatility-lab/.github/workflows/clean-checkout.yml@refs/heads/main",
-                                                        "run_url":  "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642710613",
-                                                        "runner_os":  "Linux",
-                                                        "runner_arch":  "x86_64",
-                                                        "platform":  "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43",
-                                                        "image_os":  "ubuntu26",
-                                                        "image_version":  "20261111.196.1",
-                                                        "python":  "3.12.12",
-                                                        "implementation":  "CPython",
-                                                        "uv":  "uv 0.11.24 (x86_64-unknown-linux-gnu)",
-                                                        "packages":  {
-                                                                         "numpy":  "2.3.5",
-                                                                         "pandas":  "2.3.3",
-                                                                         "pyarrow":  "24.0.0",
-                                                                         "scikit-learn":  "1.9.1",
-                                                                         "pytest":  "9.2.0",
-                                                                         "streamlit":  "1.66.1",
-                                                                         "altair":  "6.3.0"
-                                                                     },
-                                                        "locks":  {
-                                                                      "uv.lock":  "f95e3418eb7308979f3ff89a5130e68a68ac1e12f89a874084e1537f93bff742",
-                                                                      "dashboard/uv.lock":  "4672c7ff60d3b13cf858325c1b136314d2f3b8e11d482adf2aef273d5d4a3e4c"
-                                                                  }
-                                                    },
-                                    "audit_passed":  true,
-                                    "frozen_files":  53,
-                                    "counts":  {
-                                                   "tests":  217,
-                                                   "failures":  0,
-                                                   "errors":  0,
-                                                   "skipped":  27,
-                                                   "passed":  190
-                                               },
-                                    "skip_reasons":  [
-                                                         {
-                                                             "reason":  "Accepted local empirical outputs are absent in a source-only checkout.",
-                                                             "count":  1
-                                                         },
-                                                         {
-                                                             "reason":  "Accepted registered 2026 local outputs required; see docs/reproduction.md.",
-                                                             "count":  10
-                                                         },
-                                                         {
-                                                             "reason":  "Accepted saved training quality and correlation artifacts are required.",
-                                                             "count":  1
-                                                         },
-                                                         {
-                                                             "reason":  "Original saved M4/M5 artifacts are required for evidence tests; see docs/reproduction.md.",
-                                                             "count":  14
-                                                         },
-                                                         {
-                                                             "reason":  "Saved real training evidence is optional; run the documented correlation command.",
-                                                             "count":  1
-                                                         }
-                                                     ],
-                                    "pytest_exit_code":  0,
-                                    "empirical_artifacts_used":  false
-                                }
-                 },
-                 {
-                     "run_id":  44642877189,
-                     "url":  "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189",
-                     "conclusion":  "success",
-                     "created_at_utc":  "2026-11-20T00:04:40Z",
-                     "updated_at_utc":  "2026-11-20T00:05:06Z",
-                     "github_workflow_head_sha":  "7c630d97a07c53be64e571918b19adf6a68aabf6",
-                     "result":  {
-                                    "environment":  {
-                                                        "requested_ref":  "7c630d97a07c53be64e571918b19adf6a68aabf6",
-                                                        "checked_out_sha":  "7c630d97a07c53be64e571918b19adf6a68aabf6",
-                                                        "workflow_sha":  "7c630d97a07c53be64e571918b19adf6a68aabf6",
-                                                        "workflow_ref":  "lidonmiguel/eth-volatility-lab/.github/workflows/clean-checkout.yml@refs/heads/main",
-                                                        "run_url":  "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189",
-                                                        "runner_os":  "Linux",
-                                                        "runner_arch":  "x86_64",
-                                                        "platform":  "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
-                                                        "image_os":  "ubuntu26",
-                                                        "image_version":  "20261116.202.1",
-                                                        "python":  "3.12.12",
-                                                        "implementation":  "CPython",
-                                                        "uv":  "uv 0.11.24 (x86_64-unknown-linux-gnu)",
-                                                        "packages":  {
-                                                                         "numpy":  "2.3.5",
-                                                                         "pandas":  "2.3.3",
-                                                                         "pyarrow":  "24.0.0",
-                                                                         "scikit-learn":  "1.9.1",
-                                                                         "pytest":  "9.2.0",
-                                                                         "streamlit":  "1.66.1",
-                                                                         "altair":  "6.3.0"
-                                                                     },
-                                                        "locks":  {
-                                                                      "uv.lock":  "f95e3418eb7308979f3ff89a5130e68a68ac1e12f89a874084e1537f93bff742",
-                                                                      "dashboard/uv.lock":  "4672c7ff60d3b13cf858325c1b136314d2f3b8e11d482adf2aef273d5d4a3e4c"
-                                                                  }
-                                                    },
-                                    "audit_passed":  true,
-                                    "frozen_files":  53,
-                                    "counts":  {
-                                                   "tests":  217,
-                                                   "failures":  0,
-                                                   "errors":  0,
-                                                   "skipped":  27,
-                                                   "passed":  190
-                                               },
-                                    "skip_reasons":  [
-                                                         {
-                                                             "reason":  "Accepted local empirical outputs are absent in a source-only checkout.",
-                                                             "count":  1
-                                                         },
-                                                         {
-                                                             "reason":  "Accepted registered 2026 local outputs required; see docs/reproduction.md.",
-                                                             "count":  10
-                                                         },
-                                                         {
-                                                             "reason":  "Accepted saved training quality and correlation artifacts are required.",
-                                                             "count":  1
-                                                         },
-                                                         {
-                                                             "reason":  "Original saved M4/M5 artifacts are required for evidence tests; see docs/reproduction.md.",
-                                                             "count":  14
-                                                         },
-                                                         {
-                                                             "reason":  "Saved real training evidence is optional; run the documented correlation command.",
-                                                             "count":  1
-                                                         }
-                                                     ],
-                                    "pytest_exit_code":  0,
-                                    "empirical_artifacts_used":  false
-                                }
-                 }
-             ]
+  "schema_version": 1,
+  "checked_on": "2026-11-20",
+  "repository_visibility": "private",
+  "scope": "Fresh source-only GitHub Actions verification, not empirical evaluation",
+  "workflow_path": ".github/workflows/clean-checkout.yml",
+  "workflow_trigger": "manual workflow_dispatch with explicit checkout_ref",
+  "historical_ref_requires_different_test_commands": false,
+  "historical_dispatch_note": "The workflow definition is hosted at the new main commit because d8a2556 has no workflow. Checkout source and workflow definition SHAs are recorded separately.",
+  "initial_dispatch_retry": "Initial 404 occurred before GitHub indexed the newly pushed workflow. Retried after registration; no failed CI execution or source patch was required.",
+  "historical_local_counts_note": "217 passed with local artifacts and 190 passed/27 skipped on Windows remain separately labeled historical records.",
+  "screenshot_status": "Actual Linux M4/M5 reconstruction-preview captures completed; exact canonical reproduction still fails. See docs/ci/numerical-reproduction.md and docs/images/numerical-ci/README.md.",
+  "runs": [
+    {
+      "run_id": 44642710613,
+      "url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642710613",
+      "conclusion": "success",
+      "created_at_utc": "2026-11-20T00:03:29Z",
+      "updated_at_utc": "2026-11-20T00:04:01Z",
+      "github_workflow_head_sha": "7c630d97a07c53be64e571918b19adf6a68aabf6",
+      "result": {
+        "environment": {
+          "requested_ref": "d8a2556f9ef0d9916428490d0f75310e82172113",
+          "checked_out_sha": "d8a2556f9ef0d9916428490d0f75310e82172113",
+          "workflow_sha": "7c630d97a07c53be64e571918b19adf6a68aabf6",
+          "workflow_ref": "lidonmiguel/eth-volatility-lab/.github/workflows/clean-checkout.yml@refs/heads/main",
+          "run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642710613",
+          "runner_os": "Linux",
+          "runner_arch": "x86_64",
+          "platform": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43",
+          "image_os": "ubuntu26",
+          "image_version": "20261111.196.1",
+          "python": "3.12.12",
+          "implementation": "CPython",
+          "uv": "uv 0.11.24 (x86_64-unknown-linux-gnu)",
+          "packages": {
+            "numpy": "2.3.5",
+            "pandas": "2.3.3",
+            "pyarrow": "24.0.0",
+            "scikit-learn": "1.9.1",
+            "pytest": "9.2.0",
+            "streamlit": "1.66.1",
+            "altair": "6.3.0"
+          },
+          "locks": {
+            "uv.lock": "f95e3418eb7308979f3ff89a5130e68a68ac1e12f89a874084e1537f93bff742",
+            "dashboard/uv.lock": "4672c7ff60d3b13cf858325c1b136314d2f3b8e11d482adf2aef273d5d4a3e4c"
+          }
+        },
+        "audit_passed": true,
+        "frozen_files": 53,
+        "counts": {
+          "tests": 217,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 27,
+          "passed": 190
+        },
+        "skip_reasons": [
+          {
+            "reason": "Accepted local empirical outputs are absent in a source-only checkout.",
+            "count": 1
+          },
+          {
+            "reason": "Accepted registered 2026 local outputs required; see docs/reproduction.md.",
+            "count": 10
+          },
+          {
+            "reason": "Accepted saved training quality and correlation artifacts are required.",
+            "count": 1
+          },
+          {
+            "reason": "Original saved M4/M5 artifacts are required for evidence tests; see docs/reproduction.md.",
+            "count": 14
+          },
+          {
+            "reason": "Saved real training evidence is optional; run the documented correlation command.",
+            "count": 1
+          }
+        ],
+        "pytest_exit_code": 0,
+        "empirical_artifacts_used": false
+      }
+    },
+    {
+      "run_id": 44642877189,
+      "url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189",
+      "conclusion": "success",
+      "created_at_utc": "2026-11-20T00:04:40Z",
+      "updated_at_utc": "2026-11-20T00:05:06Z",
+      "github_workflow_head_sha": "7c630d97a07c53be64e571918b19adf6a68aabf6",
+      "result": {
+        "environment": {
+          "requested_ref": "7c630d97a07c53be64e571918b19adf6a68aabf6",
+          "checked_out_sha": "7c630d97a07c53be64e571918b19adf6a68aabf6",
+          "workflow_sha": "7c630d97a07c53be64e571918b19adf6a68aabf6",
+          "workflow_ref": "lidonmiguel/eth-volatility-lab/.github/workflows/clean-checkout.yml@refs/heads/main",
+          "run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189",
+          "runner_os": "Linux",
+          "runner_arch": "x86_64",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+          "image_os": "ubuntu26",
+          "image_version": "20261116.202.1",
+          "python": "3.12.12",
+          "implementation": "CPython",
+          "uv": "uv 0.11.24 (x86_64-unknown-linux-gnu)",
+          "packages": {
+            "numpy": "2.3.5",
+            "pandas": "2.3.3",
+            "pyarrow": "24.0.0",
+            "scikit-learn": "1.9.1",
+            "pytest": "9.2.0",
+            "streamlit": "1.66.1",
+            "altair": "6.3.0"
+          },
+          "locks": {
+            "uv.lock": "f95e3418eb7308979f3ff89a5130e68a68ac1e12f89a874084e1537f93bff742",
+            "dashboard/uv.lock": "4672c7ff60d3b13cf858325c1b136314d2f3b8e11d482adf2aef273d5d4a3e4c"
+          }
+        },
+        "audit_passed": true,
+        "frozen_files": 53,
+        "counts": {
+          "tests": 217,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 27,
+          "passed": 190
+        },
+        "skip_reasons": [
+          {
+            "reason": "Accepted local empirical outputs are absent in a source-only checkout.",
+            "count": 1
+          },
+          {
+            "reason": "Accepted registered 2026 local outputs required; see docs/reproduction.md.",
+            "count": 10
+          },
+          {
+            "reason": "Accepted saved training quality and correlation artifacts are required.",
+            "count": 1
+          },
+          {
+            "reason": "Original saved M4/M5 artifacts are required for evidence tests; see docs/reproduction.md.",
+            "count": 14
+          },
+          {
+            "reason": "Saved real training evidence is optional; run the documented correlation command.",
+            "count": 1
+          }
+        ],
+        "pytest_exit_code": 0,
+        "empirical_artifacts_used": false
+      }
+    },
+    {
+      "run_id": 44746195065,
+      "url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746195065",
+      "conclusion": "success",
+      "created_at_utc": "2026-11-20T13:39:17Z",
+      "updated_at_utc": "2026-11-20T13:39:51Z",
+      "github_workflow_head_sha": "daf1984b742ddf479a61c524ed33737e066f7c70",
+      "result": {
+        "environment": {
+          "requested_ref": "daf1984b742ddf479a61c524ed33737e066f7c70",
+          "checked_out_sha": "daf1984b742ddf479a61c524ed33737e066f7c70",
+          "workflow_sha": "daf1984b742ddf479a61c524ed33737e066f7c70",
+          "workflow_ref": "lidonmiguel/eth-volatility-lab/.github/workflows/clean-checkout.yml@refs/heads/main",
+          "run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746195065",
+          "runner_os": "Linux",
+          "runner_arch": "x86_64",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+          "image_os": "ubuntu26",
+          "image_version": "20261116.202.1",
+          "python": "3.12.12",
+          "implementation": "CPython",
+          "uv": "uv 0.11.24 (x86_64-unknown-linux-gnu)",
+          "packages": {
+            "numpy": "2.3.5",
+            "pandas": "2.3.3",
+            "pyarrow": "24.0.0",
+            "scikit-learn": "1.9.1",
+            "pytest": "9.2.0",
+            "streamlit": "1.66.1",
+            "altair": "6.3.0"
+          },
+          "locks": {
+            "uv.lock": "f95e3418eb7308979f3ff89a5130e68a68ac1e12f89a874084e1537f93bff742",
+            "dashboard/uv.lock": "4672c7ff60d3b13cf858325c1b136314d2f3b8e11d482adf2aef273d5d4a3e4c"
+          }
+        },
+        "audit_passed": true,
+        "frozen_files": 53,
+        "counts": {
+          "tests": 228,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 32,
+          "passed": 196
+        },
+        "skip_reasons": [
+          {
+            "reason": "Accepted local empirical outputs are absent in a source-only checkout.",
+            "count": 1
+          },
+          {
+            "reason": "Accepted registered 2026 local outputs required; see docs/reproduction.md.",
+            "count": 10
+          },
+          {
+            "reason": "Accepted saved training quality and correlation artifacts are required.",
+            "count": 1
+          },
+          {
+            "reason": "Completed Numerical Reproduction CI artifacts required for explicit preview check.",
+            "count": 1
+          },
+          {
+            "reason": "Original saved M4/M5 artifacts are required for evidence tests; see docs/reproduction.md.",
+            "count": 14
+          },
+          {
+            "reason": "Reconstructed M4/M5 reports are optional; run Numerical Reproduction CI.",
+            "count": 2
+          },
+          {
+            "reason": "Reconstructed final daily table is optional; run Numerical Reproduction CI.",
+            "count": 1
+          },
+          {
+            "reason": "Reconstructed final evidence is optional; run Numerical Reproduction CI.",
+            "count": 1
+          },
+          {
+            "reason": "Saved real training evidence is optional; run the documented correlation command.",
+            "count": 1
+          }
+        ],
+        "pytest_exit_code": 0,
+        "empirical_artifacts_used": false
+      }
+    }
+  ]
 }

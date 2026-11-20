@@ -1,8 +1,8 @@
 # Third-review verification and presentation follow-up
 
-Initial local attempt checked **2026-11-20**. The owner subsequently authorized commit/push and a manual GitHub Actions verification in the existing private repository. The Windows attempt below remains historical; actual remote runs are recorded separately after completion. No public release, visibility change, new market acquisition or model/evaluation change is authorized.
+Initial local attempt checked **2026-11-20**. The owner subsequently authorized commit/push and a manual GitHub Actions verification in the existing private repository. The Windows attempt below remains historical; actual remote runs are recorded separately after completion. That source-only follow-up authorized no public release, visibility change, new market acquisition or model/evaluation change. The owner later separately authorized the [M4/M5 numerical reproduction](ci/numerical-reproduction.md#latest-execution); its results are distinguished below.
 
-**Current status:** the [two independent CI runs below](#completed-independent-github-actions-verification-2026-11-20) completed successfully: each gives audit passed, 190 passed/27 empirical skips and zero failures/errors. The local Windows attempt is retained for traceability. The real dashboard screenshot remains pending.
+**Current status:** the [two independent CI runs below](#completed-independent-github-actions-verification-2026-11-20) completed successfully: each gives audit passed, 190 passed/27 empirical skips and zero failures/errors. The local Windows attempt is retained for traceability. Real Linux reconstruction-preview captures were subsequently completed in the separately authorized numerical CI; its exact-evidence failure remains explicit. See [the later record](ci/numerical-reproduction.md#latest-execution).
 
 ## Exact-commit reproduction attempt
 
@@ -121,4 +121,4 @@ An initial dispatch returned HTTP 404 before GitHub indexed the newly pushed wor
 
 ### Remaining gap
 
-The **real dashboard screenshot remains pending** until the application can be launched with its accepted local artifacts and actually captured. Source-only CI verifies offline UI/error contracts but cannot supply an empirical dashboard screenshot without those artifacts. The original private registration/release, frozen hashes and model settings remain preserved. Public release, licensing and author-history disclosure remain separate owner decisions.
+The earlier screenshot gap is superseded for the separately authorized Linux **independent reconstruction preview**: [three real captures and provenance](images/numerical-ci/README.md) are now available. The [numerical CI record](ci/numerical-reproduction.md#latest-execution) reports report-tolerance agreement, failed exact hashes and 14 strict-fixture errors; the preview does not establish original-evidence acceptance. The source-only run above itself acquired no market data and supplied no empirical screenshot. The original private registration/release, frozen hashes and model settings remain preserved. Public release, licensing and author-history disclosure remain separate owner decisions.

@@ -17,7 +17,7 @@ A later public copy would establish **public availability of those bytes at that
 - **Local paths/secrets:** the initial tracked-text scan found owner-account links but no matching personal Windows user paths or email-address patterns. This limited pattern scan is not a complete secret/privacy certification. Ignored diagnostics, receipts/access copies, JUnit, caches and Git metadata require separate review and are not proposed for direct publication.
 - **Code license:** no license file/grant is chosen. Review ownership and third-party dependencies/notices before selecting one. Dependency locks identify packages; they do not grant rights to market datasets or generated output.
 - **Derived market output:** aggregate metrics, figures, correlations, fitted coefficients/thresholds and dashboard screenshots are derived from Binance data. Their non-commercial/public-display, attribution, notice and redistribution conditions **still require verification** against the applicable captured/current source terms. Technical availability and this inventory are not permission. No raw candle archive or daily time series is proposed.
-- **Screenshot:** no existing dashboard capture was found; the original M6 screenshot record is null. No image is added. A future capture needs checks for visible identity/path/browser details and data-display conditions. Saved forecast plots are not substituted for a dashboard screenshot.
+- **Screenshot:** the original M6/source-only review found no existing capture; that historical record remains unchanged. The later owner-authorized private numerical CI produced three [actual preview captures](images/numerical-ci/README.md), visually checked for identity/path/browser details and carrying the data notice. This does not authorize public/commercial release. Saved forecast plots are not substituted for dashboard screenshots.
 
 ## Git history identity audit, 2026-11-20
 
@@ -215,7 +215,7 @@ This table enumerates every current tracked file and local candidate source/docu
 | `.cache/**`, `.venv/**`, `.python/**`, package caches | Exclude | Environment/generated bulk and potential host details |
 | `.env*`, credentials, tokens, private keys | Exclude | Secrets; only placeholder-only examples could be considered if introduced |
 | `.git/**` / original history export | Hold | Author/committer/email/signature/privacy review; do not make private history public by accident |
-| Future dashboard screenshot | Not available / not approved | Owner identity and derived-data-display review required before capture/export |
+| Public release of dashboard screenshots | Not approved | Three private preview captures are now available; public/commercial rights and owner review remain separate |
 
 ## Owner decisions before any publication
 
@@ -235,5 +235,8 @@ The owner authorized one-off private M4/M5 reproduction and private CI upload of
 | `docs/ci/numerical-reproduction.md` | Commands, conditions and actual run record | Account/run links; review before public release |
 | Private CI `NOTICE.md`, `summary.json`, `run.log`, `manifest.json` | Allowlisted sanitized evidence | Seven-day private retention; no blanket publication authorization |
 | Private CI `screenshots/{final-evaluation,forecast-explorer,correlations}.png` | Actual app captures, if successful | Derived display; no browser chrome; inspect before sharing publicly |
+| `docs/numerical-ci-results.json` | Sanitized private-run summary, all 370 floating report differences, hashes, counts and browser checks | No raw observations/prediction tables; derived-output notice applies |
+| `docs/images/numerical-ci/{final-evaluation,forecast-explorer,correlations}.png` | Visually reviewed real Linux reconstruction-preview captures | Warning retained, no visible personal/browser details; private inclusion authorized; public/commercial use remains separate |
+| `docs/images/numerical-ci/README.md`, `docs/images/numerical-ci/NOTICE.md` | Capture/run/byte provenance and attribution conditions | Preserve notices and distinguish preview from original exact acceptance |
 
 Choose whether the GitHub identity/original history may be exposed; choose a code/content license after ownership/dependency review; establish the applicable derived-output/display terms and notices; select exact evidence and any later screenshot; decide whether reviewers receive private-original access or a clearly labeled later public copy. No default approval is inferred from this preparation.

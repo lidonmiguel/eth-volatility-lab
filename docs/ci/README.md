@@ -20,7 +20,7 @@ gh workflow run clean-checkout.yml --repo lidonmiguel/eth-volatility-lab --ref m
 
 Then dispatch the same workflow with the full new candidate SHA. Never treat GitHub's run `head_sha` (the workflow definition) as the checked-out source SHA; use the recorded `checked_out_sha`. `CI_RESULT_JSON` in the logs and the job summary provide machine-readable environment, audit result, counts, pytest exit and grouped skip reasons. No test count is invented when installation or collection fails. See [third-review follow-up](../review3-verification.md) for actual execution records and any recovery attempts.
 
-Licensing, public release, author-history exposure and a real dashboard screenshot remain separate. The screenshot is pending until the application can actually be launched and captured; source-only CI does not present synthetic dashboard evidence as an empirical screenshot.
+Licensing, public release and author-history exposure remain separate. These source-only runs supplied no empirical screenshot. The later authorized [numerical CI](numerical-reproduction.md#latest-execution) supplies actual, explicitly labeled reconstruction-preview captures while preserving strict evidence failures.
 
 ## Actual initial executions
 
@@ -28,3 +28,7 @@ Licensing, public release, author-history exposure and a real dashboard screensh
 - [Candidate full-SHA run 44642877189](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189): source `7c630d97a07c53be64e571918b19adf6a68aabf6`; audit passed; **190 passed, 27 skipped, zero failures/errors**.
 
 Both used workflow definition `7c630d97a07c53be64e571918b19adf6a68aabf6`. Both locks were freshly installed. Their runner image/kernel versions differ and are preserved separately in [the CI record](../ci-results.json). Result documentation was recorded after testing; it does not relabel the tested source SHA. The workflow code, research code and locks are unchanged by that result-only documentation update.
+
+## Numerical CI follow-up control
+
+[Run 44746195065](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746195065) verifies the exact numerical-CI candidate `daf1984b742ddf479a61c524ed33737e066f7c70` without empirical artifacts: audit passed, **196 passed / 32 explicit skips / zero failures or errors**. Eleven new CI/preview tests explain the collection increase from 217 to 228. This successful source-only control does not turn the separate [failed exact numerical reproduction](numerical-reproduction.md#latest-execution) into a pass. Real Linux screenshots are now available as a clearly labeled [independent reconstruction preview](../images/numerical-ci/README.md), with original-evidence guards preserved.

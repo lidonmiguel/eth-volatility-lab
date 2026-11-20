@@ -153,6 +153,8 @@ The registered historical evaluation and its read-only presentation are complete
 
 ## Genuine execution gates
 
+**Numerical Reproduction CI executed, 2026-11-20:** the manual exact-SHA M4/M5 workflow verifies all 74 original archives, reconstructs reports/correlations and captures the real Linux app in an explicitly labeled preview. All complete report values agree within `1e-12`, but 11 exact canonical digests fail: empirical suite 202 passed/12 skipped/14 strict-fixture errors. The same SHA passes the source-only control (196 passed/32 skips). Frozen protocols/references remain unchanged. The remaining technical gap is a reviewed portable per-cell comparison policy, not a new model choice or public deployment. [Actual runs, discrepancies, captures and commands](ci/numerical-reproduction.md#latest-execution).
+
 M1 resolved the local interpreter, source/anchor access and yearly quality/eligibility gates. Remaining limitations are explicit missing/invalid dates and historical availability/revision uncertainty. M6 retains a separate reuse/display gate for public presentation. If a later gate fails, record the concrete failure before changing design; never evade access restrictions, replace the market silently or promise ML outperformance.
 
 

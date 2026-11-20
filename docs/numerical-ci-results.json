@@ -1,0 +1,4329 @@
+{
+  "checked_out_sha": "daf1984b742ddf479a61c524ed33737e066f7c70",
+  "workflow_sha": "daf1984b742ddf479a61c524ed33737e066f7c70",
+  "run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746190859",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Linux-7.0.0-1019-azure-x86_64-with-glibc2.43",
+    "image_version": "20261111.196.1",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "24.0.0",
+      "scikit-learn": "1.9.1",
+      "pytest": "9.2.0",
+      "streamlit": "1.66.1",
+      "altair": "6.3.0"
+    }
+  },
+  "terms_sha256": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+  "status": "numerical_discrepancy",
+  "reconstruction_exit": 1,
+  "archives_verified": 74,
+  "archives_expected": 74,
+  "canonical_checks": [
+    {
+      "stage": "development",
+      "item": "report",
+      "expected": "d332603ee81165b2943de2bb03af50e92874c0f0f63b64d8a3698e3bc82b4f6f",
+      "actual": "133ea982ae0956c872fba139886c13515c2bbc7a1caeca80e06839b0c6bf411d",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "development",
+      "item": "common_metrics",
+      "expected": "35d4dd709219bf2980a7aae02dbdd3a2389058aefe469637d6fe679035b2544b",
+      "actual": "61ba7c70f3a93d87677e47d7d7f534d2f54321c98cb2609875af172eb0a91f2f",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "development",
+      "item": "paired_differences",
+      "expected": "044a75d1fd1a6cbef2e08070729a9be5b37fef98acb984afc1da30a8f4c2298b",
+      "actual": "da3d3e464dc6cff1ed86280e07901176d95ffdbf3581b8f0199b8a4a89b69fb2",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "development",
+      "item": "paired_block_intervals",
+      "expected": "cc6ef70053afe1491613d0bfd64819c097bb61f268d74a3683f32e01129f1405",
+      "actual": "d377fa15a0689df2de1cfd242aa8b1f9d04699ad5fd9b022c72af2c5eedec96a",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "report",
+      "expected": "57b3eb5880e3cba5528fbd13d25d0862240d29282eca407a9b6c80dabe77c552",
+      "actual": "70344dca59c1c09c624beb0d77bed31f0237d442e54d10276a5ae982df303574",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "paired_daily_losses",
+      "expected": "b809491d9028c28d100e60bcc428166690e30e2c39465d3fb4a62a76dd5b255b",
+      "actual": "f3335ce00044db4a737e1112e24d9b8c863e1dd662eec735fc46992c8854fdfd",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "common_metrics",
+      "expected": "651707282924b16bb429ac3d7adc56f269c9b8666820ebc0486a2863136e8a8f",
+      "actual": "a361d82b88f926a44c67cf1511aea7c875f992353e6721c33b75db19abad1856",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "paired_block_intervals",
+      "expected": "ea6728f05ce4ae854b2320053befb9a51f4c0732a12aebf3ac9162b450f68451",
+      "actual": "34be66e12f1fbde6739f224508f03a372de1105194c48bb653518a5438fb836a",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "har_predictions",
+      "expected": "8e75d2ae8e8570e760fa2e9e775a1ed46ec112bd2b6c03f7b09c9318cd42fb43",
+      "actual": "f4648fe7d07e9d32de1973e2c0f713a974a05d77ca3d36aa9fe00bf666a687cc",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "persistence_predictions",
+      "expected": "50232315787c0cc5cb694a3f0c66fb2eb7e0c594ab924d1b41a4be96536d0dad",
+      "actual": "88a8540c3af35a02034a18762d72e94b14e18304a7448ed2abc584cf95f3a022",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    },
+    {
+      "stage": "final",
+      "item": "extreme_subgroup_metrics",
+      "expected": "45db14806c4b7dad33e2d6e2beb80edca8ea37904bbd0aaa7450ec1b47465402",
+      "actual": "654389851ac6c7e1314228617900861fd9380884454c97724f2771d6d1347969",
+      "matched": false,
+      "policy": "Exact existing canonical digest; no tolerance relaxation"
+    }
+  ],
+  "aggregate_differences": [
+    {
+      "stage": "development",
+      "kind": "metrics",
+      "selector": {
+        "period": "overall",
+        "model": "ewma"
+      },
+      "field": "mae_volatility_pp",
+      "expected": 0.8024280905854406,
+      "actual": 0.8024280905854407,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "metrics",
+      "selector": {
+        "period": "overall",
+        "model": "har"
+      },
+      "field": "mae_volatility_pp",
+      "expected": 0.9969841109488458,
+      "actual": 0.9969841109488454,
+      "absolute_difference": 3.3306690738754696e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "metrics",
+      "selector": {
+        "period": "overall",
+        "model": "har"
+      },
+      "field": "mean_normalized_qlike",
+      "expected": 0.35598279635716784,
+      "actual": 0.3559827963571678,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "ewma_minus_persistence"
+      },
+      "field": "delta_qlike",
+      "expected": -0.07451032778187017,
+      "actual": -0.07451032778187015,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "ewma_minus_persistence"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.03173353242923243,
+      "actual": -0.03173353242923241,
+      "absolute_difference": 2.0816681711721685e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_persistence"
+      },
+      "field": "delta_qlike",
+      "expected": -0.14162044091209627,
+      "actual": -0.14162044091209636,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_persistence"
+      },
+      "field": "delta_mae_pp",
+      "expected": 0.16282248793417253,
+      "actual": 0.16282248793417234,
+      "absolute_difference": 1.942890293094024e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_persistence"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.025506373886993183,
+      "actual": -0.025506373886993155,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_ewma"
+      },
+      "field": "delta_qlike",
+      "expected": -0.06711011313022613,
+      "actual": -0.0671101131302262,
+      "absolute_difference": 6.938893903907228e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_ewma"
+      },
+      "field": "delta_mae_pp",
+      "expected": 0.19455602036340497,
+      "actual": 0.19455602036340475,
+      "absolute_difference": 2.220446049250313e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_ewma"
+      },
+      "field": "delta_qlike",
+      "expected": -0.11625383036714981,
+      "actual": -0.11625383036714983,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_ewma"
+      },
+      "field": "delta_mae_pp",
+      "expected": 0.006227158542239246,
+      "actual": 0.0062271585422392665,
+      "absolute_difference": 2.0816681711721685e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_har"
+      },
+      "field": "delta_qlike",
+      "expected": -0.04914371723692369,
+      "actual": -0.04914371723692363,
+      "absolute_difference": 6.245004513516506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_har"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.1883288618211657,
+      "actual": -0.1883288618211655,
+      "absolute_difference": 1.942890293094024e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.07451032778187017,
+      "actual": -0.07451032778187015,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.07451032778187017,
+      "actual": -0.07451032778187015,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.15937416347955558,
+      "actual": -0.15937416347955555,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": 0.02456596986963763,
+      "actual": 0.024565969869637622,
+      "absolute_difference": 6.938893903907228e-18,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.03173353242923243,
+      "actual": -0.03173353242923241,
+      "absolute_difference": 2.0816681711721685e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.03173353242923243,
+      "actual": -0.03173353242923241,
+      "absolute_difference": 2.0816681711721685e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.02131898536251687,
+      "actual": 0.021318985362516866,
+      "absolute_difference": 3.469446951953614e-18,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.14162044091209627,
+      "actual": -0.14162044091209636,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.14162044091209627,
+      "actual": -0.14162044091209636,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.3152944129885628,
+      "actual": -0.31529441298856287,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.03080413554178638,
+      "actual": -0.030804135541786383,
+      "absolute_difference": 3.469446951953614e-18,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": 0.16282248793417253,
+      "actual": 0.16282248793417234,
+      "absolute_difference": 1.942890293094024e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": 0.16282248793417253,
+      "actual": 0.16282248793417234,
+      "absolute_difference": 1.942890293094024e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": 0.08891044671965502,
+      "actual": 0.08891044671965491,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.23217787830154774,
+      "actual": 0.23217787830154746,
+      "absolute_difference": 2.7755575615628914e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.10497526708750532,
+      "actual": -0.10497526708750528,
+      "absolute_difference": 4.163336342344337e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.025506373886993183,
+      "actual": -0.025506373886993155,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.025506373886993183,
+      "actual": -0.025506373886993155,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.08758349889295032,
+      "actual": -0.08758349889295025,
+      "absolute_difference": 6.938893903907228e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.031877563453334784,
+      "actual": 0.0318775634533348,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.06711011313022613,
+      "actual": -0.0671101131302262,
+      "absolute_difference": 6.938893903907228e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.06711011313022613,
+      "actual": -0.0671101131302262,
+      "absolute_difference": 6.938893903907228e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.30915414992319906,
+      "actual": -0.3091541499231991,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": 0.07045212291407503,
+      "actual": 0.07045212291407495,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": 0.19455602036340497,
+      "actual": 0.19455602036340475,
+      "absolute_difference": 2.220446049250313e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": 0.19455602036340497,
+      "actual": 0.19455602036340475,
+      "absolute_difference": 2.220446049250313e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": 0.11890715758096504,
+      "actual": 0.1189071575809649,
+      "absolute_difference": 1.3877787807814457e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.26821593188483467,
+      "actual": 0.2682159318848344,
+      "absolute_difference": 2.7755575615628914e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.11625383036714981,
+      "actual": -0.11625383036714983,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.11625383036714981,
+      "actual": -0.11625383036714983,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.01163755609258506,
+      "actual": -0.01163755609258507,
+      "absolute_difference": 1.0408340855860843e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": 0.006227158542239246,
+      "actual": 0.0062271585422392665,
+      "absolute_difference": 2.0816681711721685e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": 0.006227158542239246,
+      "actual": 0.0062271585422392665,
+      "absolute_difference": 2.0816681711721685e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.041560123553520706,
+      "actual": -0.04156012355352072,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.04862749633382714,
+      "actual": 0.04862749633382718,
+      "absolute_difference": 4.163336342344337e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.04914371723692369,
+      "actual": -0.04914371723692363,
+      "absolute_difference": 6.245004513516506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.04914371723692369,
+      "actual": -0.04914371723692363,
+      "absolute_difference": 6.245004513516506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.09215908981245997,
+      "actual": -0.09215908981245985,
+      "absolute_difference": 1.249000902703301e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": 0.008398209938391141,
+      "actual": 0.008398209938391151,
+      "absolute_difference": 1.0408340855860843e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.1883288618211657,
+      "actual": -0.1883288618211655,
+      "absolute_difference": 1.942890293094024e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.1883288618211657,
+      "actual": -0.1883288618211655,
+      "absolute_difference": 1.942890293094024e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.24005850311114046,
+      "actual": -0.24005850311114038,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "development",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": -0.13543294655544122,
+      "actual": -0.13543294655544091,
+      "absolute_difference": 3.0531133177191805e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "metrics",
+      "selector": {
+        "period": "overall",
+        "model": "persistence"
+      },
+      "field": "mean_normalized_qlike",
+      "expected": 0.3871883859624988,
+      "actual": 0.3871883859624989,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "metrics",
+      "selector": {
+        "period": "overall",
+        "model": "ewma"
+      },
+      "field": "mae_volatility_pp",
+      "expected": 1.0266793302566322,
+      "actual": 1.0266793302566324,
+      "absolute_difference": 2.220446049250313e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "metrics",
+      "selector": {
+        "period": "overall",
+        "model": "tree"
+      },
+      "field": "mae_volatility_pp",
+      "expected": 0.9041442827774542,
+      "actual": 0.9041442827774544,
+      "absolute_difference": 2.220446049250313e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "ewma_minus_persistence"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.030233619278591937,
+      "actual": -0.030233619278591965,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_persistence"
+      },
+      "field": "delta_qlike",
+      "expected": -0.1254840158597332,
+      "actual": -0.1254840158597333,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_persistence"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.08166587343513168,
+      "actual": -0.08166587343513171,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_persistence"
+      },
+      "field": "delta_qlike",
+      "expected": -0.1694012608983306,
+      "actual": -0.16940126089833063,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_persistence"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.15276866675776987,
+      "actual": -0.1527686667577698,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_ewma"
+      },
+      "field": "delta_qlike",
+      "expected": -0.04985319981045766,
+      "actual": -0.04985319981045771,
+      "absolute_difference": 4.85722573273506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "har_minus_ewma"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.05143225415653974,
+      "actual": -0.05143225415653975,
+      "absolute_difference": 6.938893903907228e-18,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_ewma"
+      },
+      "field": "delta_qlike",
+      "expected": -0.09377044484905507,
+      "actual": -0.09377044484905503,
+      "absolute_difference": 4.163336342344337e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_ewma"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.12253504747917793,
+      "actual": -0.12253504747917782,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_har"
+      },
+      "field": "delta_qlike",
+      "expected": -0.04391724503859739,
+      "actual": -0.04391724503859733,
+      "absolute_difference": 6.245004513516506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "differences",
+      "selector": {
+        "period": "overall",
+        "comparison": "tree_minus_har"
+      },
+      "field": "delta_mae_pp",
+      "expected": -0.07110279332263818,
+      "actual": -0.07110279332263804,
+      "absolute_difference": 1.3877787807814457e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.13702236631831238,
+      "actual": -0.13702236631831233,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.013644594949845117,
+      "actual": -0.0136445949498451,
+      "absolute_difference": 1.734723475976807e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.030233619278591937,
+      "actual": -0.030233619278591965,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.030233619278591937,
+      "actual": -0.030233619278591965,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.1313952072026937,
+      "actual": -0.13139520720269368,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "ewma_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.06363645149509295,
+      "actual": 0.0636364514950929,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.1254840158597332,
+      "actual": -0.1254840158597333,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.1254840158597332,
+      "actual": -0.1254840158597333,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.18179949674884874,
+      "actual": -0.1817994967488488,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.08166587343513168,
+      "actual": -0.08166587343513171,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.08166587343513168,
+      "actual": -0.08166587343513171,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.15322759189901256,
+      "actual": -0.15322759189901244,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": -0.02273090715780715,
+      "actual": -0.022730907157807224,
+      "absolute_difference": 7.28583859910259e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.1694012608983306,
+      "actual": -0.16940126089833063,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.1694012608983306,
+      "actual": -0.16940126089833063,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.10952905999563974,
+      "actual": -0.10952905999563965,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.15276866675776987,
+      "actual": -0.1527686667577698,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.15276866675776987,
+      "actual": -0.1527686667577698,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.2481229697517565,
+      "actual": -0.24812296975175654,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_persistence",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": -0.07152220007319957,
+      "actual": -0.07152220007319958,
+      "absolute_difference": 1.3877787807814457e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.04985319981045766,
+      "actual": -0.04985319981045771,
+      "absolute_difference": 4.85722573273506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.04985319981045766,
+      "actual": -0.04985319981045771,
+      "absolute_difference": 4.85722573273506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.017729090174322462,
+      "actual": -0.017729090174322542,
+      "absolute_difference": 7.979727989493313e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.05143225415653974,
+      "actual": -0.05143225415653975,
+      "absolute_difference": 6.938893903907228e-18,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.05143225415653974,
+      "actual": -0.05143225415653975,
+      "absolute_difference": 6.938893903907228e-18,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.12850031564850276,
+      "actual": -0.1285003156485028,
+      "absolute_difference": 5.551115123125783e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "har_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": 0.016452449951032063,
+      "actual": 0.01645244995103214,
+      "absolute_difference": 7.632783294297951e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.09377044484905507,
+      "actual": -0.09377044484905503,
+      "absolute_difference": 4.163336342344337e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.09377044484905507,
+      "actual": -0.09377044484905503,
+      "absolute_difference": 4.163336342344337e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.14763459487921585,
+      "actual": -0.14763459487921576,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.05291529827054149,
+      "actual": -0.05291529827054152,
+      "absolute_difference": 2.7755575615628914e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.12253504747917793,
+      "actual": -0.12253504747917782,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.12253504747917793,
+      "actual": -0.12253504747917782,
+      "absolute_difference": 1.1102230246251565e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_low",
+      "expected": -0.18956675806489182,
+      "actual": -0.18956675806489173,
+      "absolute_difference": 8.326672684688674e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_ewma",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": -0.05522356374063583,
+      "actual": -0.0552235637406356,
+      "absolute_difference": 2.2898349882893854e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "covered_mean",
+      "expected": -0.04391724503859739,
+      "actual": -0.04391724503859733,
+      "absolute_difference": 6.245004513516506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "full_mean",
+      "expected": -0.04391724503859739,
+      "actual": -0.04391724503859733,
+      "absolute_difference": 6.245004513516506e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_low",
+      "expected": -0.07442274207079833,
+      "actual": -0.07442274207079828,
+      "absolute_difference": 4.163336342344337e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_qlike"
+      },
+      "field": "ci_high",
+      "expected": -0.014018870445876205,
+      "actual": -0.014018870445876169,
+      "absolute_difference": 3.642919299551295e-17,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "covered_mean",
+      "expected": -0.07110279332263818,
+      "actual": -0.07110279332263804,
+      "absolute_difference": 1.3877787807814457e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "full_mean",
+      "expected": -0.07110279332263818,
+      "actual": -0.07110279332263804,
+      "absolute_difference": 1.3877787807814457e-16,
+      "within_existing_score_atol": true
+    },
+    {
+      "stage": "final",
+      "kind": "intervals",
+      "selector": {
+        "comparison": "tree_minus_har",
+        "block_days": 7,
+        "loss_difference": "delta_mae_pp"
+      },
+      "field": "ci_high",
+      "expected": -0.009019849328403462,
+      "actual": -0.009019849328403244,
+      "absolute_difference": 2.185751579730777e-16,
+      "within_existing_score_atol": true
+    }
+  ],
+  "complete_report_changes": {
+    "development": [
+      {
+        "path": "/metrics/1/mae_volatility_pp",
+        "expected": 0.8024280905854406,
+        "actual": 0.8024280905854407,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/metrics/2/mae_volatility_pp",
+        "expected": 0.9969841109488458,
+        "actual": 0.9969841109488454,
+        "accepted": true,
+        "absolute_difference": 3.3306690738754696e-16
+      },
+      {
+        "path": "/metrics/2/mean_normalized_qlike",
+        "expected": 0.35598279635716784,
+        "actual": 0.3559827963571678,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/metrics/6/mae_volatility_pp",
+        "expected": 1.086740270565665,
+        "actual": 1.0867402705656648,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/6/mean_normalized_qlike",
+        "expected": 0.4637595531798709,
+        "actual": 0.4637595531798708,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/metrics/8/mean_qlike",
+        "expected": -5.75990042395154,
+        "actual": -5.759900423951541,
+        "accepted": true,
+        "absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "path": "/metrics/10/mae_volatility_pp",
+        "expected": 0.9150754844132782,
+        "actual": 0.915075484413278,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/10/mean_normalized_qlike",
+        "expected": 0.25762914395612185,
+        "actual": 0.2576291439561218,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/metrics/11/mean_normalized_qlike",
+        "expected": 0.23041083141253138,
+        "actual": 0.23041083141253135,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/0/delta_qlike",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/differences/0/delta_mae_pp",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/differences/1/delta_qlike",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/differences/1/delta_mae_pp",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/differences/2/delta_mae_pp",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/3/delta_qlike",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/differences/3/delta_mae_pp",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/differences/4/delta_qlike",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/differences/4/delta_mae_pp",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/differences/5/delta_qlike",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/differences/5/delta_mae_pp",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/differences/6/delta_qlike",
+        "expected": -0.0921689272577439,
+        "actual": -0.09216892725774385,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/differences/7/delta_qlike",
+        "expected": -0.16444785732724437,
+        "actual": -0.1644478573272445,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/differences/7/delta_mae_pp",
+        "expected": 0.36178042396103616,
+        "actual": 0.3617804239610358,
+        "accepted": true,
+        "absolute_difference": 3.3306690738754696e-16
+      },
+      {
+        "path": "/differences/9/delta_qlike",
+        "expected": -0.07227893006950051,
+        "actual": -0.07227893006950063,
+        "accepted": true,
+        "absolute_difference": 1.249000902703301e-16
+      },
+      {
+        "path": "/differences/9/delta_mae_pp",
+        "expected": 0.4324672634731857,
+        "actual": 0.4324672634731853,
+        "accepted": true,
+        "absolute_difference": 3.885780586188048e-16
+      },
+      {
+        "path": "/differences/11/delta_qlike",
+        "expected": -0.0731697595056661,
+        "actual": -0.07316975950566598,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/differences/11/delta_mae_pp",
+        "expected": -0.3283170321498719,
+        "actual": -0.3283170321498716,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/differences/12/delta_mae_pp",
+        "expected": 0.0038140210289487704,
+        "actual": 0.003814021028948785,
+        "accepted": true,
+        "absolute_difference": 1.474514954580286e-17
+      },
+      {
+        "path": "/differences/13/delta_qlike",
+        "expected": -0.12078886418351852,
+        "actual": -0.12078886418351856,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/differences/13/delta_mae_pp",
+        "expected": -0.01874021871329314,
+        "actual": -0.018740218713293275,
+        "accepted": true,
+        "absolute_difference": 1.3530843112619095e-16
+      },
+      {
+        "path": "/differences/14/delta_qlike",
+        "expected": -0.14800717672710895,
+        "actual": -0.14800717672710897,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/14/delta_mae_pp",
+        "expected": -0.07932031307602205,
+        "actual": -0.079320313076022,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/differences/15/delta_qlike",
+        "expected": -0.062393214611871924,
+        "actual": -0.062393214611871965,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/differences/15/delta_mae_pp",
+        "expected": -0.022554239742241907,
+        "actual": -0.022554239742242056,
+        "accepted": true,
+        "absolute_difference": 1.491862189340054e-16
+      },
+      {
+        "path": "/differences/16/delta_qlike",
+        "expected": -0.08961152715546239,
+        "actual": -0.0896115271554624,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/differences/16/delta_mae_pp",
+        "expected": -0.08313433410497083,
+        "actual": -0.0831343341049708,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/17/delta_qlike",
+        "expected": -0.027218312543590466,
+        "actual": -0.027218312543590435,
+        "accepted": true,
+        "absolute_difference": 3.122502256758253e-17
+      },
+      {
+        "path": "/differences/17/delta_mae_pp",
+        "expected": -0.06058009436272892,
+        "actual": -0.06058009436272873,
+        "accepted": true,
+        "absolute_difference": 1.8735013540549517e-16
+      },
+      {
+        "path": "/bootstrap/0/covered_mean",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/0/full_mean",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/0/ci_low",
+        "expected": -0.15937416347955558,
+        "actual": -0.15937416347955555,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/0/ci_high",
+        "expected": 0.02456596986963763,
+        "actual": 0.024565969869637622,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/bootstrap/1/covered_mean",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/1/full_mean",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/1/ci_high",
+        "expected": 0.02131898536251687,
+        "actual": 0.021318985362516866,
+        "accepted": true,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "path": "/bootstrap/2/covered_mean",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/2/full_mean",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/3/covered_mean",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/3/full_mean",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/3/ci_low",
+        "expected": -0.08738887997003396,
+        "actual": -0.08738887997003394,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/3/ci_high",
+        "expected": 0.01694181556497809,
+        "actual": 0.016941815564978115,
+        "accepted": true,
+        "absolute_difference": 2.42861286636753e-17
+      },
+      {
+        "path": "/bootstrap/4/covered_mean",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/4/full_mean",
+        "expected": -0.07451032778187017,
+        "actual": -0.07451032778187015,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/4/ci_low",
+        "expected": -0.15900429702692526,
+        "actual": -0.15900429702692517,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/4/ci_high",
+        "expected": 0.03441633101516685,
+        "actual": 0.03441633101516687,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/5/covered_mean",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/5/full_mean",
+        "expected": -0.03173353242923243,
+        "actual": -0.03173353242923241,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/5/ci_low",
+        "expected": -0.08183480616151263,
+        "actual": -0.08183480616151255,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/5/ci_high",
+        "expected": 0.013639633594639386,
+        "actual": 0.01363963359463942,
+        "accepted": true,
+        "absolute_difference": 3.2959746043559335e-17
+      },
+      {
+        "path": "/bootstrap/6/covered_mean",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/6/full_mean",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/6/ci_low",
+        "expected": -0.3152944129885628,
+        "actual": -0.31529441298856287,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/bootstrap/6/ci_high",
+        "expected": -0.03080413554178638,
+        "actual": -0.030804135541786383,
+        "accepted": true,
+        "absolute_difference": 3.469446951953614e-18
+      },
+      {
+        "path": "/bootstrap/7/covered_mean",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/7/full_mean",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/7/ci_low",
+        "expected": 0.08891044671965502,
+        "actual": 0.08891044671965491,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/bootstrap/7/ci_high",
+        "expected": 0.23217787830154774,
+        "actual": 0.23217787830154746,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/8/covered_mean",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/8/full_mean",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/8/ci_low",
+        "expected": -0.30804183507205646,
+        "actual": -0.3080418350720564,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/bootstrap/8/ci_high",
+        "expected": -0.03565820425921753,
+        "actual": -0.035658204259217605,
+        "accepted": true,
+        "absolute_difference": 7.632783294297951e-17
+      },
+      {
+        "path": "/bootstrap/9/covered_mean",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/9/full_mean",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/9/ci_low",
+        "expected": 0.06892112938253248,
+        "actual": 0.06892112938253234,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/bootstrap/9/ci_high",
+        "expected": 0.2507921791708353,
+        "actual": 0.25079217917083513,
+        "accepted": true,
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "path": "/bootstrap/10/covered_mean",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/10/full_mean",
+        "expected": -0.14162044091209627,
+        "actual": -0.14162044091209636,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/10/ci_low",
+        "expected": -0.27465157365740994,
+        "actual": -0.27465157365741,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/bootstrap/10/ci_high",
+        "expected": -0.03980021426524326,
+        "actual": -0.03980021426524341,
+        "accepted": true,
+        "absolute_difference": 1.5265566588595902e-16
+      },
+      {
+        "path": "/bootstrap/11/covered_mean",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/11/full_mean",
+        "expected": 0.16282248793417253,
+        "actual": 0.16282248793417234,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/11/ci_low",
+        "expected": 0.053730496333873806,
+        "actual": 0.05373049633387353,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/11/ci_high",
+        "expected": 0.29259125966574784,
+        "actual": 0.2925912596657476,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/12/ci_high",
+        "expected": -0.10497526708750532,
+        "actual": -0.10497526708750528,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/bootstrap/13/covered_mean",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/13/full_mean",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/13/ci_low",
+        "expected": -0.08758349889295032,
+        "actual": -0.08758349889295025,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/13/ci_high",
+        "expected": 0.031877563453334784,
+        "actual": 0.0318775634533348,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/14/ci_high",
+        "expected": -0.11210783521863021,
+        "actual": -0.11210783521863026,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/bootstrap/15/covered_mean",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/15/full_mean",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/15/ci_low",
+        "expected": -0.09345201382369754,
+        "actual": -0.09345201382369757,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/15/ci_high",
+        "expected": 0.03420291116051317,
+        "actual": 0.034202911160513216,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/bootstrap/17/covered_mean",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/17/full_mean",
+        "expected": -0.025506373886993183,
+        "actual": -0.025506373886993155,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/17/ci_low",
+        "expected": -0.09577525527735425,
+        "actual": -0.0957752552773542,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/bootstrap/18/covered_mean",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/18/full_mean",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/18/ci_low",
+        "expected": -0.30915414992319906,
+        "actual": -0.3091541499231991,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/bootstrap/18/ci_high",
+        "expected": 0.07045212291407503,
+        "actual": 0.07045212291407495,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/19/covered_mean",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/19/full_mean",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/19/ci_low",
+        "expected": 0.11890715758096504,
+        "actual": 0.1189071575809649,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/bootstrap/19/ci_high",
+        "expected": 0.26821593188483467,
+        "actual": 0.2682159318848344,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/20/covered_mean",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/20/full_mean",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/20/ci_low",
+        "expected": -0.32371435135299054,
+        "actual": -0.3237143513529906,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/bootstrap/20/ci_high",
+        "expected": 0.07210316648024158,
+        "actual": 0.07210316648024148,
+        "accepted": true,
+        "absolute_difference": 9.71445146547012e-17
+      },
+      {
+        "path": "/bootstrap/21/covered_mean",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/21/full_mean",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/21/ci_low",
+        "expected": 0.10337867045324943,
+        "actual": 0.10337867045324926,
+        "accepted": true,
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "path": "/bootstrap/21/ci_high",
+        "expected": 0.28991915708676447,
+        "actual": 0.2899191570867642,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/22/covered_mean",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/22/full_mean",
+        "expected": -0.06711011313022613,
+        "actual": -0.0671101131302262,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/22/ci_low",
+        "expected": -0.28906058139241203,
+        "actual": -0.28906058139241214,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/bootstrap/22/ci_high",
+        "expected": 0.06826405641040768,
+        "actual": 0.06826405641040761,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/bootstrap/23/covered_mean",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/23/full_mean",
+        "expected": 0.19455602036340497,
+        "actual": 0.19455602036340475,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/bootstrap/23/ci_low",
+        "expected": 0.08086514412377548,
+        "actual": 0.0808651441237751,
+        "accepted": true,
+        "absolute_difference": 3.7470027081099033e-16
+      },
+      {
+        "path": "/bootstrap/23/ci_high",
+        "expected": 0.32852540429160776,
+        "actual": 0.3285254042916075,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/24/covered_mean",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/24/full_mean",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/24/ci_high",
+        "expected": -0.01163755609258506,
+        "actual": -0.01163755609258507,
+        "accepted": true,
+        "absolute_difference": 1.0408340855860843e-17
+      },
+      {
+        "path": "/bootstrap/25/covered_mean",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/25/full_mean",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/25/ci_low",
+        "expected": -0.041560123553520706,
+        "actual": -0.04156012355352072,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/25/ci_high",
+        "expected": 0.04862749633382714,
+        "actual": 0.04862749633382718,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/bootstrap/26/covered_mean",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/26/full_mean",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/26/ci_high",
+        "expected": -0.014174369982699647,
+        "actual": -0.014174369982699645,
+        "accepted": true,
+        "absolute_difference": 1.734723475976807e-18
+      },
+      {
+        "path": "/bootstrap/27/covered_mean",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/27/full_mean",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/27/ci_high",
+        "expected": 0.05811978993235517,
+        "actual": 0.05811978993235521,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/bootstrap/28/covered_mean",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/28/full_mean",
+        "expected": -0.11625383036714981,
+        "actual": -0.11625383036714983,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/bootstrap/28/ci_high",
+        "expected": -0.01467813352176829,
+        "actual": -0.014678133521768279,
+        "accepted": true,
+        "absolute_difference": 1.0408340855860843e-17
+      },
+      {
+        "path": "/bootstrap/29/covered_mean",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/29/full_mean",
+        "expected": 0.006227158542239246,
+        "actual": 0.0062271585422392665,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/29/ci_low",
+        "expected": -0.05128976072853906,
+        "actual": -0.05128976072853904,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/bootstrap/29/ci_high",
+        "expected": 0.06802408564795648,
+        "actual": 0.0680240856479565,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/bootstrap/30/covered_mean",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/bootstrap/30/full_mean",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/bootstrap/30/ci_low",
+        "expected": -0.09215908981245997,
+        "actual": -0.09215908981245985,
+        "accepted": true,
+        "absolute_difference": 1.249000902703301e-16
+      },
+      {
+        "path": "/bootstrap/30/ci_high",
+        "expected": 0.008398209938391141,
+        "actual": 0.008398209938391151,
+        "accepted": true,
+        "absolute_difference": 1.0408340855860843e-17
+      },
+      {
+        "path": "/bootstrap/31/covered_mean",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/31/full_mean",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/31/ci_low",
+        "expected": -0.24005850311114046,
+        "actual": -0.24005850311114038,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/bootstrap/31/ci_high",
+        "expected": -0.13543294655544122,
+        "actual": -0.13543294655544091,
+        "accepted": true,
+        "absolute_difference": 3.0531133177191805e-16
+      },
+      {
+        "path": "/bootstrap/32/covered_mean",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/bootstrap/32/full_mean",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/bootstrap/32/ci_low",
+        "expected": -0.0915611274584057,
+        "actual": -0.09156112745840556,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/bootstrap/32/ci_high",
+        "expected": 0.00770254696084322,
+        "actual": 0.007702546960843256,
+        "accepted": true,
+        "absolute_difference": 3.5561831257524545e-17
+      },
+      {
+        "path": "/bootstrap/33/covered_mean",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/33/full_mean",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/33/ci_low",
+        "expected": -0.2526668381176092,
+        "actual": -0.2526668381176089,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/33/ci_high",
+        "expected": -0.1270605122005759,
+        "actual": -0.1270605122005758,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/bootstrap/34/covered_mean",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/bootstrap/34/full_mean",
+        "expected": -0.04914371723692369,
+        "actual": -0.04914371723692363,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/bootstrap/34/ci_low",
+        "expected": -0.09381476881924106,
+        "actual": -0.0938147688192408,
+        "accepted": true,
+        "absolute_difference": 2.498001805406602e-16
+      },
+      {
+        "path": "/bootstrap/34/ci_high",
+        "expected": -0.006573889652205288,
+        "actual": -0.006573889652205215,
+        "accepted": true,
+        "absolute_difference": 7.37257477290143e-17
+      },
+      {
+        "path": "/bootstrap/35/covered_mean",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/35/full_mean",
+        "expected": -0.1883288618211657,
+        "actual": -0.1883288618211655,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/bootstrap/35/ci_low",
+        "expected": -0.2691821353213961,
+        "actual": -0.26918213532139584,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/bootstrap/35/ci_high",
+        "expected": -0.1178881464533056,
+        "actual": -0.11788814645330557,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      }
+    ],
+    "final": [
+      {
+        "path": "/metrics/0/mean_normalized_qlike",
+        "expected": 0.3871883859624988,
+        "actual": 0.3871883859624989,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/metrics/1/mae_volatility_pp",
+        "expected": 1.0266793302566322,
+        "actual": 1.0266793302566324,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/3/mae_volatility_pp",
+        "expected": 0.9041442827774542,
+        "actual": 0.9041442827774544,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/5/mae_volatility_pp",
+        "expected": 1.4154585045245536,
+        "actual": 1.4154585045245538,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/5/mean_normalized_qlike",
+        "expected": 0.4003611174748828,
+        "actual": 0.40036111747488295,
+        "accepted": true,
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "path": "/metrics/7/mae_volatility_pp",
+        "expected": 1.0689716296135923,
+        "actual": 1.0689716296135925,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/7/mean_normalized_qlike",
+        "expected": 0.23149765787547213,
+        "actual": 0.23149765787547208,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/metrics/8/mae_volatility_pp",
+        "expected": 1.015739624658786,
+        "actual": 1.0157396246587862,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/9/mae_volatility_pp",
+        "expected": 1.0332161916675269,
+        "actual": 1.0332161916675264,
+        "accepted": true,
+        "absolute_difference": 4.440892098500626e-16
+      },
+      {
+        "path": "/metrics/10/mae_volatility_pp",
+        "expected": 0.9409614487119378,
+        "actual": 0.940961448711938,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/10/mean_normalized_qlike",
+        "expected": 0.21269957178861199,
+        "actual": 0.21269957178861196,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/metrics/11/mean_qlike",
+        "expected": -5.57650924298774,
+        "actual": -5.576509242987739,
+        "accepted": true,
+        "absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "path": "/metrics/13/mean_normalized_qlike",
+        "expected": 0.17177809463544208,
+        "actual": 0.17177809463544205,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/metrics/14/mae_volatility_pp",
+        "expected": 0.7354292046446783,
+        "actual": 0.7354292046446781,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/14/mean_normalized_qlike",
+        "expected": 0.17042875757389736,
+        "actual": 0.17042875757389728,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/metrics/16/mae_volatility_pp",
+        "expected": 1.1155526993292897,
+        "actual": 1.1155526993292895,
+        "accepted": true,
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/metrics/16/mean_normalized_qlike",
+        "expected": 0.49541692822382166,
+        "actual": 0.4954169282238217,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/metrics/17/mean_qlike",
+        "expected": -5.476223415963696,
+        "actual": -5.476223415963697,
+        "accepted": true,
+        "absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "path": "/metrics/18/mae_volatility_pp",
+        "expected": 0.989066973143595,
+        "actual": 0.9890669731435947,
+        "accepted": true,
+        "absolute_difference": 3.3306690738754696e-16
+      },
+      {
+        "path": "/metrics/19/mae_volatility_pp",
+        "expected": 0.9074432688484194,
+        "actual": 0.9074432688484199,
+        "accepted": true,
+        "absolute_difference": 4.440892098500626e-16
+      },
+      {
+        "path": "/metrics/19/mean_normalized_qlike",
+        "expected": 0.28482996998710336,
+        "actual": 0.28482996998710347,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/differences/0/delta_mae_pp",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/1/delta_qlike",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/differences/1/delta_mae_pp",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/2/delta_qlike",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/2/delta_mae_pp",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/differences/3/delta_qlike",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/differences/3/delta_mae_pp",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/differences/4/delta_qlike",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/differences/4/delta_mae_pp",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/differences/5/delta_qlike",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/differences/5/delta_mae_pp",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/differences/6/delta_qlike",
+        "expected": -0.09535462310834614,
+        "actual": -0.09535462310834603,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/differences/6/delta_mae_pp",
+        "expected": 0.032533612896274475,
+        "actual": 0.03253361289627468,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-16
+      },
+      {
+        "path": "/differences/7/delta_qlike",
+        "expected": -0.15592165441882117,
+        "actual": -0.15592165441882122,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/differences/7/delta_mae_pp",
+        "expected": -0.1419910851035424,
+        "actual": -0.14199108510354225,
+        "accepted": true,
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "path": "/differences/8/delta_mae_pp",
+        "expected": -0.313953262014687,
+        "actual": -0.3139532620146868,
+        "accepted": true,
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "path": "/differences/9/delta_qlike",
+        "expected": -0.060567031310475014,
+        "actual": -0.060567031310475146,
+        "accepted": true,
+        "absolute_difference": 1.3183898417423734e-16
+      },
+      {
+        "path": "/differences/9/delta_mae_pp",
+        "expected": -0.17452469799981685,
+        "actual": -0.17452469799981693,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/differences/10/delta_qlike",
+        "expected": -0.1688634595994107,
+        "actual": -0.1688634595994108,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/differences/11/delta_mae_pp",
+        "expected": -0.1719621769111446,
+        "actual": -0.17196217691114454,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/differences/12/delta_qlike",
+        "expected": -0.023296343223144403,
+        "actual": -0.023296343223144382,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/differences/12/delta_mae_pp",
+        "expected": 0.017476567008740694,
+        "actual": 0.01747656700874035,
+        "accepted": true,
+        "absolute_difference": 3.434752482434078e-16
+      },
+      {
+        "path": "/differences/13/delta_qlike",
+        "expected": -0.09101871122178862,
+        "actual": -0.09101871122178859,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/13/delta_mae_pp",
+        "expected": -0.07477817594684823,
+        "actual": -0.0747781759468484,
+        "accepted": true,
+        "absolute_difference": 1.6653345369377348e-16
+      },
+      {
+        "path": "/differences/14/delta_qlike",
+        "expected": -0.09499767734519383,
+        "actual": -0.09499767734519379,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/differences/14/delta_mae_pp",
+        "expected": -0.043798786674534185,
+        "actual": -0.04379878667453438,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/differences/15/delta_qlike",
+        "expected": -0.0677223679986442,
+        "actual": -0.06772236799864421,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/differences/15/delta_mae_pp",
+        "expected": -0.09225474295558891,
+        "actual": -0.09225474295558873,
+        "accepted": true,
+        "absolute_difference": 1.8041124150158794e-16
+      },
+      {
+        "path": "/differences/16/delta_qlike",
+        "expected": -0.07170133412204943,
+        "actual": -0.07170133412204942,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/differences/16/delta_mae_pp",
+        "expected": -0.0612753536832749,
+        "actual": -0.06127535368327472,
+        "accepted": true,
+        "absolute_difference": 1.8041124150158794e-16
+      },
+      {
+        "path": "/differences/17/delta_qlike",
+        "expected": -0.003978966123405236,
+        "actual": -0.003978966123405207,
+        "accepted": true,
+        "absolute_difference": 2.949029909160572e-17
+      },
+      {
+        "path": "/differences/17/delta_mae_pp",
+        "expected": 0.030979389272314032,
+        "actual": 0.03097938927231401,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/differences/18/delta_mae_pp",
+        "expected": -0.04634153515010023,
+        "actual": -0.04634153515010025,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/differences/19/delta_qlike",
+        "expected": -0.08492584104874851,
+        "actual": -0.08492584104874865,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/differences/19/delta_mae_pp",
+        "expected": 0.015354942127639768,
+        "actual": 0.015354942127639614,
+        "accepted": true,
+        "absolute_difference": 1.5439038936193583e-16
+      },
+      {
+        "path": "/differences/20/delta_qlike",
+        "expected": -0.1090548259565419,
+        "actual": -0.10905482595654187,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/20/delta_mae_pp",
+        "expected": -0.0475327455830597,
+        "actual": -0.04753274558305984,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/differences/21/delta_qlike",
+        "expected": -0.001349337061544657,
+        "actual": -0.0013493370615447874,
+        "accepted": true,
+        "absolute_difference": 1.3032110113275763e-16
+      },
+      {
+        "path": "/differences/21/delta_mae_pp",
+        "expected": 0.06169647727773999,
+        "actual": 0.06169647727773987,
+        "accepted": true,
+        "absolute_difference": 1.1796119636642288e-16
+      },
+      {
+        "path": "/differences/22/delta_qlike",
+        "expected": -0.02547832196933803,
+        "actual": -0.025478321969338004,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/differences/22/delta_mae_pp",
+        "expected": -0.0011912104329594682,
+        "actual": -0.0011912104329595938,
+        "accepted": true,
+        "absolute_difference": 1.2555061157382141e-16
+      },
+      {
+        "path": "/differences/23/delta_qlike",
+        "expected": -0.024128984907793374,
+        "actual": -0.024128984907793215,
+        "accepted": true,
+        "absolute_difference": 1.5959455978986625e-16
+      },
+      {
+        "path": "/differences/23/delta_mae_pp",
+        "expected": -0.06288768771069947,
+        "actual": -0.06288768771069946,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/differences/24/delta_qlike",
+        "expected": -0.10015571932723408,
+        "actual": -0.10015571932723422,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/differences/24/delta_mae_pp",
+        "expected": -0.12272002784061896,
+        "actual": -0.12272002784061886,
+        "accepted": true,
+        "absolute_difference": 9.71445146547012e-17
+      },
+      {
+        "path": "/differences/25/delta_qlike",
+        "expected": -0.17035692166783803,
+        "actual": -0.1703569216678381,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/differences/26/delta_qlike",
+        "expected": -0.21058695823671816,
+        "actual": -0.21058695823671822,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/differences/26/delta_mae_pp",
+        "expected": -0.20810943048087024,
+        "actual": -0.20810943048086977,
+        "accepted": true,
+        "absolute_difference": 4.718447854656915e-16
+      },
+      {
+        "path": "/differences/27/delta_qlike",
+        "expected": -0.07020120234060394,
+        "actual": -0.07020120234060388,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/differences/27/delta_mae_pp",
+        "expected": -0.0037656983450757926,
+        "actual": -0.003765698345075884,
+        "accepted": true,
+        "absolute_difference": 9.150666335777657e-17
+      },
+      {
+        "path": "/differences/28/delta_qlike",
+        "expected": -0.11043123890948407,
+        "actual": -0.11043123890948396,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/differences/28/delta_mae_pp",
+        "expected": -0.08538940264025126,
+        "actual": -0.08538940264025087,
+        "accepted": true,
+        "absolute_difference": 3.885780586188048e-16
+      },
+      {
+        "path": "/differences/29/delta_qlike",
+        "expected": -0.040230036568880134,
+        "actual": -0.0402300365688801,
+        "accepted": true,
+        "absolute_difference": 3.469446951953614e-17
+      },
+      {
+        "path": "/differences/29/delta_mae_pp",
+        "expected": -0.08162370429517547,
+        "actual": -0.08162370429517497,
+        "accepted": true,
+        "absolute_difference": 4.996003610813204e-16
+      },
+      {
+        "path": "/intervals/0/ci_low",
+        "expected": -0.13702236631831238,
+        "actual": -0.13702236631831233,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/0/ci_high",
+        "expected": -0.013644594949845117,
+        "actual": -0.0136445949498451,
+        "accepted": true,
+        "absolute_difference": 1.734723475976807e-17
+      },
+      {
+        "path": "/intervals/1/covered_mean",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/1/full_mean",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/1/ci_low",
+        "expected": -0.1313952072026937,
+        "actual": -0.13139520720269368,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/1/ci_high",
+        "expected": 0.06363645149509295,
+        "actual": 0.0636364514950929,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/2/ci_low",
+        "expected": -0.12765709522338453,
+        "actual": -0.12765709522338448,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/2/ci_high",
+        "expected": -0.017705286173407046,
+        "actual": -0.017705286173407102,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/3/covered_mean",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/3/full_mean",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/3/ci_low",
+        "expected": -0.1324809128589395,
+        "actual": -0.13248091285893948,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/3/ci_high",
+        "expected": 0.05586002507691407,
+        "actual": 0.05586002507691406,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/intervals/4/ci_low",
+        "expected": -0.11306919763531527,
+        "actual": -0.11306919763531519,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/4/ci_high",
+        "expected": -0.020341115329358922,
+        "actual": -0.020341115329358887,
+        "accepted": true,
+        "absolute_difference": 3.469446951953614e-17
+      },
+      {
+        "path": "/intervals/5/covered_mean",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/5/full_mean",
+        "expected": -0.030233619278591937,
+        "actual": -0.030233619278591965,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/5/ci_low",
+        "expected": -0.10058153986781315,
+        "actual": -0.10058153986781321,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/5/ci_high",
+        "expected": 0.029051438395029914,
+        "actual": 0.029051438395029647,
+        "accepted": true,
+        "absolute_difference": 2.671474153004283e-16
+      },
+      {
+        "path": "/intervals/6/covered_mean",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/6/full_mean",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/6/ci_low",
+        "expected": -0.18179949674884874,
+        "actual": -0.1817994967488488,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/7/covered_mean",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/7/full_mean",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/7/ci_low",
+        "expected": -0.15322759189901256,
+        "actual": -0.15322759189901244,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/7/ci_high",
+        "expected": -0.02273090715780715,
+        "actual": -0.022730907157807224,
+        "accepted": true,
+        "absolute_difference": 7.28583859910259e-17
+      },
+      {
+        "path": "/intervals/8/covered_mean",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/8/full_mean",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/8/ci_low",
+        "expected": -0.1775807540742286,
+        "actual": -0.17758075407422858,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/8/ci_high",
+        "expected": -0.07959447472752632,
+        "actual": -0.07959447472752645,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/9/covered_mean",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/9/full_mean",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/9/ci_low",
+        "expected": -0.15870875524631908,
+        "actual": -0.15870875524631917,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/9/ci_high",
+        "expected": -0.016785438654525316,
+        "actual": -0.01678543865452546,
+        "accepted": true,
+        "absolute_difference": 1.457167719820518e-16
+      },
+      {
+        "path": "/intervals/10/covered_mean",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/10/full_mean",
+        "expected": -0.1254840158597332,
+        "actual": -0.1254840158597333,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/10/ci_low",
+        "expected": -0.1677402228756401,
+        "actual": -0.1677402228756402,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/11/covered_mean",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/11/full_mean",
+        "expected": -0.08166587343513168,
+        "actual": -0.08166587343513171,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/11/ci_low",
+        "expected": -0.14737742183907265,
+        "actual": -0.14737742183907268,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/11/ci_high",
+        "expected": -0.024375399518853133,
+        "actual": -0.024375399518853234,
+        "accepted": true,
+        "absolute_difference": 1.0061396160665481e-16
+      },
+      {
+        "path": "/intervals/12/covered_mean",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/12/full_mean",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/12/ci_high",
+        "expected": -0.10952905999563974,
+        "actual": -0.10952905999563965,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/13/covered_mean",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/13/full_mean",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/13/ci_low",
+        "expected": -0.2481229697517565,
+        "actual": -0.24812296975175654,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/13/ci_high",
+        "expected": -0.07152220007319957,
+        "actual": -0.07152220007319958,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/intervals/14/covered_mean",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/14/full_mean",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/14/ci_high",
+        "expected": -0.10490831031558069,
+        "actual": -0.10490831031558066,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/15/covered_mean",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/15/full_mean",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/15/ci_low",
+        "expected": -0.24925612482078768,
+        "actual": -0.2492561248207876,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/15/ci_high",
+        "expected": -0.06499296938873841,
+        "actual": -0.06499296938873843,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/intervals/16/covered_mean",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/16/full_mean",
+        "expected": -0.1694012608983306,
+        "actual": -0.16940126089833063,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/16/ci_high",
+        "expected": -0.09717680912313072,
+        "actual": -0.09717680912313073,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/intervals/17/covered_mean",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/17/full_mean",
+        "expected": -0.15276866675776987,
+        "actual": -0.1527686667577698,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/17/ci_low",
+        "expected": -0.24500650955317552,
+        "actual": -0.24500650955317532,
+        "accepted": true,
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/intervals/17/ci_high",
+        "expected": -0.06824292480882749,
+        "actual": -0.06824292480882753,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/18/covered_mean",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/intervals/18/full_mean",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/intervals/18/ci_high",
+        "expected": -0.017729090174322462,
+        "actual": -0.017729090174322542,
+        "accepted": true,
+        "absolute_difference": 7.979727989493313e-17
+      },
+      {
+        "path": "/intervals/19/covered_mean",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/19/full_mean",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/19/ci_low",
+        "expected": -0.12850031564850276,
+        "actual": -0.1285003156485028,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/19/ci_high",
+        "expected": 0.016452449951032063,
+        "actual": 0.01645244995103214,
+        "accepted": true,
+        "absolute_difference": 7.632783294297951e-17
+      },
+      {
+        "path": "/intervals/20/covered_mean",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/intervals/20/full_mean",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/intervals/20/ci_low",
+        "expected": -0.0916191770937008,
+        "actual": -0.09161917709370085,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/20/ci_high",
+        "expected": -0.021068228493927702,
+        "actual": -0.021068228493927744,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/21/covered_mean",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/21/full_mean",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/21/ci_low",
+        "expected": -0.12890990811141567,
+        "actual": -0.12890990811141564,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/21/ci_high",
+        "expected": 0.021481242360161128,
+        "actual": 0.021481242360161145,
+        "accepted": true,
+        "absolute_difference": 1.734723475976807e-17
+      },
+      {
+        "path": "/intervals/22/covered_mean",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/intervals/22/full_mean",
+        "expected": -0.04985319981045766,
+        "actual": -0.04985319981045771,
+        "accepted": true,
+        "absolute_difference": 4.85722573273506e-17
+      },
+      {
+        "path": "/intervals/22/ci_low",
+        "expected": -0.08972892717375673,
+        "actual": -0.08972892717375683,
+        "accepted": true,
+        "absolute_difference": 9.71445146547012e-17
+      },
+      {
+        "path": "/intervals/22/ci_high",
+        "expected": -0.020110997849550782,
+        "actual": -0.020110997849550824,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/23/covered_mean",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/23/full_mean",
+        "expected": -0.05143225415653974,
+        "actual": -0.05143225415653975,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/23/ci_low",
+        "expected": -0.12121973733633046,
+        "actual": -0.12121973733633047,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/intervals/23/ci_high",
+        "expected": 0.019867563264333896,
+        "actual": 0.01986756326433389,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-18
+      },
+      {
+        "path": "/intervals/24/covered_mean",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/24/full_mean",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/24/ci_low",
+        "expected": -0.14763459487921585,
+        "actual": -0.14763459487921576,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/24/ci_high",
+        "expected": -0.05291529827054149,
+        "actual": -0.05291529827054152,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/25/covered_mean",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/25/full_mean",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/25/ci_low",
+        "expected": -0.18956675806489182,
+        "actual": -0.18956675806489173,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/25/ci_high",
+        "expected": -0.05522356374063583,
+        "actual": -0.0552235637406356,
+        "accepted": true,
+        "absolute_difference": 2.2898349882893854e-16
+      },
+      {
+        "path": "/intervals/26/covered_mean",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/26/full_mean",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/26/ci_low",
+        "expected": -0.1437145773770046,
+        "actual": -0.14371457737700458,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/26/ci_high",
+        "expected": -0.052714617167164,
+        "actual": -0.05271461716716398,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/intervals/27/covered_mean",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/27/full_mean",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/27/ci_low",
+        "expected": -0.1972812366531564,
+        "actual": -0.1972812366531561,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-16
+      },
+      {
+        "path": "/intervals/27/ci_high",
+        "expected": -0.04513690635533899,
+        "actual": -0.045136906355338915,
+        "accepted": true,
+        "absolute_difference": 7.632783294297951e-17
+      },
+      {
+        "path": "/intervals/28/covered_mean",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/28/full_mean",
+        "expected": -0.09377044484905507,
+        "actual": -0.09377044484905503,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/28/ci_low",
+        "expected": -0.1444501686227482,
+        "actual": -0.14445016862274815,
+        "accepted": true,
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/intervals/28/ci_high",
+        "expected": -0.04856147768036865,
+        "actual": -0.04856147768036867,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/intervals/29/covered_mean",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/29/full_mean",
+        "expected": -0.12253504747917793,
+        "actual": -0.12253504747917782,
+        "accepted": true,
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/intervals/29/ci_low",
+        "expected": -0.21222619561134146,
+        "actual": -0.21222619561134143,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/29/ci_high",
+        "expected": -0.0362773443542765,
+        "actual": -0.03627734435427646,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/30/covered_mean",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/intervals/30/full_mean",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/intervals/30/ci_low",
+        "expected": -0.07442274207079833,
+        "actual": -0.07442274207079828,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/30/ci_high",
+        "expected": -0.014018870445876205,
+        "actual": -0.014018870445876169,
+        "accepted": true,
+        "absolute_difference": 3.642919299551295e-17
+      },
+      {
+        "path": "/intervals/31/covered_mean",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/31/full_mean",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/31/ci_high",
+        "expected": -0.009019849328403462,
+        "actual": -0.009019849328403244,
+        "accepted": true,
+        "absolute_difference": 2.185751579730777e-16
+      },
+      {
+        "path": "/intervals/32/covered_mean",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/intervals/32/full_mean",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/intervals/32/ci_low",
+        "expected": -0.07062097063905828,
+        "actual": -0.07062097063905821,
+        "accepted": true,
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/intervals/32/ci_high",
+        "expected": -0.012604385675523208,
+        "actual": -0.012604385675523164,
+        "accepted": true,
+        "absolute_difference": 4.336808689942018e-17
+      },
+      {
+        "path": "/intervals/33/covered_mean",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/33/full_mean",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/33/ci_low",
+        "expected": -0.12057718356181658,
+        "actual": -0.12057718356181656,
+        "accepted": true,
+        "absolute_difference": 2.7755575615628914e-17
+      },
+      {
+        "path": "/intervals/33/ci_high",
+        "expected": -0.010648506620034467,
+        "actual": -0.010648506620034446,
+        "accepted": true,
+        "absolute_difference": 2.0816681711721685e-17
+      },
+      {
+        "path": "/intervals/34/covered_mean",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/intervals/34/full_mean",
+        "expected": -0.04391724503859739,
+        "actual": -0.04391724503859733,
+        "accepted": true,
+        "absolute_difference": 6.245004513516506e-17
+      },
+      {
+        "path": "/intervals/34/ci_low",
+        "expected": -0.07164324623914897,
+        "actual": -0.07164324623914889,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/34/ci_high",
+        "expected": -0.013092074121934439,
+        "actual": -0.013092074121934355,
+        "accepted": true,
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/intervals/35/covered_mean",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/35/full_mean",
+        "expected": -0.07110279332263818,
+        "actual": -0.07110279332263804,
+        "accepted": true,
+        "absolute_difference": 1.3877787807814457e-16
+      },
+      {
+        "path": "/intervals/35/ci_low",
+        "expected": -0.12231047799981798,
+        "actual": -0.12231047799981794,
+        "accepted": true,
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/intervals/35/ci_high",
+        "expected": -0.010741741065897526,
+        "actual": -0.010741741065897486,
+        "accepted": true,
+        "absolute_difference": 3.9898639947466563e-17
+      }
+    ]
+  },
+  "canonical_all_match": false,
+  "correlations": {
+    "included_n": 740,
+    "excluded_n": 356,
+    "matrices_match_existing_tolerance": true
+  },
+  "tests": {
+    "counts": {
+      "tests": 228,
+      "failures": 0,
+      "errors": 14,
+      "skipped": 12,
+      "passed": 202
+    },
+    "skip_reasons": {
+      "Accepted local empirical outputs are absent in a source-only checkout.": 1,
+      "Accepted registered 2026 local outputs required; see docs/reproduction.md.": 10,
+      "Saved real training evidence is optional; run the documented correlation command.": 1
+    },
+    "failure_reasons": {
+      "error: failed on setup with \"artifacts.ArtifactError: Saved final report differs from the accepted numerical evidence. No results were substituted.\"": 14
+    }
+  },
+  "browser": {
+    "status": "passed",
+    "source": "Real local Streamlit UI in headless Chromium",
+    "evidence_mode": "Explicit independent reconstruction preview; original exact acceptance unchanged",
+    "views": [
+      {
+        "view": "final",
+        "page_loaded": true,
+        "chart_rendered": true,
+        "screenshot": "screenshots/final-evaluation.png"
+      },
+      {
+        "view": "explorer",
+        "page_loaded": true,
+        "chart_rendered": true,
+        "screenshot": "screenshots/forecast-explorer.png"
+      },
+      {
+        "view": "correlations",
+        "page_loaded": true,
+        "chart_rendered": true,
+        "screenshot": "screenshots/correlations.png"
+      }
+    ],
+    "interactions": [
+      {
+        "view": "explorer",
+        "action": "Selected Q3; date window, paired count and saved metrics updated",
+        "passed": true
+      },
+      {
+        "view": "correlations",
+        "action": "Opened excluded-date/provenance panel",
+        "passed": true
+      }
+    ],
+    "external_requests_blocked": [],
+    "node": "v24.22.2",
+    "browser": "Google Chrome 157.0.8103.50"
+  }
+}

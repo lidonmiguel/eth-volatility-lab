@@ -19,9 +19,15 @@ The **2026 HAR-versus-frozen-EWMA comparison (lambda = 0.80) is inconclusive**: 
 
 These are historical results for one venue and pair, not prospective forecasts or trading recommendations. Both periods are now opened and cannot be reused as unseen tests. [Compact aggregate summary](docs/results-summary.json) ? [Methodology](docs/methodology.md) ? [Original M5 protocol](docs/final-test-protocol.md) ? [2026 protocol](docs/next-evaluation-protocol.md).
 
+## Real dashboard capture
+
+The Linux browser renders the **explicit independent-reconstruction preview**, with its warning visible. It is not an accepted original-evidence replay. [Final evaluation](docs/images/numerical-ci/final-evaluation.png) · [Q3 forecast explorer](docs/images/numerical-ci/forecast-explorer.png) · [Training correlations](docs/images/numerical-ci/correlations.png) · [Capture provenance and data notice](docs/images/numerical-ci/README.md).
+
+![Actual Linux dashboard reconstruction preview](docs/images/numerical-ci/final-evaluation.png)
+
 ## Verify the evidence without downloading market data
 
-**Third-review follow-up, 2026-11-20:** independent private GitHub Actions runs verified the full historical `d8a2556` SHA and new candidate separately after fresh locked installation: **audit passed; 190 tests passed, 27 explicitly skipped, zero failures/errors** in each artifact-free checkout. The Windows runtime remains blocked and the real dashboard screenshot is still pending. The aggregate summary is complete from saved empirical artifacts. [Actual runs and exact SHAs](docs/review3-verification.md#completed-independent-github-actions-verification-2026-11-20) · [CI records](docs/ci-results.json) · [Cross-platform setup](docs/reproduction.md#concise-cross-platform-setup) · [Manual CI](docs/ci/README.md).
+**Verification, 2026-11-20:** the latest exact-SHA clean checkout passes audit and **196 tests, with 32 explicit skips and no failures/errors**. Separate M4/M5 numerical CI verifies **74/74 source archives** and reproduces all report values within the existing tolerance, but remains **failed**: all 11 exact canonical output digests differ, producing 14 strict-dashboard fixture errors (**202 passed / 12 skipped / 14 errors**). The normal evidence guard and references are preserved. [Numerical findings and remaining gap](docs/ci/numerical-reproduction.md#latest-execution) · [Every discrepancy](docs/numerical-ci-results.json) · [Source-only CI records](docs/ci-results.json) · [Setup](docs/reproduction.md#concise-cross-platform-setup).
 
 With uv and an approved Python runtime, the research-only quickstart is the same on Windows, macOS and Linux:
 

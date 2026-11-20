@@ -64,3 +64,36 @@ The first recovery changes diagnostic scheduling: continue tests, reconstruct tr
 Chromium loaded the real final page and captured its evidence-guard error. Navigation to the next page hit a browser harness race (`document.body` absent during navigation), so that run has no completed explorer/correlation interaction. The next recovery waits safely for a new document, retains guard failures, adds the original internal date/unit contract as a distinct test and requires successful upload-whitelist finalization before the upload action can run. No numerical setting is changed.
 
 [Run 44745021199](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44745021199), source `a33a96cf646f3fa42bc904fe2e64f61480dd0986`, gives **198 passed, 12 skipped, 14 setup errors, zero assertion failures**. The original internal date/unit contract passes on all 365 final dates. Browser navigation is fixed: the original final/explorer views accurately show guard rejection, while the real correlation view renders its charts and its provenance interaction passes. This is not a successful accepted-evidence final/explorer chart capture. The subsequent explicit preview keeps that strict failure intact and separately checks/render the independent reconstruction.
+
+## Latest execution
+
+**Overall numerical workflow: FAILED, not an exact reproduction pass.** [Run 44746190859](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746190859) checked out **`daf1984b742ddf479a61c524ed33737e066f7c70`**, also its workflow-definition SHA. Subsequent result-only documentation commits are not relabeled as the tested source. [Machine-readable result, including every discrepancy](../numerical-ci-results.json).
+
+| Check | Actual result |
+| --- | --- |
+| Frozen snapshot/Git-object audit | Passed, 53 registered files and live content verified; M5 protocol/model/code verification also passed in the unchanged reconstruction |
+| Pre-market synthetic/reference guards | 6 passed, 1 real-artifact check deselected |
+| Sources | 74/74 archives match published and originally pinned SHA-256 checksums; 62 millisecond development/anchor archives and 12 microsecond 2025 archives; no 2026 request |
+| Complete original reports | 164 changed floating score leaves in M4; 206 in M5; **370/370 within absolute `1e-12`, relative zero**, maximum **`8.881784197001252e-16`**; no structure, setting, count or nonnumeric change |
+| Exact canonical evidence | **0/11 match**; all four development and seven final checks remain failed |
+| Empirical full collection | **202 passed, 12 skipped, 14 setup errors, zero assertion failures**, total 228 |
+| Internal date/unit/score contract | Passed on all 365 final dates; daily QLIKE/MAE recalculation, positive forecasts and original protocol timing checks passed |
+| Training correlations | Both matrices within original tolerance, 740 included/356 excluded training dates |
+| Real browser | Passed all three preview views/charts; Q3 range/92 dates/MAE interaction and correlation provenance expansion passed |
+| Upload and cleanup | Seven allowlisted files only; all downloaded artifact hashes match; temporary market-cache cleanup succeeded |
+
+The 14 setup errors all come from the unchanged ordinary loader: `Saved final report differs from the accepted numerical evidence. No results were substituted.` Their frozen tests share that evidence fixture, so they do not reach their assertions. They are **errors, not skips or passes**. The 12 skips consist of ten unavailable registered 2026 artifact tests, one unavailable 2026 presentation-summary source and one unavailable original M3 training-row ledger. The absent second-replay test fails in its shared fixture before its own skip condition; it is counted among the 14 errors. Reproduction does not fabricate historical M1/M3 run metadata to satisfy those optional tests.
+
+The exact failed objects are development `report`, `common_metrics`, `paired_differences`, `paired_block_intervals`; final `report`, `paired_daily_losses`, `common_metrics`, `paired_block_intervals`, `har_predictions`, `persistence_predictions`, `extreme_subgroup_metrics`. Expected and observed hashes for each are retained. The complete projection comparison binds the expected report values to the **unchanged original canonical report hashes** and proves that report mismatches consist only of tiny floating score differences. Even one such bit change alters a cryptographic hash; model/metric choices, sample counts and inference labels have not changed. Identical source bytes, locked versions and passed mathematical contracts support a platform/wheel floating-point explanation. The exact platform operation responsible and a per-cell comparison with original prediction tables remain unverified; do not generalize aggregate agreement into proven per-cell reproduction. No precision was rounded away to obtain a green check.
+
+The M4 common sample remains **700 dates** and the M5 common sample **365 dates**. Six-decimal 2025 display values are unchanged: HAR/persistence QLIKE **-5.611226 / -5.485742**, paired effect **-0.125484**, seven-day interval **[-0.181799, -0.076448]**; secondary volatility MAE **0.975247 / 1.056913 percentage points**. These are reconstruction checks of the already-opened study, not a new evaluation or selection result.
+
+The numerical runner used Python **3.12.12**, uv **0.11.24**, NumPy **2.3.5**, pandas **2.3.3**, PyArrow **24.0.0**, scikit-learn **1.9.1**, pytest **9.2.0**, Streamlit **1.66.1**, Altair **6.3.0**; image **20261111.196.1**, Linux **7.0.0-1019-azure**, glibc **2.43**. Browser: Chrome **157.0.8103.50**, Node **v24.22.2**. Moving runner/browser images and platform-specific wheels remain reproducibility limitations despite locked package versions. [Actual captures with provenance, hashes and notice](../images/numerical-ci/README.md) have been visually reviewed.
+
+### Same-SHA source-only control
+
+[Run 44746195065](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746195065) checked out the **same full `daf1984` SHA**, freshly installed both locks and passed audit: **196 passed, 32 skipped, zero failures/errors**, total 228. Its image was **20261116.202.1**, Linux **7.0.0-1020-azure**, same Python/locked packages. [Detailed control record and every skip reason](../ci-results.json). The 32 skips are absent empirical prerequisites, including the new optional reconstruction contracts, rather than dependency skips. The earlier 190/27 executions at historical sources and the local Windows execution-policy block remain historical context, not this run's results.
+
+### Remaining gap
+
+An entirely green empirical CI and ordinary original-evidence dashboard replay on Linux have **not** been established. A future portable per-cell comparison/reference policy needs explicit review and tests before replacing any original exact acceptance rule. The opt-in preview is a presentation of independently reconstructed, contract-checked data, not that policy change. The original M5 protocol/checksums/results, registered release and all 222 locally protected original research artifacts remain unchanged. The 2026 empirical checks remain outside this M4/M5 milestone. No public hosting/release or software licensing decision is made.
