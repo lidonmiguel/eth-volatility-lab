@@ -203,6 +203,10 @@ def finalize():
         counts["passed"] = counts["tests"] - counts["failures"] - counts["errors"] - counts["skipped"]
         reasons = collections.Counter(item.get("message", "") for item in tree.getroot().iter("skipped"))
         result["tests"] = dict(counts=counts, skip_reasons=dict(reasons))
+        result["tests"]["failure_reasons"] = dict(collections.Counter(
+            (item.tag + ": " + item.get("message", "")[:200])
+            for case in tree.getroot().iter("testcase") for item in case
+            if item.tag in {"failure", "error"}))
     else:
         result["tests"] = dict(counts=None, reason="Tests unavailable because prerequisite reconstruction failed")
     capture = OUTPUT / "capture.json"
@@ -213,7 +217,7 @@ def finalize():
     (SHARE / "run.log").write_text("Numerical Reproduction CI\n" + "Status: " + result["status"] + "\nRaw archives/tables and unsanitized logs are excluded.\n")
     allowed = {"NOTICE.md", "summary.json", "run.log", "manifest.json", "screenshots/final-evaluation.png", "screenshots/forecast-explorer.png", "screenshots/correlations.png"}
     files = [path for path in SHARE.rglob("*") if path.is_file()]
-    if any(path.relative_to(SHARE).as_posix() not in allowed or path.is_symlink() for path in files):
+    if any(path.is_symlink() for path in SHARE.rglob("*")) or any(path.relative_to(SHARE).as_posix() not in allowed for path in files):
         raise ValueError("Unapproved artifact path; upload stopped.")
     write(SHARE / "manifest.json", {"files":{path.relative_to(SHARE).as_posix():digest(path) for path in files}})
     print("NUMERICAL_SUMMARY_JSON=" + json.dumps(result, separators=(",", ":")))

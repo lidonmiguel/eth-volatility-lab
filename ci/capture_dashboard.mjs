@@ -72,10 +72,17 @@ try {
   await send('Emulation.setDeviceMetricsOverride', {width: 1560, height: 1400, deviceScaleFactor: 1, mobile: false});
   async function evaluate(expression) {
     const result = await send('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true});
-    if (result.exceptionDetails) throw new Error('Browser expression failed: ' + result.exceptionDetails.text);
+    if (result.exceptionDetails) throw new Error('Browser expression failed: ' +
+      (result.exceptionDetails.exception?.description || result.exceptionDetails.text));
     return result.result.value;
   }
-  const text = () => evaluate('document.body.innerText');
+  const text = async () => {
+    try {return await evaluate('document.body?.innerText || ""');}
+    catch (error) {
+      if (/context.*(destroyed|not found)|Cannot find context/i.test(error.message)) return '';
+      throw error;
+    }
+  };
   async function view(key, ready, name) {
     await send('Page.navigate', {url: 'http://127.0.0.1:8501/?view=' + key});
     await until(async () => {
