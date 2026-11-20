@@ -1,5 +1,7 @@
 # Auditability and checkout-independent verification
 
+**Independent follow-up, 2026-11-20:** a fresh private-origin clone at the full `d8a2556f9ef0d9916428490d0f75310e82172113` SHA is clean and artifact-free. Windows Application Control blocks both the downloaded and previously used Python interpreters, so fresh locked installation, Python audit and pytest execution remain unverified. An independent byte check confirms all 53 frozen snapshots, but is not presented as a Python test pass. The historical counts below must not be mistaken for this new execution. [Exact attempt, environment and remaining gaps](review3-verification.md).
+
 Local improvement prepared on **2026-11-17**, followed by owner-authorized commit and push to the existing private repository. This does not authorize a public release, license grant, new registration or evaluation. Original M5/2026 snapshots, hashes, registered release and real market cache remain unchanged.
 
 ## Active test isolation

@@ -21,6 +21,18 @@ These are historical results for one venue and pair, not prospective forecasts o
 
 ## Verify the evidence without downloading market data
 
+**Third-review follow-up, 2026-11-20:** the exact `d8a2556` commit was freshly cloned, but Windows currently blocks Python execution before locked dependency installation. A new Python audit/test pass and real dashboard screenshot are therefore **pending**, not inferred from earlier results. The aggregate summary has been completed from saved empirical artifacts. [Exact attempt and remaining gaps](docs/review3-verification.md) · [Concise cross-platform setup](docs/reproduction.md#concise-cross-platform-setup) · [Inactive CI proposal](docs/ci/README.md).
+
+With uv and an approved Python runtime, the research-only quickstart is the same on Windows, macOS and Linux:
+
+```sh
+uv sync --locked --python 3.12.12
+uv run --locked python -m audit
+uv run --locked python -m pytest -q -ra
+```
+
+For the dashboard, add `uv sync --project dashboard --extra app --locked --python 3.12.12`, then launch with `uv run --project dashboard --extra app --locked python dashboard/run.py`. Research-only tests can skip optional UI tests; the linked two-environment setup shows how to expose both locked environments for the full UI test mode. The current Windows execution-policy blocker still applies.
+
 Use a full clone with the original registration commit. The standard-library audit checks every registered snapshot byte, compares the original registration Git object and diagnoses the live checksum manifest separately:
 
 ```powershell
@@ -70,7 +82,7 @@ uv sync --project dashboard --extra app --locked --python $projectPython
 
 Open **http://127.0.0.1:8501**. The five read-only views are **2025 final evaluation** (the unchanged default), **2026 historical holdout**, **Forecast explorer** (2025), **Training correlations** (2020-2022 only), and **Methodology & provenance**. The app never fits models, downloads data or produces trading signals. Missing artifacts show external reproduction commands. [Dashboard setup and five-file 2026 artifact contract](dashboard/README.md).
 
-No existing dashboard screenshot was found in the local capture audit, so none is presented as a screenshot. Public screenshot/data-display rights and author/privacy choices remain for owner review. [Publication inventory](docs/publication-inventory.md).
+The requested real dashboard screenshot remains unavailable because no local dashboard server is running and its Python runtime is blocked. No mockup, research plot or error screen is substituted. Public screenshot/data-display rights and author/privacy choices remain for owner review. [Current capture gap](docs/review3-verification.md#screenshot-status) · [Publication inventory](docs/publication-inventory.md).
 
 ## Recommended design
 

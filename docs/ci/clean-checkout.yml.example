@@ -1,0 +1,50 @@
+# PROPOSAL ONLY: outside .github/workflows and deliberately not enabled.
+# Historical proposal; the owner-authorized active workflow now supports checkout_ref.
+# Review action pins, runner, package-network policy and skip policy before activation.
+name: Clean-checkout verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      UV_PYTHON: '3.12.12'
+      UV_CACHE_DIR: .cache/uv
+      UV_PYTHON_INSTALL_DIR: .python
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+      # Linux-only runner; root pytest uses the separate locked dashboard packages.
+      PYTHONPATH: dashboard/.venv/lib/python3.12/site-packages:src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, checked 2026-11-20
+        with:
+          fetch-depth: 0 # The audit needs the original registration Git object.
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3, checked 2026-11-20
+        with:
+          version: '0.11.24'
+          enable-cache: false
+      - name: Install the two existing locks
+        run: |
+          uv sync --locked --python 3.12.12
+          uv sync --project dashboard --extra app --locked --python 3.12.12
+      - name: Assert source-only checkout
+        run: |
+          test ! -d data/raw
+          test ! -d data/processed
+          test ! -f reports/m5-final/report.json
+          test ! -f reports/holdout-2026-registered/report.json
+      - name: Verify frozen evidence
+        run: uv run --locked --no-sync python -m audit
+      - name: Run all tests and expose skip reasons
+        run: uv run --locked --no-sync python -m pytest -q -ra --junitxml=reports/ci-tests.xml

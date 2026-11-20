@@ -472,3 +472,38 @@ Historical dashboard verification: **13 new tests and 65 broader relevant checks
 The root test harness now isolates only the frozen holdout-runner test paths, preserving their files and guard implementations. Use the ordinary pytest command; no relocation or market input is required for registration unit tests. The standard-library `python -m audit` verifies all 53 registered snapshot files and the original registration Git object, then diagnoses live-file differences separately. It deliberately does not normalize a registered byte hash, query GitHub or read market history. A live LF checksum JSON is reported as line-endings-only against the frozen CRLF copy. [Exact commands, hashes and actual checkout results](auditability.md).
 
 [Publication inventory](publication-inventory.md) is a local, file-by-file owner-review draft. It does not authorize licensing, data redistribution, public hosting or exposing original Git history/identity. Generated JUnit, caches and empirical series remain local; tracked reports and the small aggregate `docs/results-summary.json` make findings readable without broken GitHub links to ignored report directories.
+
+## Concise cross-platform setup
+
+Prerequisites: Git, uv and an OS-approved Python 3.12 runtime. Both existing locks target Python 3.12; 3.12.12 is the documented version. These are setup commands, not a claim that the blocked 2026-11-20 verification completed. On this Windows host, Application Control currently blocks the managed interpreters; an approved installation/path is required. No security-policy change or bypass is part of setup.
+
+PowerShell environment:
+
+```powershell
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) '.python'
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+```
+
+macOS/Linux shell environment:
+
+```bash
+export UV_CACHE_DIR="$PWD/.cache/uv"
+export UV_PYTHON_INSTALL_DIR="$PWD/.python"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+```
+
+Then run these same commands from the repository root in either shell:
+
+```sh
+uv sync --locked --python 3.12.12
+uv sync --project dashboard --extra app --locked --python 3.12.12
+uv run --locked python -m audit
+uv run --locked python -c "import os,pathlib,site; p=pathlib.Path('dashboard/.venv')/('Lib/site-packages' if os.name=='nt' else 'lib/python3.12/site-packages'); site.addsitedir(str(p)); import pytest; raise SystemExit(pytest.main(['-q','-ra']))"
+uv run --project dashboard --extra app --locked python dashboard/run.py
+```
+
+Both environments are installed from their own existing locks; root pytest receives the optional dashboard packages without changing either dependency configuration. The last command reuses the existing launcher, which handles Windows/POSIX environment paths and binds to loopback. Open `http://127.0.0.1:8501`. No empirical reports are included in a source-only clone; the viewer gives reproduction instructions rather than fabricated results.
+
+For research-only setup, omit the dashboard sync and run `uv run --locked python -m pytest -q -ra` instead of the combined-package test command. That mode can legitimately skip optional UI tests in addition to empirical tests, so its skip count must not be compared silently with the historical two-environment 190/27 run. Exact installation/command success and skip reasons must be recorded for each execution. The [third-review attempt](review3-verification.md) records the current blocker; the [CI proposal](ci/README.md) installs both locks but remains disabled.

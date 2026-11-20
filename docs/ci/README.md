@@ -1,0 +1,21 @@
+# Manual clean-checkout verification
+
+The owner subsequently authorized activation of `.github/workflows/clean-checkout.yml` in the existing private repository. It has only a manual `workflow_dispatch` trigger and an explicit `checkout_ref` input. The adjacent `.example` is retained as the historical proposal. There is no push/PR/schedule trigger, public release, deployment, visibility change or market-data acquisition.
+
+One Linux job uses read-only repository permissions, full Git history, Python **3.12.12**, uv **0.11.24** and both existing lockfiles. It asserts the absence of empirical data, executes `python -m audit` and the full pytest collection, and records real counts/skip reasons. Logs and the job summary contain environment/lock hashes, resolved checkout SHA and the workflow-definition SHA separately. The workflow does not upload empirical reports or create a new registration.
+
+Root and optional dashboard packages remain in their separate existing environments. `PYTHONPATH` exposes the Linux dashboard site-packages to root pytest; it does not alter either lock. Data-dependent skips must remain explicit. The job does not hard-code a pass count because later tests and optional dependency state can change counts. A nonzero audit or pytest status fails the job. Inspect skip reasons to distinguish absent empirical artifacts from absent UI packages.
+
+The official action release tags and corresponding commit objects were checked on **2026-11-20**: [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) and [setup-uv v10.3.3](https://github.com/astral-sh/setup-uv/releases/tag/v10.3.3). Full commit SHAs are pinned. The exact `ubuntu-latest` image/version, Python, packages and uv used by each execution are recorded, rather than treating the moving runner label as an immutable environment.
+
+## Dispatch a particular source commit
+
+```sh
+gh workflow run clean-checkout.yml --repo lidonmiguel/eth-volatility-lab --ref main -f checkout_ref=d8a2556f9ef0d9916428490d0f75310e82172113
+```
+
+`--ref main` chooses the workflow definition. The input chooses the source checkout. They are intentionally separate: historical `d8a2556` does not contain this workflow, so dispatching the workflow itself at that ref would fail before checkout. The runner still verifies the full historical SHA and uses that commit's unmodified audit, tests, harness and both locks; no current code is copied into the historical checkout. A full SHA input must resolve exactly to itself.
+
+Then dispatch the same workflow with the full new candidate SHA. Never treat GitHub's run `head_sha` (the workflow definition) as the checked-out source SHA; use the recorded `checked_out_sha`. `CI_RESULT_JSON` in the logs and the job summary provide machine-readable environment, audit result, counts, pytest exit and grouped skip reasons. No test count is invented when installation or collection fails. See [third-review follow-up](../review3-verification.md) for actual execution records and any recovery attempts.
+
+Licensing, public release, author-history exposure and a real dashboard screenshot remain separate. The screenshot is pending until the application can actually be launched and captured; source-only CI does not present synthetic dashboard evidence as an empirical screenshot.

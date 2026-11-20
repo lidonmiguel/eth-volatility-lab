@@ -19,6 +19,14 @@ A later public copy would establish **public availability of those bytes at that
 - **Derived market output:** aggregate metrics, figures, correlations, fitted coefficients/thresholds and dashboard screenshots are derived from Binance data. Their non-commercial/public-display, attribution, notice and redistribution conditions **still require verification** against the applicable captured/current source terms. Technical availability and this inventory are not permission. No raw candle archive or daily time series is proposed.
 - **Screenshot:** no existing dashboard capture was found; the original M6 screenshot record is null. No image is added. A future capture needs checks for visible identity/path/browser details and data-display conditions. Saved forecast plots are not substituted for a dashboard screenshot.
 
+## Git history identity audit, 2026-11-20
+
+An actual `git log --all` inspection of the local repository at **`d8a2556f9ef0d9916428490d0f75310e82172113`** covers **eight reachable commits**. It finds **one distinct author name, one distinct author email, one distinct committer name and one distinct committer email**. The author and committer identities match in all eight commits. The address is neither classified as a GitHub `users.noreply.github.com` address nor an example-domain placeholder by this check. The underlying name/address is intentionally not repeated here.
+
+This is material exposure: public original-history publication would reveal both author and committer fields and their timestamps, even if every current Markdown/code file is sanitized. A source ZIP excludes `.git` but original GitHub commit pages/links can still disclose identities to anyone given access. Frozen snapshot bytes do not themselves include Git-object author headers; original commit/timing verification and privacy are distinct decisions.
+
+The owner must review consent for the actual identity, commit messages/trailers, signatures, notes and any remote PR/release metadata before history is made public. The counts above cover the author/committer headers, not a claim that every possible metadata channel is sanitized. Options remain private-original reviewer access or a clearly labeled later public copy with separately reviewed history. No author rewriting, force push, email replacement or public exposure is performed. Rewriting identities would change commit IDs and must never be passed off as the original registered commit.
+
 ## Small summary and verification candidates
 
 `docs/results-summary.json` contains only aggregate 2025/2026 metrics, sample counts, intervals and caution labels, derived from accepted local outputs. It includes neither prices nor per-day losses/forecasts and carries owner-review status. Its sharing terms remain pending. `docs/auditability.md` is the compact verification record; full JUnit/logs remain local to avoid accidental machine/user-path disclosure. Dashboard digest manifests contain hashes, not raw observations, but can fingerprint private evidence and require provenance/identity review.
@@ -29,6 +37,7 @@ This table enumerates every current tracked file and local candidate source/docu
 
 | File | Proposed handling | Required review / limits |
 | --- | --- | --- |
+| `.github/workflows/clean-checkout.yml` | Owner-authorized private manual CI | Explicit checkout ref, full history, source-only tests; no public release or deployment |
 | `.gitattributes` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
 | `.gitignore` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
 | `.python-version` | Code/configuration/test candidate | Code license, ownership and dependency notices; no data grant implied |
@@ -60,6 +69,8 @@ This table enumerates every current tracked file and local candidate source/docu
 | `data/.gitkeep` | Empty placeholder candidate | No observations included |
 | `docs/2026-holdout-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy; owner account link |
 | `docs/auditability.md` | Documentation candidate | Code/content license, source attribution and identity review |
+| `docs/ci/README.md` | Private manual CI instructions | Workflow definition and source ref distinguished; actual runs recorded separately |
+| `docs/ci/clean-checkout.yml.example` | Inactive workflow example | Outside .github/workflows; enabling requires separate approval |
 | `docs/final-test-protocol.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/holdout-runner.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/improvement-1-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
@@ -75,6 +86,7 @@ This table enumerates every current tracked file and local candidate source/docu
 | `docs/publication-check.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/publication-inventory.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/reproduction.md` | Documentation candidate | Code/content license, source attribution and identity review; owner account link |
+| `docs/review3-verification.md` | Verification attempt and gaps | Exact-commit installation blocked; do not present historical passes as a new execution |
 | `docs/requirements.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/results-summary.json` | Small summary/hash candidate | Derived-output sharing terms and provenance/identity review |
 | `docs/roadmap.md` | Documentation candidate | Code/content license, source attribution and identity review |

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "publication_status": "Draft for owner review; derived-output sharing terms and code licensing are not approved.",
   "market": "Binance spot ETH/USDT",
   "target": "Daily realized variance; unannualized volatility MAE in percentage points",
@@ -30,7 +30,242 @@
           "volatility_mae_pp": 1.0569129495352243
         }
       },
-      "tracked_report": "docs/m5-results.md"
+      "tracked_report": "docs/m5-results.md",
+      "primary_comparison": {
+        "available": true,
+        "comparison": "har_minus_persistence",
+        "metric": "qlike",
+        "analysis_role": "primary",
+        "inference_role": "primary",
+        "full_n": 365,
+        "supported_n": 365,
+        "full_difference": -0.1254840158597332,
+        "supported_difference": -0.1254840158597332,
+        "95_interval": [
+          -0.18179949674884874,
+          -0.07644793609685221
+        ],
+        "unavailable_reason": null,
+        "bootstrap": {
+          "block_days": 7,
+          "replicates": 2000,
+          "seed": 42,
+          "candidate_blocks": 359
+        },
+        "source": {
+          "artifact": "m5_intervals",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_qlike",
+            "block_days": 7
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "full_difference": "full_mean",
+            "supported_difference": "covered_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ],
+            "inference_role": "inference_role"
+          },
+          "collection": "rows"
+        }
+      },
+      "paired_mae": {
+        "available": true,
+        "comparison": "har_minus_persistence",
+        "metric": "daily_volatility_mae_percentage_points",
+        "analysis_role": "secondary",
+        "inference_role": "exploratory_unadjusted",
+        "full_n": 365,
+        "supported_n": 365,
+        "full_difference": -0.08166587343513168,
+        "supported_difference": -0.08166587343513168,
+        "95_interval": [
+          -0.15322759189901256,
+          -0.02273090715780715
+        ],
+        "unavailable_reason": null,
+        "bootstrap": {
+          "block_days": 7,
+          "replicates": 2000,
+          "seed": 42,
+          "candidate_blocks": 359
+        },
+        "source": {
+          "artifact": "m5_intervals",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_mae_pp",
+            "block_days": 7
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "full_difference": "full_mean",
+            "supported_difference": "covered_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ],
+            "inference_role": "inference_role"
+          },
+          "collection": "rows"
+        }
+      },
+      "secondary_har_minus_frozen_ewma": {
+        "lambda": 0.8,
+        "difference": -0.04985319981045766,
+        "95_interval": [
+          -0.09224002683700075,
+          -0.017729090174322462
+        ],
+        "analysis_role": "additional_exploratory",
+        "inference_role": "exploratory_unadjusted",
+        "interpretation": "Saved exploratory QLIKE interval favors HAR; not a prespecified primary claim.",
+        "qlike": {
+          "available": true,
+          "comparison": "har_minus_ewma",
+          "metric": "qlike",
+          "analysis_role": "additional_exploratory",
+          "inference_role": "exploratory_unadjusted",
+          "full_n": 365,
+          "supported_n": 365,
+          "full_difference": -0.04985319981045766,
+          "supported_difference": -0.04985319981045766,
+          "95_interval": [
+            -0.09224002683700075,
+            -0.017729090174322462
+          ],
+          "unavailable_reason": null,
+          "bootstrap": {
+            "block_days": 7,
+            "replicates": 2000,
+            "seed": 42,
+            "candidate_blocks": 359
+          },
+          "source": {
+            "artifact": "m5_intervals",
+            "selector": {
+              "comparison": "har_minus_ewma",
+              "loss_difference": "delta_qlike",
+              "block_days": 7
+            },
+            "fields": {
+              "full_n": "common_n",
+              "supported_n": "covered_n",
+              "full_difference": "full_mean",
+              "supported_difference": "covered_mean",
+              "95_interval": [
+                "ci_low",
+                "ci_high"
+              ],
+              "inference_role": "inference_role"
+            },
+            "collection": "rows"
+          }
+        },
+        "mae": {
+          "available": true,
+          "comparison": "har_minus_ewma",
+          "metric": "daily_volatility_mae_percentage_points",
+          "analysis_role": "secondary_exploratory",
+          "inference_role": "exploratory_unadjusted",
+          "full_n": 365,
+          "supported_n": 365,
+          "full_difference": -0.05143225415653974,
+          "supported_difference": -0.05143225415653974,
+          "95_interval": [
+            -0.12850031564850276,
+            0.016452449951032063
+          ],
+          "unavailable_reason": null,
+          "bootstrap": {
+            "block_days": 7,
+            "replicates": 2000,
+            "seed": 42,
+            "candidate_blocks": 359
+          },
+          "source": {
+            "artifact": "m5_intervals",
+            "selector": {
+              "comparison": "har_minus_ewma",
+              "loss_difference": "delta_mae_pp",
+              "block_days": 7
+            },
+            "fields": {
+              "full_n": "common_n",
+              "supported_n": "covered_n",
+              "full_difference": "full_mean",
+              "supported_difference": "covered_mean",
+              "95_interval": [
+                "ci_low",
+                "ci_high"
+              ],
+              "inference_role": "inference_role"
+            },
+            "collection": "rows"
+          }
+        },
+        "lambda_source": {
+          "artifact": "m5_models",
+          "field": "ewma_decay"
+        }
+      },
+      "provenance": {
+        "dates": {
+          "artifact": "m5_spec",
+          "fields": [
+            "test_start",
+            "test_end"
+          ]
+        },
+        "legacy_primary_fields": {
+          "artifact": "m5_intervals",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_qlike",
+            "block_days": 7
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "primary_qlike_difference": "full_mean",
+            "supported_qlike_difference": "covered_mean",
+            "primary_95_interval": [
+              "ci_low",
+              "ci_high"
+            ]
+          }
+        },
+        "models": {
+          "artifact": "m5_metrics",
+          "selector": {
+            "period": "overall",
+            "model": [
+              "har",
+              "persistence"
+            ]
+          },
+          "fields": {
+            "qlike": "mean_qlike",
+            "volatility_mae_pp": "mae_volatility_pp"
+          },
+          "collection": "rows"
+        },
+        "legacy_secondary_fields": {
+          "source": "secondary_har_minus_frozen_ewma.qlike.source",
+          "fields": {
+            "difference": "full_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ]
+          }
+        }
+      }
     },
     {
       "label": "2026 additional historical holdout",
@@ -64,7 +299,99 @@
           -0.1268512163041748,
           0.0448530712776961
         ],
-        "interpretation": "Inconclusive; not equivalence."
+        "analysis_role": "secondary",
+        "inference_role": "exploratory_unadjusted",
+        "interpretation": "Inconclusive; not equivalence.",
+        "qlike": {
+          "available": true,
+          "comparison": "har_minus_ewma",
+          "metric": "qlike",
+          "analysis_role": "secondary",
+          "inference_role": "exploratory_unadjusted",
+          "full_n": 304,
+          "supported_n": 304,
+          "full_difference": -0.024263042988965023,
+          "supported_difference": -0.024263042988965023,
+          "95_interval": [
+            -0.1268512163041748,
+            0.0448530712776961
+          ],
+          "unavailable_reason": null,
+          "bootstrap": {
+            "block_days": 7,
+            "replicates": 2000,
+            "seed": 42,
+            "candidate_blocks": 298
+          },
+          "source": {
+            "artifact": "holdout_report",
+            "selector": {
+              "comparison": "har_minus_ewma",
+              "loss_difference": "delta_qlike",
+              "block_days": 7,
+              "scenario": "base"
+            },
+            "fields": {
+              "full_n": "common_n",
+              "supported_n": "covered_n",
+              "full_difference": "full_mean",
+              "supported_difference": "covered_mean",
+              "95_interval": [
+                "ci_low",
+                "ci_high"
+              ],
+              "inference_role": "inference_role"
+            },
+            "collection": "intervals"
+          }
+        },
+        "mae": {
+          "available": true,
+          "comparison": "har_minus_ewma",
+          "metric": "daily_volatility_mae_percentage_points",
+          "analysis_role": "secondary_exploratory",
+          "inference_role": "exploratory_unadjusted",
+          "full_n": 304,
+          "supported_n": 304,
+          "full_difference": 0.08433579351457583,
+          "supported_difference": 0.08433579351457583,
+          "95_interval": [
+            -0.0068974917480791355,
+            0.1721533946243361
+          ],
+          "unavailable_reason": null,
+          "bootstrap": {
+            "block_days": 7,
+            "replicates": 2000,
+            "seed": 42,
+            "candidate_blocks": 298
+          },
+          "source": {
+            "artifact": "holdout_report",
+            "selector": {
+              "comparison": "har_minus_ewma",
+              "loss_difference": "delta_mae_pp",
+              "block_days": 7,
+              "scenario": "base"
+            },
+            "fields": {
+              "full_n": "common_n",
+              "supported_n": "covered_n",
+              "full_difference": "full_mean",
+              "supported_difference": "covered_mean",
+              "95_interval": [
+                "ci_low",
+                "ci_high"
+              ],
+              "inference_role": "inference_role"
+            },
+            "collection": "intervals"
+          }
+        },
+        "lambda_source": {
+          "artifact": "holdout_spec",
+          "field": "ewma_decay"
+        }
       },
       "exclude_ten_influential_dates": {
         "full_n": 294,
@@ -75,8 +402,595 @@
           -0.0644119676471044,
           0.0013915530684813393
         ],
-        "interpretation": "Exploratory sensitivity interval includes zero."
-      }
+        "interpretation": "Exploratory sensitivity interval includes zero.",
+        "analysis_role": "exploratory_sensitivity",
+        "inference_role": "exploratory_unadjusted",
+        "source": {
+          "artifact": "holdout_influence",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_qlike",
+            "block_days": 7,
+            "scenario": "exclude_10"
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "full_difference": "full_mean",
+            "supported_difference": "covered_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ],
+            "inference_role": "inference_role"
+          },
+          "collection": "rows"
+        }
+      },
+      "primary_comparison": {
+        "available": true,
+        "comparison": "har_minus_persistence",
+        "metric": "qlike",
+        "analysis_role": "primary",
+        "inference_role": "primary",
+        "full_n": 304,
+        "supported_n": 304,
+        "full_difference": -0.13554191958527675,
+        "supported_difference": -0.13554191958527675,
+        "95_interval": [
+          -0.24309372368764892,
+          -0.04609789677838633
+        ],
+        "unavailable_reason": null,
+        "bootstrap": {
+          "block_days": 7,
+          "replicates": 2000,
+          "seed": 42,
+          "candidate_blocks": 298
+        },
+        "source": {
+          "artifact": "holdout_report",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_qlike",
+            "block_days": 7,
+            "scenario": "base"
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "full_difference": "full_mean",
+            "supported_difference": "covered_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ],
+            "inference_role": "inference_role"
+          },
+          "collection": "intervals"
+        }
+      },
+      "paired_mae": {
+        "available": true,
+        "comparison": "har_minus_persistence",
+        "metric": "daily_volatility_mae_percentage_points",
+        "analysis_role": "secondary",
+        "inference_role": "exploratory_unadjusted",
+        "full_n": 304,
+        "supported_n": 304,
+        "full_difference": 0.08142340685770755,
+        "supported_difference": 0.08142340685770755,
+        "95_interval": [
+          0.014355552126940549,
+          0.16198821408350747
+        ],
+        "unavailable_reason": null,
+        "bootstrap": {
+          "block_days": 7,
+          "replicates": 2000,
+          "seed": 42,
+          "candidate_blocks": 298
+        },
+        "source": {
+          "artifact": "holdout_report",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_mae_pp",
+            "block_days": 7,
+            "scenario": "base"
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "full_difference": "full_mean",
+            "supported_difference": "covered_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ],
+            "inference_role": "inference_role"
+          },
+          "collection": "intervals"
+        }
+      },
+      "provenance": {
+        "dates": {
+          "artifact": "holdout_spec",
+          "fields": [
+            "target_start",
+            "target_end"
+          ]
+        },
+        "legacy_primary_fields": {
+          "artifact": "holdout_report",
+          "selector": {
+            "comparison": "har_minus_persistence",
+            "loss_difference": "delta_qlike",
+            "block_days": 7,
+            "scenario": "base"
+          },
+          "fields": {
+            "full_n": "common_n",
+            "supported_n": "covered_n",
+            "primary_qlike_difference": "full_mean",
+            "supported_qlike_difference": "covered_mean",
+            "primary_95_interval": [
+              "ci_low",
+              "ci_high"
+            ]
+          }
+        },
+        "models": {
+          "artifact": "holdout_report",
+          "selector": {
+            "scenario": "base",
+            "block_days": 7,
+            "model": [
+              "har",
+              "persistence"
+            ]
+          },
+          "fields": {
+            "qlike": "full_qlike",
+            "volatility_mae_pp": "full_mae_pp"
+          },
+          "collection": "metrics"
+        },
+        "legacy_secondary_fields": {
+          "source": "secondary_har_minus_frozen_ewma.qlike.source",
+          "fields": {
+            "difference": "full_mean",
+            "95_interval": [
+              "ci_low",
+              "ci_high"
+            ]
+          }
+        }
+      },
+      "influence_sensitivities": [
+        {
+          "excluded_dates_count": 5,
+          "scenario": "exclude_5",
+          "analysis_role": "exploratory_sensitivity",
+          "inference_role": "exploratory_unadjusted",
+          "full_n": 299,
+          "supported_n": 298,
+          "unsupported_n": 1,
+          "har_minus_persistence": {
+            "qlike": {
+              "available": true,
+              "comparison": "har_minus_persistence",
+              "metric": "qlike",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 299,
+              "supported_n": 298,
+              "full_difference": -0.03772395418534671,
+              "supported_difference": -0.040560158461361365,
+              "95_interval": [
+                -0.08450500785938696,
+                -0.008223695166196202
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 268
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_persistence",
+                  "loss_difference": "delta_qlike",
+                  "block_days": 7,
+                  "scenario": "exclude_5"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            },
+            "mae": {
+              "available": true,
+              "comparison": "har_minus_persistence",
+              "metric": "daily_volatility_mae_percentage_points",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 299,
+              "supported_n": 298,
+              "full_difference": 0.10660489145660335,
+              "supported_difference": 0.10335106993929553,
+              "95_interval": [
+                0.03130402189538586,
+                0.1812844799075932
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 268
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_persistence",
+                  "loss_difference": "delta_mae_pp",
+                  "block_days": 7,
+                  "scenario": "exclude_5"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            }
+          },
+          "har_minus_ewma": {
+            "qlike": {
+              "available": true,
+              "comparison": "har_minus_ewma",
+              "metric": "qlike",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 299,
+              "supported_n": 298,
+              "full_difference": 0.020299026947723644,
+              "supported_difference": 0.019164464073937047,
+              "95_interval": [
+                -0.022741173370435335,
+                0.05613774929392761
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 268
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_ewma",
+                  "loss_difference": "delta_qlike",
+                  "block_days": 7,
+                  "scenario": "exclude_5"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            },
+            "mae": {
+              "available": true,
+              "comparison": "har_minus_ewma",
+              "metric": "daily_volatility_mae_percentage_points",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 299,
+              "supported_n": 298,
+              "full_difference": 0.0920184323925854,
+              "supported_difference": 0.09060159631339673,
+              "95_interval": [
+                -0.010251663408342613,
+                0.18109088440209184
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 268
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_ewma",
+                  "loss_difference": "delta_mae_pp",
+                  "block_days": 7,
+                  "scenario": "exclude_5"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            }
+          },
+          "interpretation": "Outcome-selected descriptive deletion; does not replace the headline."
+        },
+        {
+          "excluded_dates_count": 10,
+          "scenario": "exclude_10",
+          "analysis_role": "exploratory_sensitivity",
+          "inference_role": "exploratory_unadjusted",
+          "full_n": 294,
+          "supported_n": 292,
+          "unsupported_n": 2,
+          "har_minus_persistence": {
+            "qlike": {
+              "available": true,
+              "comparison": "har_minus_persistence",
+              "metric": "qlike",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 294,
+              "supported_n": 292,
+              "full_difference": -0.013577049665640066,
+              "supported_difference": -0.01808040640163438,
+              "95_interval": [
+                -0.0644119676471044,
+                0.0013915530684813393
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 238
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_persistence",
+                  "loss_difference": "delta_qlike",
+                  "block_days": 7,
+                  "scenario": "exclude_10"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            },
+            "mae": {
+              "available": true,
+              "comparison": "har_minus_persistence",
+              "metric": "daily_volatility_mae_percentage_points",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 294,
+              "supported_n": 292,
+              "full_difference": 0.116828229193199,
+              "supported_difference": 0.11081490754640178,
+              "95_interval": [
+                0.02268290485021647,
+                0.17732670579879628
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 238
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_persistence",
+                  "loss_difference": "delta_mae_pp",
+                  "block_days": 7,
+                  "scenario": "exclude_10"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            }
+          },
+          "har_minus_ewma": {
+            "qlike": {
+              "available": true,
+              "comparison": "har_minus_ewma",
+              "metric": "qlike",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 294,
+              "supported_n": 292,
+              "full_difference": 0.023376831910108583,
+              "supported_difference": 0.02046850003626265,
+              "95_interval": [
+                -0.027646872383948588,
+                0.05106216767273515
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 238
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_ewma",
+                  "loss_difference": "delta_qlike",
+                  "block_days": 7,
+                  "scenario": "exclude_10"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            },
+            "mae": {
+              "available": true,
+              "comparison": "har_minus_ewma",
+              "metric": "daily_volatility_mae_percentage_points",
+              "analysis_role": "exploratory_sensitivity",
+              "inference_role": "exploratory_unadjusted",
+              "full_n": 294,
+              "supported_n": 292,
+              "full_difference": 0.09436261122447977,
+              "supported_difference": 0.08932364529790851,
+              "95_interval": [
+                -0.03310399680287315,
+                0.17051360732417742
+              ],
+              "unavailable_reason": null,
+              "bootstrap": {
+                "block_days": 7,
+                "replicates": 2000,
+                "seed": 42,
+                "candidate_blocks": 238
+              },
+              "source": {
+                "artifact": "holdout_influence",
+                "selector": {
+                  "comparison": "har_minus_ewma",
+                  "loss_difference": "delta_mae_pp",
+                  "block_days": 7,
+                  "scenario": "exclude_10"
+                },
+                "fields": {
+                  "full_n": "common_n",
+                  "supported_n": "covered_n",
+                  "full_difference": "full_mean",
+                  "supported_difference": "covered_mean",
+                  "95_interval": [
+                    "ci_low",
+                    "ci_high"
+                  ],
+                  "inference_role": "inference_role"
+                },
+                "collection": "rows"
+              }
+            }
+          },
+          "interpretation": "Primary-contrast interval includes zero after outcome-selected deletion; headline remains unchanged."
+        }
+      ]
     }
-  ]
+  ],
+  "updated_on": "2026-11-20",
+  "source_artifacts": {
+    "m5_intervals": {
+      "path": "reports/m5-final/paired_block_intervals.parquet",
+      "sha256": "9baabdf6d4c606ec99336bc367cf49e081e3f9f54e0ddc902627e1fe340bb4de",
+      "location": "local_generated_artifact_not_in_git"
+    },
+    "m5_metrics": {
+      "path": "reports/m5-final/common_metrics.parquet",
+      "sha256": "05381df640152e1f1f448e8e75715a365249bf060f74888d5d44d6fd195bc511",
+      "location": "local_generated_artifact_not_in_git"
+    },
+    "m5_report": {
+      "path": "reports/m5-final/report.json",
+      "sha256": "a104db0820c4df8a103602db2f074d6f0259b71660d6e1a29616c775c8d0acaa",
+      "location": "local_generated_artifact_not_in_git"
+    },
+    "holdout_report": {
+      "path": "reports/holdout-2026-registered/report.json",
+      "sha256": "fa873f105064d8dab8aaf230200d87c503bd3c35dd2e8683b04e19533b40356c",
+      "location": "local_generated_artifact_not_in_git"
+    },
+    "holdout_influence": {
+      "path": "reports/holdout-2026-registered/influence_intervals.parquet",
+      "sha256": "e74fc42003472b503597169331134a3418f9ad3d7f1c327cc0d1930ba38de92b",
+      "location": "local_generated_artifact_not_in_git"
+    },
+    "holdout_influence_metrics": {
+      "path": "reports/holdout-2026-registered/influence_metrics.parquet",
+      "sha256": "8083f4f772ba19adcdee6529d7675dc7f346d670de28688bca65538b369fdc01",
+      "location": "local_generated_artifact_not_in_git"
+    },
+    "m5_spec": {
+      "path": "configs/m5.toml",
+      "sha256": "5d008a647c2ef08ac91fe67ad2d6af4e6a9a67afd984b7515f198c50c4ed1ea1",
+      "location": "tracked_configuration"
+    },
+    "holdout_spec": {
+      "path": "configs/next-evaluation.toml",
+      "sha256": "15ed4a69bd047c034aa605e9e2c52d4137d9d7176faca9aca410344b19a4b068",
+      "location": "tracked_configuration"
+    },
+    "m5_models": {
+      "path": "protocols/m5-20261105T095723703934Z/models.json",
+      "sha256": "43c7365d6065f5639c1e03c6329d0e2274b2da1ff8650414b244a2ae85a3ad5a",
+      "location": "tracked_frozen_model_specification"
+    }
+  },
+  "unavailable_requested_values": [],
+  "provenance_note": "Only saved empirical artifacts were read; no forecasts, losses, intervals or model settings were recomputed. Local source paths are not shipped market datasets. The review used a temporary JavaScript reader because Python execution was blocked; this is not a claim of Python test execution."
 }
