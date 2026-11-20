@@ -475,6 +475,8 @@ The root test harness now isolates only the frozen holdout-runner test paths, pr
 
 ## Concise cross-platform setup
 
+The separate [manual Numerical Reproduction CI](ci/numerical-reproduction.md) reconstructs M4/M5 from checksum-pinned archives, compares frozen evidence and captures the actual Linux dashboard. Its workflow is manual, private and does not acquire the 2026 holdout.
+
 Prerequisites: Git, uv and an OS-approved Python 3.12 runtime. Both existing locks target Python 3.12; 3.12.12 is the documented version. These are setup commands, not a claim that the blocked 2026-11-20 verification completed. On this Windows host, Application Control currently blocks the managed interpreters; an approved installation/path is required. No security-policy change or bypass is part of setup.
 
 PowerShell environment:

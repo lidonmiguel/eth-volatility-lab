@@ -1,5 +1,7 @@
 # Manual clean-checkout verification
 
+For market-data reconstruction and real dashboard captures, see the separate [manual numerical reproduction](numerical-reproduction.md). Its downloads and derived artifacts are subject to the documented data-use boundary.
+
 The owner subsequently authorized activation of `.github/workflows/clean-checkout.yml` in the existing private repository. It has only a manual `workflow_dispatch` trigger and an explicit `checkout_ref` input. The adjacent `.example` is retained as the historical proposal. There is no push/PR/schedule trigger, public release, deployment, visibility change or market-data acquisition.
 
 One Linux job uses read-only repository permissions, full Git history, Python **3.12.12**, uv **0.11.24** and both existing lockfiles. It asserts the absence of empirical data, executes `python -m audit` and the full pytest collection, and records real counts/skip reasons. Logs and the job summary contain environment/lock hashes, resolved checkout SHA and the workflow-definition SHA separately. The workflow does not upload empirical reports or create a new registration.

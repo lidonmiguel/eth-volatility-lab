@@ -219,4 +219,19 @@ This table enumerates every current tracked file and local candidate source/docu
 
 ## Owner decisions before any publication
 
+### Private numerical CI addition (2026-11-20)
+
+The owner authorized one-off private M4/M5 reproduction and private CI upload of sanitized summaries/logs and actual screenshots. [The bounded terms review](ci/numerical-reproduction.md#data-use-review) applies CC BY-NC-SA 4.0 attribution/share-alike conditions to these data-derived outputs. This does not authorize public release, promotional/commercial hosting, a software license or exposing original history. Earlier screenshot-pending statements describe the earlier source-only review; the numerical CI execution record supersedes them only when a real capture succeeds.
+
+| Path | Material | Private CI / later-public handling |
+| --- | --- | --- |
+| `.github/workflows/numerical-reproduction.yml` | Manual exact-SHA workflow | Private execution authorized; owner/account links need public review |
+| `ci/__init__.py`, `ci/numerical_reproduction.py`, `ci/capture_dashboard.mjs` | Verification and real-browser code | No market series; software licensing decision remains open |
+| `ci/aggregate-reference.json`, `ci/correlation-reference.json` | Small aggregate references with source hashes | Derived summaries; attribution/NC-SA notice applies, no daily series |
+| `ci/terms-review.json`, `ci/DATA_NOTICE.md` | Terms provenance and notices | Preserve attribution and scope; not a software license |
+| `tests/numerical_ci/test_guards.py` | Synthetic isolation/upload guards | No real market data |
+| `docs/ci/numerical-reproduction.md` | Commands, conditions and actual run record | Account/run links; review before public release |
+| Private CI `NOTICE.md`, `summary.json`, `run.log`, `manifest.json` | Allowlisted sanitized evidence | Seven-day private retention; no blanket publication authorization |
+| Private CI `screenshots/{final-evaluation,forecast-explorer,correlations}.png` | Actual app captures, if successful | Derived display; no browser chrome; inspect before sharing publicly |
+
 Choose whether the GitHub identity/original history may be exposed; choose a code/content license after ownership/dependency review; establish the applicable derived-output/display terms and notices; select exact evidence and any later screenshot; decide whether reviewers receive private-original access or a clearly labeled later public copy. No default approval is inferred from this preparation.

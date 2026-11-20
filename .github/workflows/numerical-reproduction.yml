@@ -1,0 +1,81 @@
+name: Numerical Reproduction
+run-name: Reproduce M4 M5 at ${{ inputs.checkout_sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      checkout_sha:
+        description: Full SHA containing the numerical CI implementation
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: numerical-reproduction
+  cancel-in-progress: false
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      UV_PYTHON: '3.12.12'
+      UV_CACHE_DIR: .cache/uv
+      UV_PYTHON_INSTALL_DIR: .python
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+      PYTHONPATH: dashboard/.venv/lib/python3.12/site-packages:src
+      REQUESTED_CHECKOUT_SHA: ${{ inputs.checkout_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.checkout_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: '0.11.24'
+          enable-cache: false
+      - name: Install both existing locks
+        run: |
+          uv sync --locked --python 3.12.12
+          uv sync --project dashboard --extra app --locked --python 3.12.12
+      - name: Verify frozen evidence before market access
+        run: uv run --locked --no-sync python -m audit
+      - name: Reconstruct pinned M4 M5 evidence
+        id: reconstruct
+        run: uv run --locked --no-sync python ci/numerical_reproduction.py run --cache-root "$RUNNER_TEMP/eth-numerical-cache"
+      - name: Run full tests against supported empirical artifacts
+        run: uv run --locked --no-sync python -m pytest -q -ra --junitxml=reports/numerical-ci/tests.xml
+      - name: Capture real dashboard and interactions
+        if: ${{ !cancelled() && steps.reconstruct.outcome == 'success' }}
+        run: |
+          uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py > reports/numerical-ci/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node ci/capture_dashboard.mjs
+      - name: Finalize approved evidence only
+        if: always()
+        run: uv run --locked --no-sync python ci/numerical_reproduction.py finalize
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: numerical-evidence-${{ github.run_id }}
+          path: reports/numerical-ci/share/
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: false
+      - name: Remove temporary market cache
+        if: always()
+        run: |
+          target="$RUNNER_TEMP/eth-numerical-cache"
+          if [[ -n "$RUNNER_TEMP" && "$target" == "$RUNNER_TEMP/"* ]]; then
+            rm -rf -- "$target"
+          fi

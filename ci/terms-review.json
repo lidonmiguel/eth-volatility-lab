@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-11-20",
+  "source": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+  "download_url": "https://raw.githubusercontent.com/binance/binance-public-data/master/TERMS_AND_CONDITIONS.md",
+  "git_blob": "d47bf55acfd83456d6fe57b31f400b42bda83c19",
+  "sha256": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+  "version": "1.0",
+  "last_updated": "2026-08-26",
+  "intended_use": "One-off non-commercial personal non-production historical research reproduction in the existing private repository",
+  "derived_material_license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "artifact_retention_days": 7,
+  "unresolved_scope": "Commercial/promotional deployment and public hosting are not authorized by this CI review; obtain a separate rights assessment before either. No code license is selected."
+}

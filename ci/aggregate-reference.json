@@ -1,0 +1,542 @@
+{
+    "schema_version":  1,
+    "purpose":  "Supplemental aggregate diagnosis only; exact dashboard/evidence.json digests remain the acceptance criterion",
+    "numeric_atol":  1E-12,
+    "numeric_rtol":  0,
+    "sources":  {
+                    "development":  {
+                                        "local_artifact":  "reports/m4-validation-reviewed/report.json",
+                                        "sha256":  "033f678470ad6fc0cd0175ac9e25eb84a254bf93989255eceacbeab74e577c7c"
+                                    },
+                    "final":  {
+                                  "local_artifact":  "reports/m5-final/report.json",
+                                  "sha256":  "a104db0820c4df8a103602db2f074d6f0259b71660d6e1a29616c775c8d0acaa"
+                              }
+                },
+    "stages":  {
+                   "development":  {
+                                       "metrics":  [
+                                                       {
+                                                           "period":  "overall",
+                                                           "model":  "persistence",
+                                                           "n":  700,
+                                                           "mean_qlike":  -5.96726675363895,
+                                                           "mae_volatility_pp":  0.834161623014673,
+                                                           "mean_normalized_qlike":  0.4976032372692641
+                                                       },
+                                                       {
+                                                           "period":  "overall",
+                                                           "model":  "ewma",
+                                                           "n":  700,
+                                                           "mean_qlike":  -6.041777081420819,
+                                                           "mae_volatility_pp":  0.8024280905854406,
+                                                           "mean_normalized_qlike":  0.423092909487394
+                                                       },
+                                                       {
+                                                           "period":  "overall",
+                                                           "model":  "har",
+                                                           "n":  700,
+                                                           "mean_qlike":  -6.108887194551045,
+                                                           "mae_volatility_pp":  0.9969841109488458,
+                                                           "mean_normalized_qlike":  0.35598279635716784
+                                                       },
+                                                       {
+                                                           "period":  "overall",
+                                                           "model":  "tree",
+                                                           "n":  700,
+                                                           "mean_qlike":  -6.15803091178797,
+                                                           "mae_volatility_pp":  0.80865524912768,
+                                                           "mean_normalized_qlike":  0.3068390791202441
+                                                       }
+                                                   ],
+                                       "differences":  [
+                                                           {
+                                                               "period":  "overall",
+                                                               "comparison":  "ewma_minus_persistence",
+                                                               "n":  700,
+                                                               "delta_qlike":  -0.07451032778187017,
+                                                               "delta_mae_pp":  -0.03173353242923243
+                                                           },
+                                                           {
+                                                               "period":  "overall",
+                                                               "comparison":  "har_minus_persistence",
+                                                               "n":  700,
+                                                               "delta_qlike":  -0.14162044091209627,
+                                                               "delta_mae_pp":  0.16282248793417253
+                                                           },
+                                                           {
+                                                               "period":  "overall",
+                                                               "comparison":  "tree_minus_persistence",
+                                                               "n":  700,
+                                                               "delta_qlike":  -0.19076415814901995,
+                                                               "delta_mae_pp":  -0.025506373886993183
+                                                           },
+                                                           {
+                                                               "period":  "overall",
+                                                               "comparison":  "har_minus_ewma",
+                                                               "n":  700,
+                                                               "delta_qlike":  -0.06711011313022613,
+                                                               "delta_mae_pp":  0.19455602036340497
+                                                           },
+                                                           {
+                                                               "period":  "overall",
+                                                               "comparison":  "tree_minus_ewma",
+                                                               "n":  700,
+                                                               "delta_qlike":  -0.11625383036714981,
+                                                               "delta_mae_pp":  0.006227158542239246
+                                                           },
+                                                           {
+                                                               "period":  "overall",
+                                                               "comparison":  "tree_minus_har",
+                                                               "n":  700,
+                                                               "delta_qlike":  -0.04914371723692369,
+                                                               "delta_mae_pp":  -0.1883288618211657
+                                                           }
+                                                       ],
+                                       "intervals":  [
+                                                         {
+                                                             "loss_difference":  "delta_qlike",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.07451032778187017,
+                                                             "full_mean":  -0.07451032778187017,
+                                                             "ci_low":  -0.15937416347955558,
+                                                             "ci_high":  0.02456596986963763,
+                                                             "comparison":  "ewma_minus_persistence"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_mae_pp",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.03173353242923243,
+                                                             "full_mean":  -0.03173353242923243,
+                                                             "ci_low":  -0.08570012249208812,
+                                                             "ci_high":  0.02131898536251687,
+                                                             "comparison":  "ewma_minus_persistence"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_qlike",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.14162044091209627,
+                                                             "full_mean":  -0.14162044091209627,
+                                                             "ci_low":  -0.3152944129885628,
+                                                             "ci_high":  -0.03080413554178638,
+                                                             "comparison":  "har_minus_persistence"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_mae_pp",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  0.16282248793417253,
+                                                             "full_mean":  0.16282248793417253,
+                                                             "ci_low":  0.08891044671965502,
+                                                             "ci_high":  0.23217787830154774,
+                                                             "comparison":  "har_minus_persistence"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_qlike",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.19076415814901995,
+                                                             "full_mean":  -0.19076415814901995,
+                                                             "ci_low":  -0.3137140623448157,
+                                                             "ci_high":  -0.10497526708750532,
+                                                             "comparison":  "tree_minus_persistence"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_mae_pp",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.025506373886993183,
+                                                             "full_mean":  -0.025506373886993183,
+                                                             "ci_low":  -0.08758349889295032,
+                                                             "ci_high":  0.031877563453334784,
+                                                             "comparison":  "tree_minus_persistence"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_qlike",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.06711011313022613,
+                                                             "full_mean":  -0.06711011313022613,
+                                                             "ci_low":  -0.30915414992319906,
+                                                             "ci_high":  0.07045212291407503,
+                                                             "comparison":  "har_minus_ewma"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_mae_pp",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  0.19455602036340497,
+                                                             "full_mean":  0.19455602036340497,
+                                                             "ci_low":  0.11890715758096504,
+                                                             "ci_high":  0.26821593188483467,
+                                                             "comparison":  "har_minus_ewma"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_qlike",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.11625383036714981,
+                                                             "full_mean":  -0.11625383036714981,
+                                                             "ci_low":  -0.3054760133557002,
+                                                             "ci_high":  -0.01163755609258506,
+                                                             "comparison":  "tree_minus_ewma"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_mae_pp",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  0.006227158542239246,
+                                                             "full_mean":  0.006227158542239246,
+                                                             "ci_low":  -0.041560123553520706,
+                                                             "ci_high":  0.04862749633382714,
+                                                             "comparison":  "tree_minus_ewma"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_qlike",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.04914371723692369,
+                                                             "full_mean":  -0.04914371723692369,
+                                                             "ci_low":  -0.09215908981245997,
+                                                             "ci_high":  0.008398209938391141,
+                                                             "comparison":  "tree_minus_har"
+                                                         },
+                                                         {
+                                                             "loss_difference":  "delta_mae_pp",
+                                                             "block_days":  7,
+                                                             "seed":  42,
+                                                             "replicates":  2000,
+                                                             "candidate_blocks":  688,
+                                                             "covered_n":  700,
+                                                             "common_n":  700,
+                                                             "covered_mean":  -0.1883288618211657,
+                                                             "full_mean":  -0.1883288618211657,
+                                                             "ci_low":  -0.24005850311114046,
+                                                             "ci_high":  -0.13543294655544122,
+                                                             "comparison":  "tree_minus_har"
+                                                         }
+                                                     ]
+                                   },
+                   "final":  {
+                                 "metrics":  [
+                                                 {
+                                                     "period":  "overall",
+                                                     "model":  "persistence",
+                                                     "n":  365,
+                                                     "mean_qlike":  -5.485741722609852,
+                                                     "mae_volatility_pp":  1.0569129495352243,
+                                                     "mean_normalized_qlike":  0.3871883859624988
+                                                 },
+                                                 {
+                                                     "period":  "overall",
+                                                     "model":  "ewma",
+                                                     "n":  365,
+                                                     "mean_qlike":  -5.5613725386591275,
+                                                     "mae_volatility_pp":  1.0266793302566322,
+                                                     "mean_normalized_qlike":  0.31155756991322325
+                                                 },
+                                                 {
+                                                     "period":  "overall",
+                                                     "model":  "har",
+                                                     "n":  365,
+                                                     "mean_qlike":  -5.611225738469585,
+                                                     "mae_volatility_pp":  0.9752470761000925,
+                                                     "mean_normalized_qlike":  0.26170437010276554
+                                                 },
+                                                 {
+                                                     "period":  "overall",
+                                                     "model":  "tree",
+                                                     "n":  365,
+                                                     "mean_qlike":  -5.655142983508182,
+                                                     "mae_volatility_pp":  0.9041442827774542,
+                                                     "mean_normalized_qlike":  0.21778712506416817
+                                                 }
+                                             ],
+                                 "differences":  [
+                                                     {
+                                                         "period":  "overall",
+                                                         "comparison":  "ewma_minus_persistence",
+                                                         "n":  365,
+                                                         "delta_qlike":  -0.07563081604927556,
+                                                         "delta_mae_pp":  -0.030233619278591937
+                                                     },
+                                                     {
+                                                         "period":  "overall",
+                                                         "comparison":  "har_minus_persistence",
+                                                         "n":  365,
+                                                         "delta_qlike":  -0.1254840158597332,
+                                                         "delta_mae_pp":  -0.08166587343513168
+                                                     },
+                                                     {
+                                                         "period":  "overall",
+                                                         "comparison":  "tree_minus_persistence",
+                                                         "n":  365,
+                                                         "delta_qlike":  -0.1694012608983306,
+                                                         "delta_mae_pp":  -0.15276866675776987
+                                                     },
+                                                     {
+                                                         "period":  "overall",
+                                                         "comparison":  "har_minus_ewma",
+                                                         "n":  365,
+                                                         "delta_qlike":  -0.04985319981045766,
+                                                         "delta_mae_pp":  -0.05143225415653974
+                                                     },
+                                                     {
+                                                         "period":  "overall",
+                                                         "comparison":  "tree_minus_ewma",
+                                                         "n":  365,
+                                                         "delta_qlike":  -0.09377044484905507,
+                                                         "delta_mae_pp":  -0.12253504747917793
+                                                     },
+                                                     {
+                                                         "period":  "overall",
+                                                         "comparison":  "tree_minus_har",
+                                                         "n":  365,
+                                                         "delta_qlike":  -0.04391724503859739,
+                                                         "delta_mae_pp":  -0.07110279332263818
+                                                     }
+                                                 ],
+                                 "intervals":  [
+                                                   {
+                                                       "loss_difference":  "delta_qlike",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.07563081604927556,
+                                                       "full_mean":  -0.07563081604927556,
+                                                       "ci_low":  -0.13702236631831238,
+                                                       "ci_high":  -0.013644594949845117,
+                                                       "comparison":  "ewma_minus_persistence",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_mae_pp",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.030233619278591937,
+                                                       "full_mean":  -0.030233619278591937,
+                                                       "ci_low":  -0.1313952072026937,
+                                                       "ci_high":  0.06363645149509295,
+                                                       "comparison":  "ewma_minus_persistence",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_qlike",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.1254840158597332,
+                                                       "full_mean":  -0.1254840158597332,
+                                                       "ci_low":  -0.18179949674884874,
+                                                       "ci_high":  -0.07644793609685221,
+                                                       "comparison":  "har_minus_persistence",
+                                                       "available":  true,
+                                                       "inference_role":  "primary"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_mae_pp",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.08166587343513168,
+                                                       "full_mean":  -0.08166587343513168,
+                                                       "ci_low":  -0.15322759189901256,
+                                                       "ci_high":  -0.02273090715780715,
+                                                       "comparison":  "har_minus_persistence",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_qlike",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.1694012608983306,
+                                                       "full_mean":  -0.1694012608983306,
+                                                       "ci_low":  -0.2331528654348119,
+                                                       "ci_high":  -0.10952905999563974,
+                                                       "comparison":  "tree_minus_persistence",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_mae_pp",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.15276866675776987,
+                                                       "full_mean":  -0.15276866675776987,
+                                                       "ci_low":  -0.2481229697517565,
+                                                       "ci_high":  -0.07152220007319957,
+                                                       "comparison":  "tree_minus_persistence",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_qlike",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.04985319981045766,
+                                                       "full_mean":  -0.04985319981045766,
+                                                       "ci_low":  -0.09224002683700075,
+                                                       "ci_high":  -0.017729090174322462,
+                                                       "comparison":  "har_minus_ewma",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_mae_pp",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.05143225415653974,
+                                                       "full_mean":  -0.05143225415653974,
+                                                       "ci_low":  -0.12850031564850276,
+                                                       "ci_high":  0.016452449951032063,
+                                                       "comparison":  "har_minus_ewma",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_qlike",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.09377044484905507,
+                                                       "full_mean":  -0.09377044484905507,
+                                                       "ci_low":  -0.14763459487921585,
+                                                       "ci_high":  -0.05291529827054149,
+                                                       "comparison":  "tree_minus_ewma",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_mae_pp",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.12253504747917793,
+                                                       "full_mean":  -0.12253504747917793,
+                                                       "ci_low":  -0.18956675806489182,
+                                                       "ci_high":  -0.05522356374063583,
+                                                       "comparison":  "tree_minus_ewma",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_qlike",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.04391724503859739,
+                                                       "full_mean":  -0.04391724503859739,
+                                                       "ci_low":  -0.07442274207079833,
+                                                       "ci_high":  -0.014018870445876205,
+                                                       "comparison":  "tree_minus_har",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   },
+                                                   {
+                                                       "loss_difference":  "delta_mae_pp",
+                                                       "block_days":  7,
+                                                       "seed":  42,
+                                                       "replicates":  2000,
+                                                       "candidate_blocks":  359,
+                                                       "covered_n":  365,
+                                                       "common_n":  365,
+                                                       "covered_mean":  -0.07110279332263818,
+                                                       "full_mean":  -0.07110279332263818,
+                                                       "ci_low":  -0.12361235021837381,
+                                                       "ci_high":  -0.009019849328403462,
+                                                       "comparison":  "tree_minus_har",
+                                                       "available":  true,
+                                                       "inference_role":  "exploratory_unadjusted"
+                                                   }
+                                               ]
+                             }
+               }
+}
