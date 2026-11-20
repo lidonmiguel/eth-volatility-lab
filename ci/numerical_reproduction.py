@@ -180,9 +180,10 @@ def run(cache):
     result["canonical_checks"] = compare()
     result["aggregate_differences"] = aggregate_diagnostics()
     result["canonical_all_match"] = all(row["matched"] for row in result["canonical_checks"])
+    if result["archives_verified"] == len(archives):
+        result["correlations"] = training_correlations(rebuild, cache)
     if result["reconstruction_exit"] == 0 and result["canonical_all_match"]:
         load_evidence(ROOT)
-        result["correlations"] = training_correlations(rebuild, cache)
         result["status"] = "reproduced"
     else:
         result["status"] = "numerical_discrepancy"

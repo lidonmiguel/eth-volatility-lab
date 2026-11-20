@@ -78,24 +78,35 @@ try {
   const text = () => evaluate('document.body.innerText');
   async function view(key, ready, name) {
     await send('Page.navigate', {url: 'http://127.0.0.1:8501/?view=' + key});
-    await until(async () => (await text()).includes(ready), key + ' content');
+    await until(async () => {
+      const content = await text();
+      return content.includes(ready) || content.includes('differs from the accepted numerical evidence');
+    }, key + ' content');
+    if ((await text()).includes('differs from the accepted numerical evidence')) {
+      await screenshot(name);
+      record.views.push({view: key, page_loaded: true, chart_rendered: false,
+        status: 'blocked_by_unchanged_evidence_guard', screenshot: 'screenshots/' + name});
+      return false;
+    }
     await until(async () => await evaluate("document.querySelectorAll('[data-testid*=VegaLite] canvas, [data-testid*=VegaLite] svg').length > 0"), key + ' rendered chart');
     await sleep(500);
     record.views.push({view: key, page_loaded: true, chart_rendered: true, screenshot: 'screenshots/' + name});
+    return true;
   }
   async function screenshot(name) {
     const result = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: false});
     await fs.writeFile(path.join(screenshots, name), Buffer.from(result.data, 'base64'));
   }
 
-  await view('final', 'HAR versus persistence', 'final-evaluation.png');
+  if (await view('final', 'HAR versus persistence', 'final-evaluation.png')) {
   const finalText = await text();
   for (const required of ['365', '-0.125484', '0.975247', '1.056913']) {
     if (!finalText.includes(required)) throw new Error('Final displayed metric is missing: ' + required);
   }
   await screenshot('final-evaluation.png');
+  }
 
-  await view('explorer', 'Forecast explorer', 'forecast-explorer.png');
+  if (await view('explorer', 'Forecast explorer', 'forecast-explorer.png')) {
   const clicked = await evaluate("(() => { const label = Array.from(document.querySelectorAll('label')).find(el => el.textContent.includes('Q3')); if (!label) return false; label.click(); return true; })()");
   if (!clicked) throw new Error('Q3 control is unavailable.');
   await until(async () => (await text()).includes('Saved Q3 diagnostic'), 'Q3 selection updates');
@@ -104,6 +115,7 @@ try {
   record.interactions.push({view: 'explorer', action: 'Selected Q3; date window, paired count and saved metrics updated', passed: true});
   await sleep(500);
   await screenshot('forecast-explorer.png');
+  }
 
   await view('correlations', 'How much do HAR inputs overlap?', 'correlations.png');
   const correlations = await text();
@@ -113,7 +125,8 @@ try {
   await until(async () => (await text()).includes('numerical-ci-training-reconstruction'), 'correlation provenance');
   record.interactions.push({view: 'correlations', action: 'Opened excluded-date/provenance panel', passed: true});
   await screenshot('correlations.png');
-  record.status = 'passed';
+  record.status = record.views.every(view => view.chart_rendered) ? 'passed' : 'partial_evidence_guard_block';
+  if (record.status !== 'passed') process.exitCode = 1;
   ws.close();
 } catch (error) {
   record.status = 'failed';

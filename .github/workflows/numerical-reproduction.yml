@@ -53,9 +53,10 @@ jobs:
         id: reconstruct
         run: uv run --locked --no-sync python ci/numerical_reproduction.py run --cache-root "$RUNNER_TEMP/eth-numerical-cache"
       - name: Run full tests against supported empirical artifacts
+        if: ${{ !cancelled() && (steps.reconstruct.outcome == 'success' || steps.reconstruct.outcome == 'failure') }}
         run: uv run --locked --no-sync python -m pytest -q -ra --junitxml=reports/numerical-ci/tests.xml
       - name: Capture real dashboard and interactions
-        if: ${{ !cancelled() && steps.reconstruct.outcome == 'success' }}
+        if: ${{ !cancelled() && (steps.reconstruct.outcome == 'success' || steps.reconstruct.outcome == 'failure') }}
         run: |
           uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py > reports/numerical-ci/server.log 2>&1 &
           server=$!

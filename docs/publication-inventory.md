@@ -229,7 +229,7 @@ The owner authorized one-off private M4/M5 reproduction and private CI upload of
 | `ci/__init__.py`, `ci/numerical_reproduction.py`, `ci/capture_dashboard.mjs` | Verification and real-browser code | No market series; software licensing decision remains open |
 | `ci/aggregate-reference.json`, `ci/correlation-reference.json` | Small aggregate references with source hashes | Derived summaries; attribution/NC-SA notice applies, no daily series |
 | `ci/terms-review.json`, `ci/DATA_NOTICE.md` | Terms provenance and notices | Preserve attribution and scope; not a software license |
-| `tests/numerical_ci/test_guards.py` | Synthetic isolation/upload guards | No real market data |
+| `tests/numerical_ci/test_guards.py`, `tests/numerical_ci/test_reconstructed_metrics.py` | Synthetic guards and optional reconstruction contracts | No market observations embedded |
 | `docs/ci/numerical-reproduction.md` | Commands, conditions and actual run record | Account/run links; review before public release |
 | Private CI `NOTICE.md`, `summary.json`, `run.log`, `manifest.json` | Allowlisted sanitized evidence | Seven-day private retention; no blanket publication authorization |
 | Private CI `screenshots/{final-evaluation,forecast-explorer,correlations}.png` | Actual app captures, if successful | Derived display; no browser chrome; inspect before sharing publicly |
