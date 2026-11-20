@@ -21,7 +21,7 @@ These are historical results for one venue and pair, not prospective forecasts o
 
 ## Verify the evidence without downloading market data
 
-**Third-review follow-up, 2026-11-20:** the exact `d8a2556` commit was freshly cloned, but Windows currently blocks Python execution before locked dependency installation. A new Python audit/test pass and real dashboard screenshot are therefore **pending**, not inferred from earlier results. The aggregate summary has been completed from saved empirical artifacts. [Exact attempt and remaining gaps](docs/review3-verification.md) · [Concise cross-platform setup](docs/reproduction.md#concise-cross-platform-setup) · [Inactive CI proposal](docs/ci/README.md).
+**Third-review follow-up, 2026-11-20:** independent private GitHub Actions runs verified the full historical `d8a2556` SHA and new candidate separately after fresh locked installation: **audit passed; 190 tests passed, 27 explicitly skipped, zero failures/errors** in each artifact-free checkout. The Windows runtime remains blocked and the real dashboard screenshot is still pending. The aggregate summary is complete from saved empirical artifacts. [Actual runs and exact SHAs](docs/review3-verification.md#completed-independent-github-actions-verification-2026-11-20) · [CI records](docs/ci-results.json) · [Cross-platform setup](docs/reproduction.md#concise-cross-platform-setup) · [Manual CI](docs/ci/README.md).
 
 With uv and an approved Python runtime, the research-only quickstart is the same on Windows, macOS and Linux:
 

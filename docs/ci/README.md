@@ -19,3 +19,10 @@ gh workflow run clean-checkout.yml --repo lidonmiguel/eth-volatility-lab --ref m
 Then dispatch the same workflow with the full new candidate SHA. Never treat GitHub's run `head_sha` (the workflow definition) as the checked-out source SHA; use the recorded `checked_out_sha`. `CI_RESULT_JSON` in the logs and the job summary provide machine-readable environment, audit result, counts, pytest exit and grouped skip reasons. No test count is invented when installation or collection fails. See [third-review follow-up](../review3-verification.md) for actual execution records and any recovery attempts.
 
 Licensing, public release, author-history exposure and a real dashboard screenshot remain separate. The screenshot is pending until the application can actually be launched and captured; source-only CI does not present synthetic dashboard evidence as an empirical screenshot.
+
+## Actual initial executions
+
+- [Historical full-SHA run 44642710613](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642710613): source `d8a2556f9ef0d9916428490d0f75310e82172113`; audit passed; **190 passed, 27 skipped, zero failures/errors**.
+- [Candidate full-SHA run 44642877189](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189): source `7c630d97a07c53be64e571918b19adf6a68aabf6`; audit passed; **190 passed, 27 skipped, zero failures/errors**.
+
+Both used workflow definition `7c630d97a07c53be64e571918b19adf6a68aabf6`. Both locks were freshly installed. Their runner image/kernel versions differ and are preserved separately in [the CI record](../ci-results.json). Result documentation was recorded after testing; it does not relabel the tested source SHA. The workflow code, research code and locks are unchanged by that result-only documentation update.

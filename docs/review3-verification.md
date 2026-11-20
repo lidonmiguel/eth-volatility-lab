@@ -2,6 +2,8 @@
 
 Initial local attempt checked **2026-11-20**. The owner subsequently authorized commit/push and a manual GitHub Actions verification in the existing private repository. The Windows attempt below remains historical; actual remote runs are recorded separately after completion. No public release, visibility change, new market acquisition or model/evaluation change is authorized.
 
+**Current status:** the [two independent CI runs below](#completed-independent-github-actions-verification-2026-11-20) completed successfully: each gives audit passed, 190 passed/27 empirical skips and zero failures/errors. The local Windows attempt is retained for traceability. The real dashboard screenshot remains pending.
+
 ## Exact-commit reproduction attempt
 
 A fresh clone was obtained from the existing private origin and checked out detached at **`d8a2556f9ef0d9916428490d0f75310e82172113`**. Its Git worktree is clean. No empirical artifacts, prior environments, accepted history or caches were copied into it. Local location: `.cache/review3-d8a2556/`.
@@ -41,7 +43,7 @@ Local machine-readable attempt record: `reports/review3-d8a2556/environment.json
 
 ### Reconciliation with earlier clean-clone claims
 
-The earlier **217 passed with local artifacts** and **190 passed / 27 skipped without empirical artifacts** remain historical results, not this review's execution. Their runs reused already installed locked research/dashboard packages, exposed the optional dashboard site-packages and warmed optional UI imports. This attempt deliberately starts with freshly installed dependencies and is stopped before tests by a different execution-policy state. It establishes an environment/reproducibility blocker, not a measured change in test pass counts. No numerical discrepancy can honestly be resolved until the new run executes.
+The earlier **217 passed with local artifacts** and **190 passed / 27 skipped without empirical artifacts** remain historical results, not this review's execution. Their runs reused already installed locked research/dashboard packages, exposed the optional dashboard site-packages and warmed optional UI imports. This attempt deliberately starts with freshly installed dependencies and is stopped before tests by a different execution-policy state. It establishes an environment/reproducibility blocker, not a measured change in test pass counts. At that stage no numerical comparison was available. The subsequent CI runs below execute successfully and reproduce 190/27 for both refs, resolving the pending comparison without treating the Windows block as a pass.
 
 The short root-only setup can also omit optional dashboard packages; its import-dependent skips need not equal a run exposing both environments. The [cross-platform setup](reproduction.md#concise-cross-platform-setup) distinguishes those modes. The CI proposal installs both locks and exposes the dashboard packages explicitly. Do not silently compare different dependency modes or replace absent empirical tests with synthetic performance results.
 
@@ -81,3 +83,42 @@ After the runtime is available, launch the existing application using its locked
 The [publication inventory](publication-inventory.md#git-history-identity-audit-2026-11-20) now records an actual author/committer metadata inspection: eight reachable commits, one distinct author name/address and one distinct committer name/address, with matching author/committer identities in all eight. Contact details are deliberately not repeated. Publishing original history would disclose those fields; editing working files does not remove them.
 
 The initial minimal CI proposal was inactive. The subsequent owner-authorized [manual workflow](ci/README.md) installs the two locks, fetches full history, runs the audit and full source-only tests with skip reasons, and has no publication/deployment step. Action refs are pinned by SHA. Historical and candidate checkout SHAs are verified separately; their actual run records are appended after execution, not inferred from Windows results.
+
+## Completed independent GitHub Actions verification, 2026-11-20
+
+The owner authorized private GitHub Actions as a separate verification environment. Both actual runs below completed successfully after fresh installation of both existing lockfiles. They used no empirical artifacts. This resolves the pending clean-checkout test/audit verification; it does not change or bypass the Windows execution policy and does not resolve the screenshot gap.
+
+| Target | Actual checked-out SHA | Run | Audit | Passed | Skipped | Failures | Errors |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| Historical commit | `d8a2556f9ef0d9916428490d0f75310e82172113` | [44642710613](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642710613) | Passed, 53 frozen files | 190 | 27 | 0 | 0 |
+| New candidate | `7c630d97a07c53be64e571918b19adf6a68aabf6` | [44642877189](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44642877189) | Passed, 53 frozen files | 190 | 27 | 0 | 0 |
+
+Each run collected **217 tests**, with pytest exit code zero. The same five skip-reason groups listed above total 27 in both CI runs: one absent empirical-summary source, ten absent 2026 artifact checks, two absent training/correlation checks and fourteen absent M4/M5 evidence checks. There are no optional-dependency skips: both locked environments were installed and exposed. These are new CI results, separate from the historical local 217-pass artifact-present run and earlier Windows 190/27 runs.
+
+The workflow definition for both runs was **`7c630d97a07c53be64e571918b19adf6a68aabf6`**. The first run nevertheless checked out the exact historical SHA above. Historical `d8a2556` has no workflow, so the dispatch definition must be hosted on `main`; the `checkout_ref` input independently selects the source. **No different historical audit/test command or source patch was required.** GitHub's run `head_sha` identifies the workflow definition here, not necessarily the source under test. Both are retained in the records.
+
+Exact commands executed on each runner:
+
+```sh
+uv sync --locked --python 3.12.12
+uv sync --project dashboard --extra app --locked --python 3.12.12
+uv run --locked --no-sync python -m audit
+uv run --locked --no-sync python -m pytest -q -ra --junitxml=reports/ci/tests.xml
+```
+
+The Linux job uses `PYTHONPATH=dashboard/.venv/lib/python3.12/site-packages:src`, `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, no persisted checkout credentials and a manual trigger only. It asserts the absence of `data/raw`, `data/processed` and both empirical report directories before audit/tests. No market downloader, historical model evaluation or dashboard server is invoked.
+
+### Recorded environments
+
+Both runs used **CPython 3.12.12**, **uv 0.11.24**, x86_64 Linux, NumPy 2.3.5, pandas 2.3.3, PyArrow 24.0.0, scikit-learn 1.9.1, pytest 9.2.0, Streamlit 1.66.1 and Altair 6.3.0. Both lock SHA-256 values match the exact hashes in the initial-attempt table above.
+
+- Historical run: `ImageOS=ubuntu26`, image `20261111.196.1`, platform `Linux-7.0.0-1019-azure-x86_64-with-glibc2.43`; created `2026-11-20T00:03:29Z`.
+- Candidate run: `ImageOS=ubuntu26`, image `20261116.202.1`, platform `Linux-7.0.0-1020-azure-x86_64-with-glibc2.43`; created `2026-11-20T00:04:40Z`, completed by `00:05:06Z`.
+
+The moving `ubuntu-latest` label resolved to different image/kernel revisions, so the two environments are not described as byte-identical. Their recorded packages/locks match and both produce the same audit/test outcomes. The [machine-readable CI record](ci-results.json) preserves exact run URLs, timestamps, workflow/source SHAs, environments, counts and grouped skip reasons. Full downloaded logs are local under `reports/review3-ci/`, not versioned.
+
+An initial dispatch returned HTTP 404 before GitHub indexed the newly pushed workflow. Retrying after the workflow became active succeeded; this was not a failed CI execution and required no code fix. No test failure or frozen-source modification was needed. Result-record documentation is committed after the tested candidate; it is not falsely described as the source SHA of these earlier runs.
+
+### Remaining gap
+
+The **real dashboard screenshot remains pending** until the application can be launched with its accepted local artifacts and actually captured. Source-only CI verifies offline UI/error contracts but cannot supply an empirical dashboard screenshot without those artifacts. The original private registration/release, frozen hashes and model settings remain preserved. Public release, licensing and author-history disclosure remain separate owner decisions.

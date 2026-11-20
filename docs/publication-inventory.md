@@ -71,6 +71,7 @@ This table enumerates every current tracked file and local candidate source/docu
 | `docs/auditability.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/ci/README.md` | Private manual CI instructions | Workflow definition and source ref distinguished; actual runs recorded separately |
 | `docs/ci/clean-checkout.yml.example` | Inactive workflow example | Outside .github/workflows; enabling requires separate approval |
+| `docs/ci-results.json` | Small CI verification record | Actual run URLs, source/workflow SHAs and non-personal runner metadata; private repository identity links |
 | `docs/final-test-protocol.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/holdout-runner.md` | Documentation candidate | Code/content license, source attribution and identity review |
 | `docs/improvement-1-results.md` | Written findings candidate | Derived-result/display terms, attribution and privacy |
