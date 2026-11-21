@@ -155,6 +155,8 @@ The registered historical evaluation and its read-only presentation are complete
 
 **Numerical Reproduction CI executed, 2026-11-20:** the manual exact-SHA M4/M5 workflow verifies all 74 original archives, reconstructs reports/correlations and captures the real Linux app in an explicitly labeled preview. All complete report values agree within `1e-12`, but 11 exact canonical digests fail: empirical suite 202 passed/12 skipped/14 strict-fixture errors. The same SHA passes the source-only control (196 passed/32 skips). Frozen protocols/references remain unchanged. The remaining technical gap is a reviewed portable per-cell comparison policy, not a new model choice or public deployment. [Actual runs, discrepancies, captures and commands](ci/numerical-reproduction.md#latest-execution).
 
+**Repeat verified, 2026-11-21:** refreshed official terms byte check and manually dispatched the existing workflow at `4892b1509fcadfc7df9954f653b91c7fde0dbd0d`. All 11 reconstructed canonical outputs match the prior Linux run, while none match the original references. Numerical changes, pass/skip/error counts and the remaining exact-acceptance gap repeat; all three fresh preview/browser captures pass. No model, tolerance or reference change was made. [Current evidence](ci/numerical-reproduction.md#latest-execution).
+
 M1 resolved the local interpreter, source/anchor access and yearly quality/eligibility gates. Remaining limitations are explicit missing/invalid dates and historical availability/revision uncertainty. M6 retains a separate reuse/display gate for public presentation. If a later gate fails, record the concrete failure before changing design; never evade access restrictions, replace the market silently or promise ML outperformance.
 
 

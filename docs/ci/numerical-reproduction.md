@@ -67,7 +67,7 @@ Chromium loaded the real final page and captured its evidence-guard error. Navig
 
 [Run 44745021199](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44745021199), source `a33a96cf646f3fa42bc904fe2e64f61480dd0986`, gives **198 passed, 12 skipped, 14 setup errors, zero assertion failures**. The original internal date/unit contract passes on all 365 final dates. Browser navigation is fixed: the original final/explorer views accurately show guard rejection, while the real correlation view renders its charts and its provenance interaction passes. This is not a successful accepted-evidence final/explorer chart capture. The subsequent explicit preview keeps that strict failure intact and separately checks/render the independent reconstruction.
 
-## Latest execution
+## Completed execution (2026-11-20)
 
 **Overall numerical workflow: FAILED, not an exact reproduction pass.** [Run 44746190859](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746190859) checked out **`daf1984b742ddf479a61c524ed33737e066f7c70`**, also its workflow-definition SHA. Subsequent result-only documentation commits are not relabeled as the tested source. [Machine-readable result, including every discrepancy](../numerical-ci-results.json).
 
@@ -99,3 +99,43 @@ The numerical runner used Python **3.12.12**, uv **0.11.24**, NumPy **2.3.5**, p
 ### Remaining gap
 
 An entirely green empirical CI and ordinary original-evidence dashboard replay on Linux have **not** been established. A future portable per-cell comparison/reference policy needs explicit review and tests before replacing any original exact acceptance rule. The opt-in preview is a presentation of independently reconstructed, contract-checked data, not that policy change. The original M5 protocol/checksums/results, registered release and all 222 locally protected original research artifacts remain unchanged. The 2026 empirical checks remain outside this M4/M5 milestone. No public hosting/release or software licensing decision is made.
+
+## Latest execution
+
+The owner requested a repeat of this milestone on **2026-11-21**. The existing implementation was reused after reading the workflow, frozen reconstruction/evidence and reproduction guide, confirming a clean worktree and synchronization with the private origin. No applicable `AGENTS.md` was found in the project or ancestors. Only the current terms review date and its explanatory documentation changed before dispatch; source code, both locks, model settings and original references remain unchanged.
+
+**Numerical CI remains FAILED.** [Run 44841171924](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44841171924) checks out **`4892b1509fcadfc7df9954f653b91c7fde0dbd0d`**, also its workflow-definition SHA. [Full current summary and every changed value](../numerical-ci-results-20261121.json) are retained separately from the previous run. Subsequent result-only documentation commits are not the tested source.
+
+| Verification | Repeat outcome |
+| --- | --- |
+| Frozen audit / pre-market checks | Passed: 53 registered files; 6 synthetic/reference checks passed, 1 real-artifact check deselected |
+| Accepted archives | **74/74** verified against published and original SHA-256 checksums; 62 millisecond development/anchor archives, 12 microsecond 2025 archives; no 2026 acquisition |
+| Complete original-report projections | **370 changed numeric score leaves** (164 development, 206 final); all within absolute `1e-12`, relative zero; maximum **`8.881784197001252e-16`**; no structure/settings/count/nonnumeric changes |
+| Original exact evidence | **0/11 canonical checks match**; no original digest or tolerance changed |
+| Full empirical tests | **202 passed, 12 skipped, 14 setup errors, 0 assertion failures**; 228 collected |
+| Training correlations | 740 complete rows / 356 exclusions; both matrices pass original tolerance |
+| Real Linux browser | All three reconstruction-preview pages/charts loaded; Q3 selection and correlation provenance interactions passed |
+| Approved upload / cleanup | Seven allowlisted files, private retention 7 days, downloaded manifest hashes all match; temporary cache cleanup passed |
+
+The 14 errors again share the unchanged original evidence fixture's `Saved final report differs from the accepted numerical evidence` rejection. Assertions in those tests do not execute. The 12 skips are ten missing registered 2026 artifacts, one missing 2026 presentation-summary source and one missing original M3 training-row ledger. They are not dependency skips. The preview's date/unit/score contracts pass on the 365 final target dates and preserve the ordinary loader's rejection. All eleven added CI/preview checks pass separately from those 14 errors.
+
+The [same-SHA source-only control, run 44841175265](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44841175265), passes audit with **196 passed, 32 explicit empirical-prerequisite skips, 0 failures/errors**. [All control environments and skip reasons](../ci-results.json) remain separate from empirical results and historical local tests.
+
+### Repeatability and discrepancy investigation
+
+All **11 reconstructed canonical numeric digests match the prior Linux run 44746190859 exactly**, including both reports and all nine tables. This excludes the same execution-time fields as the original digest functions; it does not assert byte identity of Parquet files. [Machine-readable cross-run comparison](../numerical-ci-repeat-check-20261121.json) binds both source summaries by SHA-256 and records each prior/current/reference digest.
+
+The two independently reconstructed Linux runs therefore repeat their canonical numeric content while both disagree with the original reference. Together with identical 74-archive inputs and complete report changes confined to floating score leaves, this strengthens the platform/wheel numerical explanation. It does not identify the particular floating-point operation or establish original per-cell prediction equality. The unchanged report guard remains failed; no alternate reference, rounding rule or weakened assertion was used to make it pass. The 2025 displayed QLIKE/MAE values and intervals remain the six-decimal values documented above.
+
+This repeat uses Python **3.12.12**, uv **0.11.24**, the same locked numerical/UI package versions, runner image **20261116.202.1**, Linux **7.0.0-1020-azure**, glibc **2.43**. Browser versions are now Chrome **157.0.8103.78** and Node **v24.22.3**. Changes from the previous runner/browser are recorded rather than described as an immutable OS/browser environment. [Three new, visually reviewed captures and their hashes](../images/numerical-ci-20261121/README.md) preserve the explicit independent-preview warning. Earlier screenshots and run summaries are retained unchanged.
+
+Exact dispatch and inspection commands for this source:
+
+```sh
+gh workflow run numerical-reproduction.yml --repo lidonmiguel/eth-volatility-lab --ref main -f checkout_sha=4892b1509fcadfc7df9954f653b91c7fde0dbd0d
+gh workflow run clean-checkout.yml --repo lidonmiguel/eth-volatility-lab --ref main -f checkout_ref=4892b1509fcadfc7df9954f653b91c7fde0dbd0d
+gh run watch 44841171924 --repo lidonmiguel/eth-volatility-lab --exit-status
+gh run download 44841171924 --repo lidonmiguel/eth-volatility-lab --name numerical-evidence-44841171924 --dir reports/numerical-ci-runs/44841171924/evidence
+```
+
+The watch command correctly exits nonzero because exact reproduction and the strict fixture remain failed. An entirely passing empirical CI and portable original per-cell comparison remain unresolved; do not interpret the successful preview or clean checkout as resolving them. All 222 locally protected research files and original protocol/registered materials remain intact. Public release/commercial hosting and software licensing remain separate owner decisions.

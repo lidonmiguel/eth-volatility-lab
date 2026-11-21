@@ -21,13 +21,13 @@ These are historical results for one venue and pair, not prospective forecasts o
 
 ## Real dashboard capture
 
-The Linux browser renders the **explicit independent-reconstruction preview**, with its warning visible. It is not an accepted original-evidence replay. [Final evaluation](docs/images/numerical-ci/final-evaluation.png) · [Q3 forecast explorer](docs/images/numerical-ci/forecast-explorer.png) · [Training correlations](docs/images/numerical-ci/correlations.png) · [Capture provenance and data notice](docs/images/numerical-ci/README.md).
+The Linux browser renders the **explicit independent-reconstruction preview**, with its warning visible. It is not an accepted original-evidence replay. [Final evaluation](docs/images/numerical-ci-20261121/final-evaluation.png) · [Q3 forecast explorer](docs/images/numerical-ci-20261121/forecast-explorer.png) · [Training correlations](docs/images/numerical-ci-20261121/correlations.png) · [Capture provenance and data notice](docs/images/numerical-ci-20261121/README.md).
 
-![Actual Linux dashboard reconstruction preview](docs/images/numerical-ci/final-evaluation.png)
+![Actual Linux dashboard reconstruction preview](docs/images/numerical-ci-20261121/final-evaluation.png)
 
 ## Verify the evidence without downloading market data
 
-**Verification, 2026-11-20:** the latest exact-SHA clean checkout passes audit and **196 tests, with 32 explicit skips and no failures/errors**. Separate M4/M5 numerical CI verifies **74/74 source archives** and reproduces all report values within the existing tolerance, but remains **failed**: all 11 exact canonical output digests differ, producing 14 strict-dashboard fixture errors (**202 passed / 12 skipped / 14 errors**). The normal evidence guard and references are preserved. [Numerical findings and remaining gap](docs/ci/numerical-reproduction.md#latest-execution) · [Every discrepancy](docs/numerical-ci-results.json) · [Source-only CI records](docs/ci-results.json) · [Setup](docs/reproduction.md#concise-cross-platform-setup).
+**Verification, 2026-11-21:** the latest exact-SHA clean checkout passes audit and **196 tests, with 32 explicit skips and no failures/errors**. Separate M4/M5 numerical CI verifies **74/74 source archives** and reproduces all report values within the existing tolerance, but remains **failed**: all 11 exact canonical output digests differ, producing 14 strict-dashboard fixture errors (**202 passed / 12 skipped / 14 errors**). The normal evidence guard and references are preserved. [Numerical findings and remaining gap](docs/ci/numerical-reproduction.md#latest-execution) · [Every current discrepancy](docs/numerical-ci-results-20261121.json) · [Source-only CI records](docs/ci-results.json) · [Setup](docs/reproduction.md#concise-cross-platform-setup).
 
 With uv and an approved Python runtime, the research-only quickstart is the same on Windows, macOS and Linux:
 

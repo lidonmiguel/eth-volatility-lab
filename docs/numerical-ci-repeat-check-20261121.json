@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-21",
+  "scope": "Canonical reconstructed numeric content excluding execution metadata; not byte identity of Parquet files or equality with original reference predictions",
+  "prior_run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44746190859",
+  "current_run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/44841171924",
+  "prior_source_sha": "daf1984b742ddf479a61c524ed33737e066f7c70",
+  "current_source_sha": "4892b1509fcadfc7df9954f653b91c7fde0dbd0d",
+  "source_summaries_sha256": {
+    "docs/numerical-ci-results.json": "2dd0668b17b053369affadc16b6f41f172bc24c89793f4b7ce4f4a07d8a6182c",
+    "docs/numerical-ci-results-20261121.json": "e6b4b4cebda253719c0143ce34495abcbfe8a39204b456b7d4faf8d6e6f0edd4"
+  },
+  "checks": [
+    {
+      "stage": "development",
+      "item": "report",
+      "original_reference_digest": "d332603ee81165b2943de2bb03af50e92874c0f0f63b64d8a3698e3bc82b4f6f",
+      "prior_reconstructed_digest": "133ea982ae0956c872fba139886c13515c2bbc7a1caeca80e06839b0c6bf411d",
+      "current_reconstructed_digest": "133ea982ae0956c872fba139886c13515c2bbc7a1caeca80e06839b0c6bf411d",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "development",
+      "item": "common_metrics",
+      "original_reference_digest": "35d4dd709219bf2980a7aae02dbdd3a2389058aefe469637d6fe679035b2544b",
+      "prior_reconstructed_digest": "61ba7c70f3a93d87677e47d7d7f534d2f54321c98cb2609875af172eb0a91f2f",
+      "current_reconstructed_digest": "61ba7c70f3a93d87677e47d7d7f534d2f54321c98cb2609875af172eb0a91f2f",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "development",
+      "item": "paired_differences",
+      "original_reference_digest": "044a75d1fd1a6cbef2e08070729a9be5b37fef98acb984afc1da30a8f4c2298b",
+      "prior_reconstructed_digest": "da3d3e464dc6cff1ed86280e07901176d95ffdbf3581b8f0199b8a4a89b69fb2",
+      "current_reconstructed_digest": "da3d3e464dc6cff1ed86280e07901176d95ffdbf3581b8f0199b8a4a89b69fb2",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "development",
+      "item": "paired_block_intervals",
+      "original_reference_digest": "cc6ef70053afe1491613d0bfd64819c097bb61f268d74a3683f32e01129f1405",
+      "prior_reconstructed_digest": "d377fa15a0689df2de1cfd242aa8b1f9d04699ad5fd9b022c72af2c5eedec96a",
+      "current_reconstructed_digest": "d377fa15a0689df2de1cfd242aa8b1f9d04699ad5fd9b022c72af2c5eedec96a",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "report",
+      "original_reference_digest": "57b3eb5880e3cba5528fbd13d25d0862240d29282eca407a9b6c80dabe77c552",
+      "prior_reconstructed_digest": "70344dca59c1c09c624beb0d77bed31f0237d442e54d10276a5ae982df303574",
+      "current_reconstructed_digest": "70344dca59c1c09c624beb0d77bed31f0237d442e54d10276a5ae982df303574",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "paired_daily_losses",
+      "original_reference_digest": "b809491d9028c28d100e60bcc428166690e30e2c39465d3fb4a62a76dd5b255b",
+      "prior_reconstructed_digest": "f3335ce00044db4a737e1112e24d9b8c863e1dd662eec735fc46992c8854fdfd",
+      "current_reconstructed_digest": "f3335ce00044db4a737e1112e24d9b8c863e1dd662eec735fc46992c8854fdfd",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "common_metrics",
+      "original_reference_digest": "651707282924b16bb429ac3d7adc56f269c9b8666820ebc0486a2863136e8a8f",
+      "prior_reconstructed_digest": "a361d82b88f926a44c67cf1511aea7c875f992353e6721c33b75db19abad1856",
+      "current_reconstructed_digest": "a361d82b88f926a44c67cf1511aea7c875f992353e6721c33b75db19abad1856",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "paired_block_intervals",
+      "original_reference_digest": "ea6728f05ce4ae854b2320053befb9a51f4c0732a12aebf3ac9162b450f68451",
+      "prior_reconstructed_digest": "34be66e12f1fbde6739f224508f03a372de1105194c48bb653518a5438fb836a",
+      "current_reconstructed_digest": "34be66e12f1fbde6739f224508f03a372de1105194c48bb653518a5438fb836a",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "har_predictions",
+      "original_reference_digest": "8e75d2ae8e8570e760fa2e9e775a1ed46ec112bd2b6c03f7b09c9318cd42fb43",
+      "prior_reconstructed_digest": "f4648fe7d07e9d32de1973e2c0f713a974a05d77ca3d36aa9fe00bf666a687cc",
+      "current_reconstructed_digest": "f4648fe7d07e9d32de1973e2c0f713a974a05d77ca3d36aa9fe00bf666a687cc",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "persistence_predictions",
+      "original_reference_digest": "50232315787c0cc5cb694a3f0c66fb2eb7e0c594ab924d1b41a4be96536d0dad",
+      "prior_reconstructed_digest": "88a8540c3af35a02034a18762d72e94b14e18304a7448ed2abc584cf95f3a022",
+      "current_reconstructed_digest": "88a8540c3af35a02034a18762d72e94b14e18304a7448ed2abc584cf95f3a022",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    },
+    {
+      "stage": "final",
+      "item": "extreme_subgroup_metrics",
+      "original_reference_digest": "45db14806c4b7dad33e2d6e2beb80edca8ea37904bbd0aaa7450ec1b47465402",
+      "prior_reconstructed_digest": "654389851ac6c7e1314228617900861fd9380884454c97724f2771d6d1347969",
+      "current_reconstructed_digest": "654389851ac6c7e1314228617900861fd9380884454c97724f2771d6d1347969",
+      "same_reconstructed_digest": true,
+      "matches_original_reference": false
+    }
+  ]
+}
