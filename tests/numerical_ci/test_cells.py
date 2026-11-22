@@ -81,6 +81,16 @@ def test_original_checksum_and_evidence_binding_are_hard_requirements(monkeypatc
     monkeypatch.setattr(portable, "PROJECT", tmp_path)
     with pytest.raises(VerificationError, match="not bound"):
         portable.manifest(tmp_path)
+    unix = b'{"final":{}}\n'
+    windows = b'{"final":{}}\r\n'
+    meta["reference_evidence_sha256"] = hashlib.sha256(windows).hexdigest()
+    meta["reference_evidence_git_blob_sha256"] = hashlib.sha256(unix).hexdigest()
+    (tmp_path / "ci/original-reference.json").write_text(json.dumps(meta))
+    (tmp_path / "dashboard/evidence.json").write_bytes(unix)
+    assert portable.manifest(tmp_path) == meta
+    (tmp_path / "dashboard/evidence.json").write_bytes(b'{"final":{"changed":true}}\n')
+    with pytest.raises(VerificationError, match="not bound"):
+        portable.manifest(tmp_path)
     path = tmp_path / "original.parquet"
     path.write_bytes(b"synthetic original")
     entry = dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -95,3 +105,18 @@ def test_frozen_ewma_decay_is_exact_not_tolerant():
     original["decay"], actual["decay"] = 0.8, 0.8 + 1e-15
     result = compare_frames(original, actual, ["target_date", "model"])
     assert not result["numerical_agreement"] and result["columns"]["decay"]["violation_n"] == 3
+
+
+def test_tolerance_never_changes_floor_classification_or_allows_nonpositive_variance():
+    original, actual = example(), example()
+    original["raw_variance_forecast"] = original.variance_forecast
+    actual["raw_variance_forecast"] = actual.variance_forecast
+    original.loc[0, "raw_variance_forecast"] = np.nextafter(1e-12, np.inf)
+    actual.loc[0, "raw_variance_forecast"] = np.nextafter(1e-12, -np.inf)
+    original.loc[0, "variance_forecast"] = actual.loc[0, "variance_forecast"] = 1e-12
+    with pytest.raises(VerificationError, match="clipping classification"):
+        compare_frames(original, actual, ["target_date", "model"])
+    actual = example()
+    actual.loc[0, "variance_forecast"] = 0.0
+    with pytest.raises(VerificationError, match="positivity/floor"):
+        compare_frames(example(), actual, ["target_date", "model"])

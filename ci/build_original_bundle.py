@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
 import zipfile
 
 import pandas as pd
@@ -76,6 +77,10 @@ def main():
         protected_inventory_sha256=sha(protected_bytes),
         provenance_limit="Extra prediction/ledger byte hashes come from the preexisting local M6 preservation inventory; their new private deposit is not a backdated independent registration.",
         files=files, reports=reports)
+    committed = subprocess.check_output(["git", "show", "HEAD:dashboard/evidence.json"], cwd=ROOT)
+    if json.loads(committed) != reference:
+        raise ValueError("Local evidence content differs from the committed evidence.")
+    manifest["reference_evidence_git_blob_sha256"] = sha(committed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, "w", zipfile.ZIP_DEFLATED) as archive:
         for relative, data in payloads.items():

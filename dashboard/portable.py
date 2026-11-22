@@ -29,7 +29,8 @@ def reference_root():
 
 def manifest(root):
     value = json.loads((PROJECT / "ci/original-reference.json").read_text())
-    if sha(Path(root) / "dashboard/evidence.json") != value["reference_evidence_sha256"]:
+    pinned = {value["reference_evidence_sha256"], value.get("reference_evidence_git_blob_sha256")}
+    if sha(Path(root) / "dashboard/evidence.json") not in pinned:
         raise VerificationError("Original reference is not bound to this saved evidence manifest.")
     evidence = json.loads((Path(root) / "dashboard/evidence.json").read_text())
     for entry in value["files"].values():
@@ -88,6 +89,16 @@ def compare_frames(original, actual, keys):
                 raise VerificationError("Infinite numeric values are invalid, including in the original: " + column)
         elif column not in EXECUTION_FIELDS and not a.equals(b):
             raise VerificationError("Nonnumeric value/eligibility/timing differs: " + column)
+    forecast_pairs = [("raw_variance_forecast", "variance_forecast")]
+    forecast_pairs += [(name + "_raw_forecast", name + "_forecast") for name in ["persistence", "ewma", "har", "tree"]]
+    for raw, clipped in forecast_pairs:
+        if clipped in left:
+            for frame in [left, right]:
+                finite = frame[clipped].notna()
+                if frame.loc[finite, clipped].lt(1e-12).any():
+                    raise VerificationError("Variance positivity/floor failed: " + clipped)
+            if raw in left and not left[raw].lt(1e-12).equals(right[raw].lt(1e-12)):
+                raise VerificationError("Per-date clipping classification differs: " + raw)
     columns = {}
     for column in left:
         if column in EXECUTION_FIELDS or not pd.api.types.is_numeric_dtype(left[column]) or pd.api.types.is_bool_dtype(left[column]):
