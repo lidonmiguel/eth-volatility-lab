@@ -396,6 +396,8 @@ except (ArtifactError, ValueError) as error:
         else:
             st.caption("The external reconstruction uses the original protocol and accepted source checksums; it downloads only missing inputs. Versioned protocol files must be restored from the repository if absent; do not create a new freeze after final access.")
     st.stop()
+if os.environ.get("ETH_VOLATILITY_ORIGINAL_ROOT") and not preview and st.session_state["view"] not in {"holdout", "correlations"}:
+    st.caption("Original-versus-reconstructed cells verified against checksum-pinned references. Numerical agreement does not imply byte identity.")
 if st.session_state["view"] == "final":
     final_view(data)
 elif st.session_state["view"] == "holdout":

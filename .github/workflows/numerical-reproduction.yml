@@ -64,7 +64,7 @@ jobs:
       - name: Capture real dashboard and interactions
         if: ${{ !cancelled() && hashFiles('reports/m5-final/report.json') != '' }}
         run: |
-          ETH_VOLATILITY_RECONSTRUCTION_PREVIEW=1 uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py > reports/numerical-ci/server.log 2>&1 &
+          uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py > reports/numerical-ci/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node ci/capture_dashboard.mjs

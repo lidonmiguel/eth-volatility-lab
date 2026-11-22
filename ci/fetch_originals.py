@@ -1,4 +1,4 @@
-"""Fetch the owner-approved original-reference copy from the private draft asset."""
+"""Fetch the owner-approved original-reference copy from its private release asset."""
 
 import hashlib
 import io

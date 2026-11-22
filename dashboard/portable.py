@@ -129,7 +129,7 @@ def compare_frames(original, actual, keys):
         numerical_agreement=all(row["violation_n"] == 0 for row in columns.values()))
 
 
-def compare_table(root, relative, actual_path=None, directory=None):
+def compare_table(root, relative, actual_path=None, directory=None, actual_frame=None):
     meta = manifest(root)
     entry = meta["files"][relative]
     source = original_file(relative, entry, directory)
@@ -139,7 +139,8 @@ def compare_table(root, relative, actual_path=None, directory=None):
     actual_path = Path(actual_path) if actual_path is not None else Path(root) / relative
     if schema(source) != entry["arrow_schema"] or schema(actual_path) != entry["arrow_schema"]:
         raise VerificationError("Arrow schema, field order, timestamp unit/timezone or nullability differs: " + relative)
-    original, actual = pd.read_parquet(source), pd.read_parquet(actual_path)
+    original = pd.read_parquet(source)
+    actual = pd.read_parquet(actual_path) if actual_frame is None else actual_frame
     result = compare_frames(original, actual, entry["keys"])
     if len(original) != entry["rows"]:
         raise VerificationError("Original row count differs from pinned inventory.")
@@ -152,9 +153,9 @@ def compare_table(root, relative, actual_path=None, directory=None):
     return result
 
 
-def verify_table(root, relative, frame=None):
-    # Re-read the actual file so verified content is bound to bytes, not an unchecked cache.
-    result = compare_table(root, relative)
+def verify_table(root, relative, frame=None, actual_path=None):
+    # Validate the exact frame returned by the caller, plus the current file schema.
+    result = compare_table(root, relative, actual_path=actual_path, actual_frame=frame)
     if not result["numerical_agreement"]:
         raise VerificationError("Prediction/metric cell outside documented tolerance: " + relative)
     return result

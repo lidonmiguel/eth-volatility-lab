@@ -1,6 +1,6 @@
 # Original-artifact diagnosis (2026-11-22)
 
-**Direct original-versus-Linux verification is not complete yet.** The initial transfer blocker was resolved by the owner's explicit approval on 2026-11-22. The reference copy is now in a separate private draft asset and the first direct Linux comparison is pending. The active original evidence guard is unchanged. No original file, saved hash, model/protocol setting or registered release was modified.
+**Direct original-versus-Linux verification completed on 2026-11-23.** The owner authorized publishing only the prepared reference ZIP inside the still-private repository, resolving the draft-access block without increasing workflow permissions. All numerical cell comparisons pass. After diagnosis the active verification path separates numerical agreement from exact canonical/byte identity. No original file, saved hash, model/protocol setting or registered release was modified. See the current results below; earlier blocked attempts remain recorded as history.
 
 ## Located originals and provenance
 
@@ -53,9 +53,13 @@ The reconstruction commands require fresh run IDs; existing outputs are preserve
 
 ## Approval history
 
+On **2026-11-23** the owner explicitly selected publication of only the existing reference ZIP inside the private repository, while retaining the workflow permissions. Before publication the remote release had exactly one asset; the downloaded ZIP, all 35 members and every pinned member hash were rechecked. The reference release was published at **2026-11-22 23:27:16 UTC / 2026-11-23 00:27:16 Europe/Madrid**. Repository visibility stayed private and `contents: read` was retained. The new [reference release](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/numerical-reference-20261122) has the same single asset, byte size and SHA-256. The original registered release's asset digest remains `08b219ef95ac8690b7e8d2d279613003b3d9071b7ab2b33c7e2d320287280984` and its original publication/update timestamps are unchanged.
+
 The automatic approval reviewer rejected uploading the 16 derived Parquet tables and two reports to a private draft release because the previous upload authorization covered only summaries, sanitized logs and screenshots. The flagged risk was sensitive-data egress despite the private destination. Work continued locally and the initial CI runs explicitly reported the missing references. The owner subsequently answered **"Autorizar la copia privada para CI"** to the exact payload/destination question. Only then was the private draft asset uploaded. No indirect transfer, public destination, history rewrite or substituted reference was used to evade the rejection. Downloading now requires the authorized repository to remain private, the exact ZIP/member hashes and a safe fixed archive inventory. Temporary runner copies are removed; the original bundle is excluded from Git and job uploads.
 
 The first approved dispatch was rejected with HTTP 422 because `runner.temp` is unavailable in job-level `env`; the path is now set at step runtime through `GITHUB_ENV`. [Attempt 45050981791](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45050981791) then stopped before market access with HTTP 403 fetching the draft asset under `contents: read`. GitHub restricts draft-release visibility to push-capable callers ([official documentation](https://docs.github.com/en/rest/releases/releases#list-releases)). A proposed `contents: write` job permission was rejected by automatic approval review because the owner's ZIP-transfer approval did not explicitly cover persistent token-write permission. That change was not committed or pushed; the workflow remains read-only. The owner is choosing between publishing only the new reference release inside the still-private repository (allowing read-only access) and explicitly authorizing the manual job's write permission. The registered release is untouched. Browser capture now skips absent reports and always closes its socket on error.
+
+That access decision is now resolved by the publication above; no write-token change was used.
 
 ## CI execution before approval
 
@@ -72,3 +76,15 @@ Reproduce this independent aggregate check without market data or original-table
 ```sh
 uv run --locked --no-sync python ci/check_summary_conclusions.py --summary docs/original-cell-linux-status-20261122.json --output reports/linux-conclusions-check.json
 ```
+
+## First completed Linux cell comparison (2026-11-23)
+
+[Run 45083337271](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45083337271), source **`b01c6c80717494649c5ffb8a29299d82ff4b15ea`**, successfully fetched the published private reference using the unchanged read-only token. [Full diagnostic, with every numeric column and maximum-date key](original-cell-linux-diagnostic-20261123.json):
+
+- All 16 original table byte hashes and canonical-source bytes verified; all 74 source archives verified. All Arrow/pandas schemas, explicit unique keys, row counts, nonexecution timestamps, statuses, eligibility/clipping masks and NaN patterns match. No infinities were present.
+- **49,308 finite numeric cells** compared across 125 columns; **10,371** differ numerically, all inside the policy defined before comparison. All eight prediction files (4,384 target/model rows) and all aggregate/paired-loss tables pass. The 360 prediction NaNs match exactly.
+- Every original table re-serializes to its saved original canonical hash on Linux (**16/16**). Thus the observed mismatch is **not** a Linux serialization change applied to identical values. Daily RV differs on eight development and nine final days; differences propagate through rolling components, EWMA state and fitted predictions. Recomputing stored losses using identical original inputs on Linux reproduces those losses exactly. The evidence localizes the observed differences to construction/prediction floating arithmetic before metric aggregation, not changed source archives, date alignment, metric formulas or serialization. The exact low-level operation/instruction causing the initial RV rounding is not isolated; this does not alter the established numerical bound.
+- All model rankings, 72 paired-interval conclusions and the original registered M5 success decision are unchanged. All complete report structure/settings/count/inference labels match; 370 numeric report changes remain within `1e-12` absolute.
+- Maximum daily-ledger discrepancy is **`4.440892098500626e-14`** (score units); maximum prediction-volatility discrepancy is **`2.220446049250313e-14` percentage points**. The largest prediction-variance discrepancy is **`1.3877787807814457e-17`** for HAR on **2025-02-04**; the largest relative variance discrepancy is **`2.4868101522520524e-14`** for persistence on **2024-03-31**. The detailed artifact reports each file/column separately, with keys of absolute and relative maxima.
+
+This diagnostic run correctly remained failed under the **previous** canonical-only active guard: 220 passed / 12 skipped / 14 fixture errors. It established the cause before changing the active path. The correction uses original-bound per-cell verification instead of interpreting a cryptographic digest as a floating tolerance; `require_canonical=True` still enforces the original canonical digests. All hashes and frozen research code remain unchanged. The corrected full execution is recorded after completion below.

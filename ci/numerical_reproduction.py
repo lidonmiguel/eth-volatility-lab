@@ -205,14 +205,16 @@ def run(cache):
                 *[entry["path"] for entry in original_manifest["reports"].values()]])
     if result["archives_verified"] == len(archives):
         result["correlations"] = training_correlations(rebuild, cache)
-    if result["reconstruction_exit"] == 0 and result["canonical_all_match"]:
+    cells = result["original_cell_comparison"]
+    if result["reconstruction_exit"] == 0 and cells.get("numerical_agreement") and result["archives_verified"] == len(archives):
         load_evidence(ROOT)
-        result["status"] = "reproduced"
+        result["byte_identity"] = cells["byte_identity"]
+        result["status"] = "numerically_reproduced"
     else:
         result["status"] = "numerical_discrepancy"
     write(OUTPUT / "result.json", result)
     print("NUMERICAL_RESULT_JSON=" + json.dumps(result, separators=(",", ":")))
-    return 0 if result["status"] == "reproduced" else 1
+    return 0 if result["status"] == "numerically_reproduced" else 1
 
 
 def finalize():

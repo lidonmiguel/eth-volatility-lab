@@ -45,4 +45,6 @@ def test_real_preview_does_not_refresh_or_bypass_original_evidence():
     result = json.loads(path.read_text())
     if not result["canonical_all_match"]:
         with pytest.raises(ArtifactError, match="differs from the accepted numerical evidence"):
-            load_evidence(ROOT)
+            load_evidence(ROOT, require_canonical=True)
+        verified = load_evidence(ROOT)
+        assert len(verified.daily) == 365

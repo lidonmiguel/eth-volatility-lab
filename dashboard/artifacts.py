@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -113,6 +114,15 @@ def artifact_key(root, final_run=FINAL_RUN, development_run=DEVELOPMENT_RUN):
     for stage, run in [("final", safe_run(final_run)), ("development", safe_run(development_run))]:
         paths += [root / "reports" / run / "report.json"]
         paths += [root / "reports" / run / (name + ".parquet") for name in TABLES[stage]]
+    from portable import PROJECT, reference_root
+    original_manifest = PROJECT / "ci/original-reference.json"
+    paths.append(original_manifest)
+    if original_manifest.is_file():
+        original = json.loads(original_manifest.read_text())
+        originals = reference_root()
+        paths.extend(originals / name for name in original["files"])
+        paths.extend(originals / entry["canonical_path"] for entry in original["files"].values())
+        paths.extend(originals / entry["path"] for entry in original["reports"].values())
     return tuple((str(path), path.stat().st_mtime_ns, path.stat().st_size) if path.exists()
         else (str(path), None, None) for path in paths)
 
@@ -136,7 +146,7 @@ class Evidence:
         return frame.loc[frame["period"].eq(period) & frame["model"].isin(["har", "persistence"])].set_index("model").loc[["har", "persistence"]]
 
 
-def load_evidence(root=ROOT, final_run=FINAL_RUN, development_run=DEVELOPMENT_RUN):
+def load_evidence(root=ROOT, final_run=FINAL_RUN, development_run=DEVELOPMENT_RUN, *, require_canonical=False):
     root = Path(root)
     final_run, development_run = safe_run(final_run), safe_run(development_run)
     manifest = read_json(root / "dashboard/evidence.json", "final", root)
@@ -146,6 +156,8 @@ def load_evidence(root=ROOT, final_run=FINAL_RUN, development_run=DEVELOPMENT_RU
     if file_sha(protocol_path) != manifest["protocol_sha256"] or file_sha(model_path) != manifest["models_sha256"]:
         raise ArtifactError("Frozen protocol or model specification failed its SHA-256 integrity check.", root=root)
     reports, tables = {}, {}
+    from portable import reference_root, verify_report, verify_table
+    check_original_cells = bool(os.environ.get("ETH_VOLATILITY_ORIGINAL_ROOT")) or reference_root().is_dir()
     for stage, run in [("final", final_run), ("development", development_run)]:
         directory = root / "reports" / run
         report = read_json(directory / "report.json", stage, root)
@@ -153,13 +165,25 @@ def load_evidence(root=ROOT, final_run=FINAL_RUN, development_run=DEVELOPMENT_RU
             matches = report_digest(report, stage) == manifest[stage]["report"]
         except (KeyError, ValueError):
             matches = False
-        if not matches:
-            raise ArtifactError(f"Saved {stage} report differs from the accepted numerical evidence. No results were substituted.", stage, root)
+        if not matches and require_canonical:
+            raise ArtifactError(f"Saved {stage} report differs from the accepted numerical evidence. Canonical identity required.", stage, root)
+        if not matches or check_original_cells:
+            try:
+                verify_report(root, stage, report)
+            except (OSError, ValueError, KeyError, AssertionError) as error:
+                raise ArtifactError(f"Saved {stage} report differs from the accepted numerical evidence: {error}", stage, root) from error
         reports[stage], tables[stage] = report, {}
         for name in TABLES[stage]:
             frame = read_table(directory / (name + ".parquet"), stage, root)
-            if digest_table(frame) != manifest[stage][name]:
-                raise ArtifactError(f"Saved {stage}/{name} differs from the accepted numerical evidence.", stage, root)
+            canonical_match = digest_table(frame) == manifest[stage][name]
+            if not canonical_match and require_canonical:
+                raise ArtifactError(f"Saved {stage}/{name} differs from the accepted numerical evidence. Canonical identity required.", stage, root)
+            if not canonical_match or check_original_cells:
+                reference_run = FINAL_RUN if stage == "final" else DEVELOPMENT_RUN
+                try:
+                    verify_table(root, f"reports/{reference_run}/{name}.parquet", frame, directory / (name + ".parquet"))
+                except (OSError, ValueError, KeyError, AssertionError) as error:
+                    raise ArtifactError(f"Saved {stage}/{name} differs from the accepted numerical evidence: {error}", stage, root) from error
             tables[stage][name] = frame
     try:
         daily, interval, mae_interval = validate_evidence(reports["final"], protocol, tables["final"], models)

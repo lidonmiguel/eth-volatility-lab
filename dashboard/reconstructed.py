@@ -51,7 +51,7 @@ def _load_reconstructed_preview(root):
     root = Path(root)
     reference, evidence = checked_report_reference(root)
     result = json.loads((root / "reports/numerical-ci/result.json").read_text())
-    if result.get("status") not in {"numerical_discrepancy", "reproduced"} or result.get("archives_verified") != 74 or result.get("archives_expected") != 74:
+    if result.get("status") not in {"numerical_discrepancy", "reproduced", "numerically_reproduced"} or result.get("archives_verified") != 74 or result.get("archives_expected") != 74:
         raise ArtifactError("Preview requires a completed, 74-archive verified numerical run.", root=root)
     protocol_path = root / f"protocols/{PROTOCOL_ID}/protocol.json"
     models_path = protocol_path.parent / "models.json"

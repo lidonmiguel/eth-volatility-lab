@@ -1713,6 +1713,10 @@
     "draft_release_tag": "numerical-reference-20261122",
     "draft_release_url": "https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/untagged-13e91a241e07683b82b3",
     "approved_on": "2026-11-22",
-    "approved_scope": "Owner explicitly approved the private copy of 16 derived Parquet originals and two reports for CI; no public release."
+    "approved_scope": "Owner explicitly approved the private copy of 16 derived Parquet originals and two reports for CI; no public release.",
+    "release_url": "https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/numerical-reference-20261122",
+    "published_in_private_repository_on": "2026-11-23",
+    "published_at_utc": "2026-11-22T23:27:16Z",
+    "publication_scope": "Owner explicitly authorized publication of only the fixed prepared ZIP inside the still-private repository; workflow permissions remain contents:read."
   }
 }
