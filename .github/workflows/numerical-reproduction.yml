@@ -33,6 +33,7 @@ jobs:
       STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
       PYTHONPATH: dashboard/.venv/lib/python3.12/site-packages:src
       REQUESTED_CHECKOUT_SHA: ${{ inputs.checkout_sha }}
+      ETH_VOLATILITY_ORIGINAL_ROOT: ${{ runner.temp }}/eth-original-reference
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -53,6 +54,8 @@ jobs:
           uv run --locked --no-sync python -m pytest -q tests/numerical_ci/test_guards.py tests/numerical_ci/test_preview.py -k 'not real_preview'
       - name: Reconstruct pinned M4 M5 evidence
         id: reconstruct
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: uv run --locked --no-sync python ci/numerical_reproduction.py run --cache-root "$RUNNER_TEMP/eth-numerical-cache"
       - name: Run full tests against supported empirical artifacts
         if: ${{ !cancelled() && (steps.reconstruct.outcome == 'success' || steps.reconstruct.outcome == 'failure') }}
@@ -82,4 +85,8 @@ jobs:
           target="$RUNNER_TEMP/eth-numerical-cache"
           if [[ -n "$RUNNER_TEMP" && "$target" == "$RUNNER_TEMP/"* ]]; then
             rm -rf -- "$target"
+          fi
+          reference="$RUNNER_TEMP/eth-original-reference"
+          if [[ -n "$RUNNER_TEMP" && "$reference" == "$RUNNER_TEMP/"* ]]; then
+            rm -rf -- "$reference"
           fi

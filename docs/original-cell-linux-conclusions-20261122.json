@@ -1,0 +1,326 @@
+{
+  "scope": "Aggregate report conclusions only; original prediction cells and per-date development eligibility flags remain unverified on Linux",
+  "run_url": "https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45047091962",
+  "tested_sha": "f2eeedd400d9d5235020c1bf3c3a7bc8ded61670",
+  "stages": {
+    "development": {
+      "recovered_linux_report_hash_matches": true,
+      "actual_canonical_report_hash": "133ea982ae0956c872fba139886c13515c2bbc7a1caeca80e06839b0c6bf411d",
+      "conclusions": {
+        "rankings": [
+          {
+            "period": "2023",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2023",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "ewma",
+              "persistence",
+              "tree",
+              "har"
+            ],
+            "reconstructed": [
+              "ewma",
+              "persistence",
+              "tree",
+              "har"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2024",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2024",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "tree",
+              "har",
+              "persistence",
+              "ewma"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "persistence",
+              "ewma"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "overall",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "overall",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "ewma",
+              "tree",
+              "persistence",
+              "har"
+            ],
+            "reconstructed": [
+              "ewma",
+              "tree",
+              "persistence",
+              "har"
+            ],
+            "unchanged": true
+          }
+        ],
+        "rankings_unchanged": true,
+        "interval_conclusions_unchanged": true,
+        "interval_comparisons": 36
+      },
+      "aggregate_eligibility_equal": true,
+      "per_date_original_vs_linux_flags_compared": false
+    },
+    "final": {
+      "recovered_linux_report_hash_matches": true,
+      "actual_canonical_report_hash": "70344dca59c1c09c624beb0d77bed31f0237d442e54d10276a5ae982df303574",
+      "conclusions": {
+        "rankings": [
+          {
+            "period": "2025-Q1",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q1",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "tree",
+              "har",
+              "persistence",
+              "ewma"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "persistence",
+              "ewma"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q2",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q2",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "har",
+              "tree",
+              "persistence",
+              "ewma"
+            ],
+            "reconstructed": [
+              "har",
+              "tree",
+              "persistence",
+              "ewma"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q3",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q3",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "tree",
+              "ewma",
+              "persistence",
+              "har"
+            ],
+            "reconstructed": [
+              "tree",
+              "ewma",
+              "persistence",
+              "har"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q4",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "2025-Q4",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "overall",
+            "metric": "mean_qlike",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          },
+          {
+            "period": "overall",
+            "metric": "mae_volatility_pp",
+            "original": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "reconstructed": [
+              "tree",
+              "har",
+              "ewma",
+              "persistence"
+            ],
+            "unchanged": true
+          }
+        ],
+        "rankings_unchanged": true,
+        "interval_conclusions_unchanged": true,
+        "interval_comparisons": 36,
+        "original_registered_decision": {
+          "primary_candidate": "har",
+          "primary_comparator": "persistence",
+          "meaningful_qlike_improvement_supported": true,
+          "qlike_statement": "Meaningful HAR QLIKE improvement supported under the frozen rule.",
+          "secondary_mae_improvement_supported": true,
+          "secondary_mae_deterioration_supported": false,
+          "mae_statement": "Secondary MAE improvement supported.",
+          "final_candidate_not_reselected": true
+        },
+        "reconstructed_registered_decision": {
+          "primary_candidate": "har",
+          "primary_comparator": "persistence",
+          "meaningful_qlike_improvement_supported": true,
+          "qlike_statement": "Meaningful HAR QLIKE improvement supported under the frozen rule.",
+          "secondary_mae_improvement_supported": true,
+          "secondary_mae_deterioration_supported": false,
+          "mae_statement": "Secondary MAE improvement supported.",
+          "final_candidate_not_reselected": true
+        },
+        "registered_decision_unchanged": true
+      },
+      "aggregate_eligibility_equal": true,
+      "per_date_original_vs_linux_flags_compared": false
+    }
+  }
+}

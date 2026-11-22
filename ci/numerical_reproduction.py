@@ -158,6 +158,9 @@ def training_correlations(rebuild, cache):
 
 
 def run(cache):
+    from fetch_originals import fetch
+    from portable import reference_root
+    original_reference = fetch(reference_root())
     review = prepare(cache)
     requested = os.environ["REQUESTED_CHECKOUT_SHA"]
     checked = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -167,7 +170,7 @@ def run(cache):
         run_url=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
         environment=dict(python=platform.python_version(), platform=platform.platform(), image_version=os.environ.get("ImageVersion"),
             packages={name:importlib.metadata.version(name) for name in ["numpy", "pandas", "pyarrow", "scikit-learn", "pytest", "streamlit", "altair"]}),
-        terms_sha256=review["sha256"], status="started")
+        terms_sha256=review["sha256"], original_reference=original_reference, status="started")
     write(OUTPUT / "result.json", result)
     command = [sys.executable, "ci/rebuild_capture.py", "--cache-root", str(cache)]
     result["reconstruction_exit"] = execute(command, "reconstruction")

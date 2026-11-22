@@ -1,6 +1,6 @@
 # Original-artifact diagnosis (2026-11-22)
 
-**Direct original-versus-Linux verification is not complete.** Originals are available locally; transferring them to the private runner requires explicit owner approval following an automatic approval-review rejection. The active original evidence guard is unchanged. No original file, saved hash, model/protocol setting or registered release was modified.
+**Direct original-versus-Linux verification is not complete yet.** The initial transfer blocker was resolved by the owner's explicit approval on 2026-11-22. The reference copy is now in a separate private draft asset and the first direct Linux comparison is pending. The active original evidence guard is unchanged. No original file, saved hash, model/protocol setting or registered release was modified.
 
 ## Located originals and provenance
 
@@ -10,7 +10,7 @@ The additional M4 prediction files/ledger and final EWMA/tree prediction files h
 
 The live Windows `dashboard/evidence.json` uses different newline bytes from its committed Git blob, while their parsed objects are identical. Both byte hashes are pinned explicitly: local `b7b7f564b30271e175c062c32f9e5b59b4a9091267a2e912cdf2344bb2f1bf3f`, committed `73b7e6976a90427a154dbe00606e4b4d6aaf7dcedc17121882593421777d677a`. The reference tool accepts only these two exact hashes and cross-checks the existing canonical values; it does not normalize or replace any frozen artifact hash. This is a newly diagnosed reference-manifest transport issue, **not** an explanation of the earlier 370 floating score differences. Synthetic tests cover both explicit encodings and reject changed semantic content.
 
-A copy-only reference ZIP was prepared locally: **932,397 bytes**, SHA-256 **`71584323291fdc534312cf4763079a73a81e54073f23e37c86fe100b28e1e293`**. It contains the 16 derived tables, two reports, original canonical JSON bytes and attribution notice; no raw candles, credentials or models. It remains ignored under `.cache/`. No release or asset was created: the proposed new private draft-release upload was rejected before execution. The existing registered release is untouched.
+A copy-only reference ZIP was prepared locally: **932,397 bytes**, SHA-256 **`71584323291fdc534312cf4763079a73a81e54073f23e37c86fe100b28e1e293`**. It contains the 16 derived tables, two reports, original canonical JSON bytes and attribution notice; no raw candles, credentials or models. It remains ignored under `.cache/`. The first upload attempt was rejected before execution. After explicit approval, an unchanged copy was deposited in [a separate private draft release](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/untagged-13e91a241e07683b82b3), asset **779893452**, on **2026-11-22 at 17:39:43 UTC**. GitHub reports the identical SHA-256. This new deposit is not a backdated registration. The existing registered release is untouched.
 
 ## Actual local comparison
 
@@ -47,12 +47,22 @@ uv run --locked --no-sync python -m audit
 
 The reconstruction commands require fresh run IDs; existing outputs are preserved. The `.cache/original-reference` directory is a locally extracted, checksum-verified copy of the prepared ZIP, not a repository-provided download. Bundle creation refuses to overwrite its outputs; the initial command was `uv run --locked --no-sync python ci/build_original_bundle.py --output .cache/original-reference-20261122.zip --manifest ci/original-reference.json`. Do not regenerate the tracked manifest from reconstructed outputs.
 
-## Approval blocker
+## Approval history
 
-The automatic approval reviewer rejected uploading the 16 derived Parquet tables and two reports to a private draft release because the previous upload authorization covered only summaries, sanitized logs and screenshots. The flagged risk is sensitive-data egress despite the private destination. A specific owner authorization for this reference payload is pending. No indirect transfer, public destination, history rewrite or substituted reference was used to evade the rejection. The new CI runs may exercise capture/synthetic/aggregate diagnostics, but cannot resolve the original-versus-Linux comparison without that authorization or an approved environment in which both sets are already present.
+The automatic approval reviewer rejected uploading the 16 derived Parquet tables and two reports to a private draft release because the previous upload authorization covered only summaries, sanitized logs and screenshots. The flagged risk was sensitive-data egress despite the private destination. Work continued locally and the initial CI runs explicitly reported the missing references. The owner subsequently answered **"Autorizar la copia privada para CI"** to the exact payload/destination question. Only then was the private draft asset uploaded. No indirect transfer, public destination, history rewrite or substituted reference was used to evade the rejection. Downloading now requires the authorized repository to remain private, the exact ZIP/member hashes and a safe fixed archive inventory. Temporary runner copies are removed; the original bundle is excluded from Git and job uploads.
 
 ## CI execution before approval
 
 [Numerical run 45047091962](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45047091962), source **`f2eeedd400d9d5235020c1bf3c3a7bc8ded61670`**, completed with **217 passed, 12 skipped, 14 original-evidence fixture errors, zero assertion failures**. Audit/source checks, capture of the additional development outputs, three preview views, upload allowlist and cleanup all ran; no original table was uploaded. The [saved summary](original-cell-linux-status-20261122.json) reports `blocked_originals_not_staged` and lists all 34 missing reference paths (16 tables, 16 saved canonical JSON copies, two reports). It contains no Linux cell maxima because those comparisons have not executed.
 
 The [same-SHA source-only run 45047094577](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45047094577) passed. This source predates the final clipping and explicit dual-newline-pinning additions; subsequent verification is recorded separately. A successful source-only run or preview does not establish original-versus-Linux cell agreement or justify changing the active guard.
+
+## Conclusions recoverable without transferring tables
+
+Using only the already approved aggregate summaries, every changed score leaf was applied to the original canonical report projection. Both reconstructed complete report hashes exactly match the hashes observed by Linux. The [result](original-cell-linux-conclusions-20261122.json) therefore verifies that **all model rankings, all 72 interval zero-crossing conclusions and the registered M5 success decision are unchanged** in the Linux reports. Aggregate eligibility counts also match. This is not evidence that every original prediction cell or per-date development eligibility flag matches; those checks still require both sets of tables.
+
+Reproduce this independent aggregate check without market data or original-table access:
+
+```sh
+uv run --locked --no-sync python ci/check_summary_conclusions.py --summary docs/original-cell-linux-status-20261122.json --output reports/linux-conclusions-check.json
+```

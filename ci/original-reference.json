@@ -1706,5 +1706,13 @@
     }
   },
   "bundle_sha256": "71584323291fdc534312cf4763079a73a81e54073f23e37c86fe100b28e1e293",
-  "reference_evidence_git_blob_sha256": "73b7e6976a90427a154dbe00606e4b4d6aaf7dcedc17121882593421777d677a"
+  "reference_evidence_git_blob_sha256": "73b7e6976a90427a154dbe00606e4b4d6aaf7dcedc17121882593421777d677a",
+  "private_asset": {
+    "repository": "lidonmiguel/eth-volatility-lab",
+    "asset_id": 779893452,
+    "draft_release_tag": "numerical-reference-20261122",
+    "draft_release_url": "https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/untagged-13e91a241e07683b82b3",
+    "approved_on": "2026-11-22",
+    "approved_scope": "Owner explicitly approved the private copy of 16 derived Parquet originals and two reports for CI; no public release."
+  }
 }
