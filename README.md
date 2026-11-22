@@ -27,6 +27,8 @@ The Linux browser renders the **explicit independent-reconstruction preview**, w
 
 ## Verify the evidence without downloading market data
 
+**Original-cell diagnosis, 2026-11-22:** originals are authenticated locally; Windows replay matches all 49,308 finite cells, with only execution-time byte differences in prediction files. Current local tests: **245 passed / 1 skip**; fresh clean CI: **214 passed / 32 skips**. Direct Linux comparison awaits resolution of HTTP 403 on the approved private draft reference asset. The active guard remains unchanged. [Provenance, cell-level local results and access decision](docs/original-cell-diagnosis.md).
+
 **Verification, 2026-11-21:** the latest exact-SHA clean checkout passes audit and **196 tests, with 32 explicit skips and no failures/errors**. Separate M4/M5 numerical CI verifies **74/74 source archives** and reproduces all report values within the existing tolerance, but remains **failed**: all 11 exact canonical output digests differ, producing 14 strict-dashboard fixture errors (**202 passed / 12 skipped / 14 errors**). The normal evidence guard and references are preserved. [Numerical findings and remaining gap](docs/ci/numerical-reproduction.md#latest-execution) · [Every current discrepancy](docs/numerical-ci-results-20261121.json) · [Source-only CI records](docs/ci-results.json) · [Setup](docs/reproduction.md#concise-cross-platform-setup).
 
 With uv and an approved Python runtime, the research-only quickstart is the same on Windows, macOS and Linux:

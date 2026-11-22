@@ -1,5 +1,7 @@
 # Manual clean-checkout verification
 
+**Original-cell follow-up, 2026-11-22:** [run 45051542608](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45051542608), source `47d1868f769b757a31be3ce928590876dfeca868`, passes audit and **214 tests / 32 empirical skips / zero failures/errors** after adding 18 cell/provenance/download guards. Direct original-versus-Linux comparison is separately blocked by HTTP 403 reading the owner-approved draft reference asset with a read-only token. [Actual local comparison and access decision](../original-cell-diagnosis.md).
+
 For market-data reconstruction and real dashboard captures, see the separate [manual numerical reproduction](numerical-reproduction.md). Its downloads and derived artifacts are subject to the documented data-use boundary.
 
 The owner subsequently authorized activation of `.github/workflows/clean-checkout.yml` in the existing private repository. It has only a manual `workflow_dispatch` trigger and an explicit `checkout_ref` input. The adjacent `.example` is retained as the historical proposal. There is no push/PR/schedule trigger, public release, deployment, visibility change or market-data acquisition.

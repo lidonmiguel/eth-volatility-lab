@@ -2,7 +2,7 @@
 
 This workflow is separate from the source-only clean-checkout audit. It reconstructs the saved 2023–2024 development and 2025 final-test evidence from the original pinned archives and frozen settings. It does not run the 2026 holdout, search models, change protocols or refresh reference evidence.
 
-**2026-11-22 diagnosis:** originals have been located and authenticated locally. The [new cell comparator and actual Windows results](../original-cell-diagnosis.md) distinguish byte/canonical identity from numerical agreement. Direct Linux comparison is blocked by a pending explicit authorization to transfer the original derived reference files. The CI capture wrapper now retains the four development predictions/ledger in the ephemeral runner workspace, and the summary names missing original paths; those tables remain excluded from job uploads. The active original acceptance guard is unchanged.
+**2026-11-22 diagnosis:** originals have been located and authenticated locally. The [new cell comparator and actual Windows results](../original-cell-diagnosis.md) distinguish byte/canonical identity from numerical agreement. The owner authorized their fixed private draft copy and it has been uploaded, but the read-only CI token receives HTTP 403 for that draft asset. A separate access-mode decision is pending; write permission was not granted or pushed. The CI capture wrapper retains development predictions/ledger only in the ephemeral workspace; those tables remain excluded from job uploads. The active original acceptance guard is unchanged.
 
 ## Data-use review
 
