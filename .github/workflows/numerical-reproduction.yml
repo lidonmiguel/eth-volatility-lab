@@ -33,7 +33,6 @@ jobs:
       STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
       PYTHONPATH: dashboard/.venv/lib/python3.12/site-packages:src
       REQUESTED_CHECKOUT_SHA: ${{ inputs.checkout_sha }}
-      ETH_VOLATILITY_ORIGINAL_ROOT: ${{ runner.temp }}/eth-original-reference
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -48,6 +47,8 @@ jobs:
         run: |
           uv sync --locked --python 3.12.12
           uv sync --project dashboard --extra app --locked --python 3.12.12
+      - name: Set ephemeral original-reference directory
+        run: echo "ETH_VOLATILITY_ORIGINAL_ROOT=$RUNNER_TEMP/eth-original-reference" >> "$GITHUB_ENV"
       - name: Verify frozen evidence before market access
         run: |
           uv run --locked --no-sync python -m audit
