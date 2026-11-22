@@ -13,6 +13,7 @@ const record = {status: 'started', source: 'Real local Streamlit UI in headless 
   views: [], interactions: [], external_requests_blocked: []};
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 let browser;
+let browserSocket;
 
 async function until(predicate, label, milliseconds = 45000) {
   const end = Date.now() + milliseconds;
@@ -43,6 +44,7 @@ try {
   }, 'Chromium CDP');
   const target = await (await fetch('http://127.0.0.1:9222/json/new?about:blank', {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
+  browserSocket = ws;
   await new Promise((resolve, reject) => {ws.addEventListener('open', resolve, {once: true}); ws.addEventListener('error', reject, {once: true});});
   let nextId = 0;
   const pending = new Map();
@@ -143,6 +145,7 @@ try {
   record.error = error.message;
   process.exitCode = 1;
 } finally {
+  if (browserSocket) browserSocket.close();
   if (browser) browser.kill('SIGTERM');
   await fs.writeFile(path.join(output, 'capture.json'), JSON.stringify(record, null, 2) + '\n');
   console.log('BROWSER_RESULT_JSON=' + JSON.stringify(record));

@@ -1,0 +1,45 @@
+{
+  "scope": "Windows reconstruction only; in-memory metadata restoration is diagnostic and never modifies originals or acceptance hashes",
+  "checks": [
+    {
+      "stage": "development",
+      "model": "persistence",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "development",
+      "model": "ewma",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "development",
+      "model": "har",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "development",
+      "model": "tree",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "final",
+      "model": "persistence",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "final",
+      "model": "ewma",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "final",
+      "model": "har",
+      "byte_identity_after_restoring_only_executed_at": true
+    },
+    {
+      "stage": "final",
+      "model": "tree",
+      "byte_identity_after_restoring_only_executed_at": true
+    }
+  ]
+}
