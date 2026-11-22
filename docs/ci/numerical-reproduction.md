@@ -2,11 +2,15 @@
 
 This workflow is separate from the source-only clean-checkout audit. It reconstructs the saved 2023–2024 development and 2025 final-test evidence from the original pinned archives and frozen settings. It does not run the 2026 holdout, search models, change protocols or refresh reference evidence.
 
+**2026-11-22 diagnosis:** originals have been located and authenticated locally. The [new cell comparator and actual Windows results](../original-cell-diagnosis.md) distinguish byte/canonical identity from numerical agreement. Direct Linux comparison is blocked by a pending explicit authorization to transfer the original derived reference files. The CI capture wrapper now retains the four development predictions/ledger in the ephemeral runner workspace, and the summary names missing original paths; those tables remain excluded from job uploads. The active original acceptance guard is unchanged.
+
 ## Data-use review
 
 Checked **2026-11-20**: [official Binance public-data terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md), version 1.0, updated 2026-08-26. Reviewed bytes: SHA-256 `99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0`, Git blob `d47bf55acfd83456d6fe57b31f400b42bda83c19`. Machine-readable source and review: [terms-review.json](../../ci/terms-review.json).
 
 Rechecked **2026-11-21** before the repeat dispatch: the current official raw document has the identical SHA-256 above. The private noncommercial research scope and seven-file upload boundary remain unchanged. This is a new source/byte check, not an assertion that the earlier failed numerical run passed. Commercial/promotional hosting and wider redistribution remain outside this review; the dataset terms also incorporate the Binance Terms of Use (§1.2).
+
+Rechecked **2026-11-22**: the official terms still have the same SHA-256. The reference-table transfer is not authorized by that technical/data-use check; the separate approval blocker above remains in force.
 
 Sections 3–4 permit personal noncommercial research/evaluation under CC BY-NC-SA 4.0; commercial use requires a separate written agreement. Derived charts, models and indicators are covered, with attribution and share-alike conditions for redistribution. Section 7 requires respecting access limits; blocking must not be circumvented. No endorsement is implied. The repository's MIT notice does not license the dataset. No explicit prohibition of one-off private hosted research CI was identified. **Unresolved outside this run:** public promotional/commercial hosting and broader redistribution require separate review. This private execution does not authorize those uses or select a software license.
 

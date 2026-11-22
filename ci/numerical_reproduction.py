@@ -169,7 +169,7 @@ def run(cache):
             packages={name:importlib.metadata.version(name) for name in ["numpy", "pandas", "pyarrow", "scikit-learn", "pytest", "streamlit", "altair"]}),
         terms_sha256=review["sha256"], status="started")
     write(OUTPUT / "result.json", result)
-    command = [sys.executable, "scripts/rebuild_dashboard_artifacts.py", "--cache-root", str(cache)]
+    command = [sys.executable, "ci/rebuild_capture.py", "--cache-root", str(cache)]
     result["reconstruction_exit"] = execute(command, "reconstruction")
     rebuild = module("ci_dashboard_rebuild", "scripts/rebuild_dashboard_artifacts.py")
     archives = rebuild.source_entries(ROOT / "configs/source-checksums.json")
@@ -189,6 +189,17 @@ def run(cache):
             projection = {key: report[key] for key in REPORT_FIELDS[stage]}
             result["complete_report_changes"][stage] = report_changes(reference["stages"][stage], projection)
     result["canonical_all_match"] = all(row["matched"] for row in result["canonical_checks"])
+    from portable import reference_root
+    if reference_root().is_dir():
+        from compare_originals import compare_all
+        result["original_cell_comparison"] = compare_all(ROOT, reference_root())
+    else:
+        original_manifest = json.loads((ROOT / "ci/original-reference.json").read_text())
+        result["original_cell_comparison"] = dict(status="blocked_originals_not_staged",
+            reason="Original derived files exist locally but their transfer to the runner is not authorized; no cell-level Linux agreement is asserted.",
+            missing_files=[*original_manifest["files"],
+                *[entry["canonical_path"] for entry in original_manifest["files"].values()],
+                *[entry["path"] for entry in original_manifest["reports"].values()]])
     if result["archives_verified"] == len(archives):
         result["correlations"] = training_correlations(rebuild, cache)
     if result["reconstruction_exit"] == 0 and result["canonical_all_match"]:

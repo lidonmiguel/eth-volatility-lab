@@ -1,0 +1,1709 @@
+{
+  "schema_version": 1,
+  "reference_evidence_sha256": "b7b7f564b30271e175c062c32f9e5b59b4a9091267a2e912cdf2344bb2f1bf3f",
+  "protected_inventory_sha256": "400c64845fb473f9e689fbf06c2fa6c5f57224ee8185dc46aed74a811969ce41",
+  "provenance_limit": "Extra prediction/ledger byte hashes come from the preexisting local M6 preservation inventory; their new private deposit is not a backdated independent registration.",
+  "files": {
+    "reports/m4-validation-reviewed/common_metrics.parquet": {
+      "stage": "development",
+      "name": "common_metrics",
+      "keys": [
+        "period",
+        "model"
+      ],
+      "sha256": "7dd01ceee6c5a456df1aeaa4095e30ce57f55259e67af0acb9fe21778c0c91d8",
+      "canonical_sha256": "35d4dd709219bf2980a7aae02dbdd3a2389058aefe469637d6fe679035b2544b",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/common_metrics.parquet.json",
+      "rows": 12,
+      "arrow_schema": [
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "mean_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mae_volatility_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mean_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "period": "object",
+        "model": "object",
+        "n": "int64",
+        "mean_qlike": "float64",
+        "mae_volatility_pp": "float64",
+        "mean_normalized_qlike": "float64"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m4-validation-reviewed/paired_differences.parquet": {
+      "stage": "development",
+      "name": "paired_differences",
+      "keys": [
+        "period",
+        "comparison"
+      ],
+      "sha256": "bd627e48b6de226e72be59056c85a37c5283f4f3f48bdc4e1e6bcd69bb353a3f",
+      "canonical_sha256": "044a75d1fd1a6cbef2e08070729a9be5b37fef98acb984afc1da30a8f4c2298b",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/paired_differences.parquet.json",
+      "rows": 18,
+      "arrow_schema": [
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "comparison",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "delta_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "delta_mae_pp",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "period": "object",
+        "comparison": "object",
+        "n": "int64",
+        "delta_qlike": "float64",
+        "delta_mae_pp": "float64"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m4-validation-reviewed/paired_block_intervals.parquet": {
+      "stage": "development",
+      "name": "paired_block_intervals",
+      "keys": [
+        "comparison",
+        "block_days",
+        "loss_difference"
+      ],
+      "sha256": "1ea400e29e1ac1de54d1cedd0b22e68f1958f5c8fc7a53a52c7b3dac1db4bd7a",
+      "canonical_sha256": "cc6ef70053afe1491613d0bfd64819c097bb61f268d74a3683f32e01129f1405",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/paired_block_intervals.parquet.json",
+      "rows": 36,
+      "arrow_schema": [
+        {
+          "name": "loss_difference",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "block_days",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "seed",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "replicates",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "candidate_blocks",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "covered_n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "common_n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "covered_mean",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "full_mean",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ci_low",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ci_high",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "comparison",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "loss_difference": "object",
+        "block_days": "int64",
+        "seed": "int64",
+        "replicates": "int64",
+        "candidate_blocks": "int64",
+        "covered_n": "int64",
+        "common_n": "int64",
+        "covered_mean": "float64",
+        "full_mean": "float64",
+        "ci_low": "float64",
+        "ci_high": "float64",
+        "comparison": "object"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m4-validation-reviewed/paired_daily_losses.parquet": {
+      "stage": "development",
+      "name": "paired_daily_losses",
+      "keys": [
+        "target_date"
+      ],
+      "sha256": "0538e945018f6a77b5805a4c17272953b0db2109347fb5f815960ede71ba4323",
+      "canonical_sha256": "d1f08b34666032de9cf7ab3399d0548f8479dd38ab333888cbdaafe41f2b894a",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/paired_daily_losses.parquet.json",
+      "rows": 731,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "valid_target",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "persistence_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "scored",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "exclusion",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "persistence_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "persistence_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "persistence_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "delta_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "delta_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_raw_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_fit_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "har_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_raw_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "rv": "float64",
+        "valid_target": "bool",
+        "common_origin_eligible": "bool",
+        "persistence_forecast": "float64",
+        "ewma_forecast": "float64",
+        "scored": "bool",
+        "exclusion": "object",
+        "persistence_qlike": "float64",
+        "persistence_mae_pp": "float64",
+        "persistence_normalized_qlike": "float64",
+        "ewma_qlike": "float64",
+        "ewma_mae_pp": "float64",
+        "ewma_normalized_qlike": "float64",
+        "delta_qlike": "float64",
+        "delta_mae_pp": "float64",
+        "har_forecast": "float64",
+        "har_raw_forecast": "float64",
+        "har_fit_id": "object",
+        "har_qlike": "float64",
+        "har_mae_pp": "float64",
+        "har_normalized_qlike": "float64",
+        "tree_forecast": "float64",
+        "tree_raw_forecast": "float64",
+        "tree_qlike": "float64",
+        "tree_mae_pp": "float64",
+        "tree_normalized_qlike": "float64"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    },
+    "reports/m4-validation-reviewed/persistence_predictions.parquet": {
+      "stage": "development",
+      "name": "persistence_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "143a099918fb99738592a2e174459a726f2c62b020ee4b4ab574032d60ac9941",
+      "canonical_sha256": "9e1bdbdda5fc930424b376696b76bb38b38d48f58fb81a54765f838ec0eb6732",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/persistence_predictions.parquet.json",
+      "rows": 731,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "raw_variance_forecast": "float64",
+        "origin_eligible": "bool",
+        "common_origin_eligible": "bool",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "model": "object",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "target_end": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "status": "object"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    },
+    "reports/m4-validation-reviewed/ewma_predictions.parquet": {
+      "stage": "development",
+      "name": "ewma_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "4ea33fe3d0142915b090e52beb56640b4ee97271ef88839bba96071cac1fb4f0",
+      "canonical_sha256": "c2c75ff24377bec1aeb1ae0ad7145258d1cf883af7ae42636735620dffe478d6",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/ewma_predictions.parquet.json",
+      "rows": 731,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "decay",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "raw_variance_forecast": "float64",
+        "origin_eligible": "bool",
+        "common_origin_eligible": "bool",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "model": "object",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "target_end": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "status": "object",
+        "decay": "float64"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    },
+    "reports/m4-validation-reviewed/har_predictions.parquet": {
+      "stage": "development",
+      "name": "har_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "6858729e31f56e09618665df114c368e99e34fa72d9d363c5d41b192b4eeed0b",
+      "canonical_sha256": "1c6f4c30e3a15b4176a1f79caf9a967eb515b3e8d31e57265febb16607082047",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/har_predictions.parquet.json",
+      "rows": 731,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv_1d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_7d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_30d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "feature_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "fit_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "training_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "rv_1d": "float64",
+        "rv_7d": "float64",
+        "rv_30d": "float64",
+        "origin_eligible": "bool",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "feature_date": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "model": "object",
+        "common_origin_eligible": "bool",
+        "raw_variance_forecast": "float64",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "target_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "fit_id": "object",
+        "training_cutoff": "datetime64[ns, UTC]",
+        "status": "object"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    },
+    "reports/m4-validation-reviewed/tree_predictions.parquet": {
+      "stage": "development",
+      "name": "tree_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "3e5f6aec648040cc56fbaa04899e5c94dafb9978816d5ea23edfcd018ae8efa9",
+      "canonical_sha256": "888d594f6ca7322c0cb1955ff8133b2b45e29a556fd388b4511d1be802548130",
+      "canonical_path": "canonical/reports/m4-validation-reviewed/tree_predictions.parquet.json",
+      "rows": 731,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv_1d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_7d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_30d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "feature_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv_lag_1d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_lag_6d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "daily_log_return",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "log1p_base_volume",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "log1p_volume_7d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "fit_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "training_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "rv_1d": "float64",
+        "rv_7d": "float64",
+        "rv_30d": "float64",
+        "origin_eligible": "bool",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "feature_date": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "rv_lag_1d": "float64",
+        "rv_lag_6d": "float64",
+        "daily_log_return": "float64",
+        "log1p_base_volume": "float64",
+        "log1p_volume_7d": "float64",
+        "model": "object",
+        "common_origin_eligible": "bool",
+        "raw_variance_forecast": "float64",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "target_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "fit_id": "object",
+        "training_cutoff": "datetime64[ns, UTC]",
+        "status": "object"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    },
+    "reports/m5-final/paired_daily_losses.parquet": {
+      "stage": "final",
+      "name": "paired_daily_losses",
+      "keys": [
+        "target_date"
+      ],
+      "sha256": "89248b84f46c20668a4c9182b7f67e4c30d7f0e8017a839ff879367b5832c2e6",
+      "canonical_sha256": "b809491d9028c28d100e60bcc428166690e30e2c39465d3fb4a62a76dd5b255b",
+      "canonical_path": "canonical/reports/m5-final/paired_daily_losses.parquet.json",
+      "rows": 365,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "valid_target",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "persistence_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "scored",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "exclusion",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "persistence_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "persistence_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "persistence_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ewma_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "delta_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "delta_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_raw_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_fit_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "har_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "har_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_raw_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_mae_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tree_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "rv": "float64",
+        "valid_target": "bool",
+        "common_origin_eligible": "bool",
+        "persistence_forecast": "float64",
+        "ewma_forecast": "float64",
+        "scored": "bool",
+        "exclusion": "object",
+        "persistence_qlike": "float64",
+        "persistence_mae_pp": "float64",
+        "persistence_normalized_qlike": "float64",
+        "ewma_qlike": "float64",
+        "ewma_mae_pp": "float64",
+        "ewma_normalized_qlike": "float64",
+        "delta_qlike": "float64",
+        "delta_mae_pp": "float64",
+        "har_forecast": "float64",
+        "har_raw_forecast": "float64",
+        "har_fit_id": "object",
+        "har_qlike": "float64",
+        "har_mae_pp": "float64",
+        "har_normalized_qlike": "float64",
+        "tree_forecast": "float64",
+        "tree_raw_forecast": "float64",
+        "tree_qlike": "float64",
+        "tree_mae_pp": "float64",
+        "tree_normalized_qlike": "float64"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m5-final/common_metrics.parquet": {
+      "stage": "final",
+      "name": "common_metrics",
+      "keys": [
+        "period",
+        "model"
+      ],
+      "sha256": "05381df640152e1f1f448e8e75715a365249bf060f74888d5d44d6fd195bc511",
+      "canonical_sha256": "651707282924b16bb429ac3d7adc56f269c9b8666820ebc0486a2863136e8a8f",
+      "canonical_path": "canonical/reports/m5-final/common_metrics.parquet.json",
+      "rows": 20,
+      "arrow_schema": [
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "mean_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mae_volatility_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mean_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "period": "object",
+        "model": "object",
+        "n": "int64",
+        "mean_qlike": "float64",
+        "mae_volatility_pp": "float64",
+        "mean_normalized_qlike": "float64"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m5-final/paired_block_intervals.parquet": {
+      "stage": "final",
+      "name": "paired_block_intervals",
+      "keys": [
+        "comparison",
+        "block_days",
+        "loss_difference"
+      ],
+      "sha256": "9baabdf6d4c606ec99336bc367cf49e081e3f9f54e0ddc902627e1fe340bb4de",
+      "canonical_sha256": "ea6728f05ce4ae854b2320053befb9a51f4c0732a12aebf3ac9162b450f68451",
+      "canonical_path": "canonical/reports/m5-final/paired_block_intervals.parquet.json",
+      "rows": 36,
+      "arrow_schema": [
+        {
+          "name": "loss_difference",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "block_days",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "seed",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "replicates",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "candidate_blocks",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "covered_n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "common_n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "covered_mean",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "full_mean",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ci_low",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ci_high",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "comparison",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "available",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "inference_role",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "loss_difference": "object",
+        "block_days": "int64",
+        "seed": "int64",
+        "replicates": "int64",
+        "candidate_blocks": "int64",
+        "covered_n": "int64",
+        "common_n": "int64",
+        "covered_mean": "float64",
+        "full_mean": "float64",
+        "ci_low": "float64",
+        "ci_high": "float64",
+        "comparison": "object",
+        "available": "bool",
+        "inference_role": "object"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m5-final/har_predictions.parquet": {
+      "stage": "final",
+      "name": "har_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "c1dfb16b1c79e91b07b3c7f1600abec32089217a8cbb1879701156467dfadcb2",
+      "canonical_sha256": "8e75d2ae8e8570e760fa2e9e775a1ed46ec112bd2b6c03f7b09c9318cd42fb43",
+      "canonical_path": "canonical/reports/m5-final/har_predictions.parquet.json",
+      "rows": 365,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv_1d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_7d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_30d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "feature_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "fit_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "training_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "rv_1d": "float64",
+        "rv_7d": "float64",
+        "rv_30d": "float64",
+        "origin_eligible": "bool",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "feature_date": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "model": "object",
+        "common_origin_eligible": "bool",
+        "raw_variance_forecast": "float64",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "target_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "fit_id": "object",
+        "training_cutoff": "datetime64[ns, UTC]",
+        "status": "object"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m5-final/persistence_predictions.parquet": {
+      "stage": "final",
+      "name": "persistence_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "5133693e3838d97212abff39ae3123f600e8fdf083000de672cb3a8dc38db9fe",
+      "canonical_sha256": "50232315787c0cc5cb694a3f0c66fb2eb7e0c594ab924d1b41a4be96536d0dad",
+      "canonical_path": "canonical/reports/m5-final/persistence_predictions.parquet.json",
+      "rows": 365,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "raw_variance_forecast": "float64",
+        "origin_eligible": "bool",
+        "common_origin_eligible": "bool",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "model": "object",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "target_end": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "status": "object"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m5-final/extreme_subgroup_metrics.parquet": {
+      "stage": "final",
+      "name": "extreme_subgroup_metrics",
+      "keys": [
+        "period",
+        "model"
+      ],
+      "sha256": "4471812b8fdcb0e5598b7ab65cc29130a9ce381e897b6c8f0d678d1ea30d9e10",
+      "canonical_sha256": "45db14806c4b7dad33e2d6e2beb80edca8ea37904bbd0aaa7450ec1b47465402",
+      "canonical_path": "canonical/reports/m5-final/extreme_subgroup_metrics.parquet.json",
+      "rows": 8,
+      "arrow_schema": [
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "n",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "mean_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mae_volatility_pp",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mean_normalized_qlike",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "inference_role",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "period": "object",
+        "model": "object",
+        "n": "int64",
+        "mean_qlike": "float64",
+        "mae_volatility_pp": "float64",
+        "mean_normalized_qlike": "float64",
+        "inference_role": "object"
+      },
+      "provenance": "tracked_dashboard_digest_and_local_preservation"
+    },
+    "reports/m5-final/ewma_predictions.parquet": {
+      "stage": "final",
+      "name": "ewma_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "0b3062f396004730930fc3342302f2178de80fac2b896f97dad0cb5238a5364a",
+      "canonical_sha256": "e0f5db5450891149e3402e9709d75a6e2af950407f747d168ea7ce40e0e580c1",
+      "canonical_path": "canonical/reports/m5-final/ewma_predictions.parquet.json",
+      "rows": 365,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "decay",
+          "type": "double",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "raw_variance_forecast": "float64",
+        "origin_eligible": "bool",
+        "common_origin_eligible": "bool",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "model": "object",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "target_end": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "status": "object",
+        "decay": "float64"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    },
+    "reports/m5-final/tree_predictions.parquet": {
+      "stage": "final",
+      "name": "tree_predictions",
+      "keys": [
+        "target_date",
+        "model"
+      ],
+      "sha256": "62813043fb63365c8a843deef2f62222713fe9671b97d8071706caa3eebd0a9e",
+      "canonical_sha256": "e35768a9edd97544f7eee51715fb11240fd57dbec4ac616d07c6c86cb03b722f",
+      "canonical_path": "canonical/reports/m5-final/tree_predictions.parquet.json",
+      "rows": 365,
+      "arrow_schema": [
+        {
+          "name": "target_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv_1d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_7d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_30d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "logical_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "feature_date",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "max_source_bar_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "rv_lag_1d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "rv_lag_6d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "daily_log_return",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "log1p_base_volume",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "log1p_volume_7d",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "common_origin_eligible",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "raw_variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "variance_forecast",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "volatility_forecast_percent",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "target_end",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "executed_at",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "fit_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "training_cutoff",
+          "type": "timestamp[ns, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "pandas_dtypes": {
+        "target_date": "datetime64[ns, UTC]",
+        "rv_1d": "float64",
+        "rv_7d": "float64",
+        "rv_30d": "float64",
+        "origin_eligible": "bool",
+        "logical_cutoff": "datetime64[ns, UTC]",
+        "feature_date": "datetime64[ns, UTC]",
+        "max_source_bar_end": "datetime64[ns, UTC]",
+        "rv_lag_1d": "float64",
+        "rv_lag_6d": "float64",
+        "daily_log_return": "float64",
+        "log1p_base_volume": "float64",
+        "log1p_volume_7d": "float64",
+        "model": "object",
+        "common_origin_eligible": "bool",
+        "raw_variance_forecast": "float64",
+        "variance_forecast": "float64",
+        "volatility_forecast_percent": "float64",
+        "target_end": "datetime64[ns, UTC]",
+        "executed_at": "datetime64[ns, UTC]",
+        "fit_id": "object",
+        "training_cutoff": "datetime64[ns, UTC]",
+        "status": "object"
+      },
+      "provenance": "historical_local_preservation_hash_only"
+    }
+  },
+  "reports": {
+    "development": {
+      "path": "reports/m4-validation-reviewed/report.json",
+      "sha256": "033f678470ad6fc0cd0175ac9e25eb84a254bf93989255eceacbeab74e577c7c",
+      "canonical_sha256": "d332603ee81165b2943de2bb03af50e92874c0f0f63b64d8a3698e3bc82b4f6f"
+    },
+    "final": {
+      "path": "reports/m5-final/report.json",
+      "sha256": "a104db0820c4df8a103602db2f074d6f0259b71660d6e1a29616c775c8d0acaa",
+      "canonical_sha256": "57b3eb5880e3cba5528fbd13d25d0862240d29282eca407a9b6c80dabe77c552"
+    }
+  },
+  "bundle_sha256": "71584323291fdc534312cf4763079a73a81e54073f23e37c86fe100b28e1e293"
+}
