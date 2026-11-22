@@ -242,9 +242,22 @@ The owner authorized one-off private M4/M5 reproduction and private CI upload of
 | `docs/images/numerical-ci-20261121/{final-evaluation,forecast-explorer,correlations}.png` | Three visually reviewed repeat-run screenshots | Independent-preview warning retained; private inclusion only, derived-output conditions apply |
 | `docs/images/numerical-ci-20261121/README.md`, `docs/images/numerical-ci-20261121/NOTICE.md` | Fresh capture provenance and attribution conditions | No new public/software-license authorization |
 | `ci/original-reference.json` | Original file hashes/schemas/keys and explicit provenance limits | Metadata only; no daily values; no backdated independent registration claim |
-| `ci/build_original_bundle.py`, `ci/compare_originals.py`, `ci/rebuild_capture.py`, `dashboard/portable.py`, `tests/numerical_ci/test_cells.py` | Local copy/compare/capture tools and synthetic tests | No market observations embedded; active acceptance unchanged pending Linux comparison |
-| `docs/original-cell-diagnosis.md`, `docs/numerical-comparison.md`, `docs/original-cell-windows-results-20261122.json` | Partial diagnosis, proposed policy and summarized actual local comparisons | Windows-only results clearly separated from missing Linux per-cell verification |
-| `.cache/original-reference-20261122.zip`, `.cache/original-reference/**` | Original derived tables/reports and copied canonical JSON | Owner explicitly approved the fixed private draft copy for CI on 2026-11-22 after initial rejection; never Git-tracked or included in job-output uploads; no public authorization |
+| `ci/build_original_bundle.py`, `ci/compare_originals.py`, `ci/rebuild_capture.py`, `dashboard/portable.py`, `tests/numerical_ci/test_cells.py` | Local copy/compare/capture tools and synthetic tests | No market observations embedded; authenticated original-bound numerical acceptance with legacy strict option |
+| `docs/original-cell-diagnosis.md`, `docs/numerical-comparison.md`, `docs/original-cell-windows-results-20261122.json` | Historical diagnosis, predeclared policy and summarized actual local comparisons | Windows results separated from the subsequently completed Linux verification below |
+| `.cache/original-reference-20261122.zip`, `.cache/original-reference/**` | Original derived tables/reports and copied canonical JSON | Owner approved the fixed private draft copy on 2026-11-22 and publishing only that release inside the private repository on 2026-11-23; never Git-tracked or included in job-output uploads; no public authorization |
 | `docs/original-byte-metadata-check-20261122.json` | Eight Boolean byte-identity checks after in-memory execution-time restoration | Diagnostic summary only; no original values/tables or replaced reference hashes |
 
 Choose whether the GitHub identity/original history may be exposed; choose a code/content license after ownership/dependency review; establish the applicable derived-output/display terms and notices; select exact evidence and any later screenshot; decide whether reviewers receive private-original access or a clearly labeled later public copy. No default approval is inferred from this preparation.
+
+## Completed original-cell review additions (private only)
+
+| Path | Included material | Scope and review |
+| --- | --- | --- |
+| `docs/original-cell-linux-diagnostic-20261123.json` | First full per-column Linux diagnostic, including old strict-guard failure | Aggregated maxima/top-three keys, no full prediction tables; derived-output notice applies |
+| `docs/original-cell-linux-results-20261123.json` | Successful original-bound comparison, per-column maxima/counts/limited example date keys, report changes, tests/browser provenance | Private summary authorized; no market archives, original ZIP or series tables; public sharing remains separate |
+| `docs/images/original-cell-ci-20261123/{final-evaluation,forecast-explorer,correlations}.png` | Three real normal-app Linux captures, visually reviewed | No visible personal/account details; contains derived displays, subject to NOTICE and separate public/commercial review |
+| `docs/images/original-cell-ci-20261123/{README,NOTICE}.md` | Exact source/run/hash provenance, attribution and conditions | Preserve both documents with any approved copies |
+| `dashboard/artifacts.py`, `dashboard/portable.py`, `tests/numerical_ci/test_active_verifier.py` | Active provenance/cell checks, cache invalidation and synthetic/temporary-copy tests | No embedded market observations; original evidence manifest and frozen research sources unchanged |
+| Private release `numerical-reference-20261122`, asset `original-reference-20261122.zip` | Exactly one separately approved, checksum-pinned ZIP | Published only inside the still-private repository; not a public release or a new pre-outcome registration; do not include in job-output uploads |
+
+Original author/committer identity and broader publication/licensing decisions elsewhere in this inventory remain unchanged. Read-only workflow permissions are retained.

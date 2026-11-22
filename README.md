@@ -21,15 +21,15 @@ These are historical results for one venue and pair, not prospective forecasts o
 
 ## Real dashboard capture
 
-The Linux browser renders the **explicit independent-reconstruction preview**, with its warning visible. It is not an accepted original-evidence replay. [Final evaluation](docs/images/numerical-ci-20261121/final-evaluation.png) · [Q3 forecast explorer](docs/images/numerical-ci-20261121/forecast-explorer.png) · [Training correlations](docs/images/numerical-ci-20261121/correlations.png) · [Capture provenance and data notice](docs/images/numerical-ci-20261121/README.md).
+The normal Linux dashboard now reads **original-cell verified numerical reconstructions**. [Final evaluation](docs/images/original-cell-ci-20261123/final-evaluation.png), [Q3 forecast explorer](docs/images/original-cell-ci-20261123/forecast-explorer.png), [training correlations](docs/images/original-cell-ci-20261123/correlations.png) and [capture provenance/data notice](docs/images/original-cell-ci-20261123/README.md).
 
-![Actual Linux dashboard reconstruction preview](docs/images/numerical-ci-20261121/final-evaluation.png)
+![Actual Linux dashboard, original-cell verified](docs/images/original-cell-ci-20261123/final-evaluation.png)
 
 ## Verify the evidence without downloading market data
 
-**Original-cell diagnosis, 2026-11-22:** originals are authenticated locally; Windows replay matches all 49,308 finite cells, with only execution-time byte differences in prediction files. Current local tests: **245 passed / 1 skip**; fresh clean CI: **214 passed / 32 skips**. Direct Linux comparison awaits resolution of HTTP 403 on the approved private draft reference asset. The active guard remains unchanged. [Provenance, cell-level local results and access decision](docs/original-cell-diagnosis.md).
+**Verified on 2026-11-23:** [M4/M5 Linux numerical CI](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45084381060) passes: **74/74 archive checksums**, **49,308 finite numeric cells**, zero cell-tolerance violations; **236 tests passed / 13 explicit skips / zero failures or errors**. The [same-source clean control](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45084383389) passes audit and **214 tests / 35 explicit skips**. Both test source `c64ad8042aeefce63b89f193d462d5920c6236f8`. All rankings, 72 interval conclusions and M5's registered success decision are unchanged. **Numerical agreement is established; byte identity is not**, and all 11 legacy canonical digests still differ. The active loader verifies authenticated originals by explicit keys/cells; strict canonical mode remains available. [Full diagnosis and provenance](docs/original-cell-diagnosis.md#completed-corrected-execution-2026-11-23), [every column/discrepancy](docs/original-cell-linux-results-20261123.json), [commands](docs/reproduction.md#authenticated-original-cell-reproduction).
 
-**Verification, 2026-11-21:** the latest exact-SHA clean checkout passes audit and **196 tests, with 32 explicit skips and no failures/errors**. Separate M4/M5 numerical CI verifies **74/74 source archives** and reproduces all report values within the existing tolerance, but remains **failed**: all 11 exact canonical output digests differ, producing 14 strict-dashboard fixture errors (**202 passed / 12 skipped / 14 errors**). The normal evidence guard and references are preserved. [Numerical findings and remaining gap](docs/ci/numerical-reproduction.md#latest-execution) · [Every current discrepancy](docs/numerical-ci-results-20261121.json) · [Source-only CI records](docs/ci-results.json) · [Setup](docs/reproduction.md#concise-cross-platform-setup).
+Earlier failed exact-only runs and blocked Windows attempts remain historical records, not current failures. Frozen protocols, original hashes and the 2026 registered release are unchanged. The separately authorized [original-reference release](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/numerical-reference-20261122) is published **inside this private repository**, with only the checksum-pinned derived ZIP; workflow permissions remain read-only.
 
 With uv and an approved Python runtime, the research-only quickstart is the same on Windows, macOS and Linux:
 
@@ -39,7 +39,7 @@ uv run --locked python -m audit
 uv run --locked python -m pytest -q -ra
 ```
 
-For the dashboard, add `uv sync --project dashboard --extra app --locked --python 3.12.12`, then launch with `uv run --project dashboard --extra app --locked python dashboard/run.py`. Research-only tests can skip optional UI tests; the linked two-environment setup shows how to expose both locked environments for the full UI test mode. The current Windows execution-policy blocker still applies.
+For the dashboard, add `uv sync --project dashboard --extra app --locked --python 3.12.12`, then launch with `uv run --project dashboard --extra app --locked python dashboard/run.py`. Research-only tests can skip optional UI tests; the linked two-environment setup shows how to expose both locked environments for the full UI test mode. The documented local Python runtime now executes; earlier execution-policy failures remain in the historical verification record.
 
 Use a full clone with the original registration commit. The standard-library audit checks every registered snapshot byte, compares the original registration Git object and diagnoses the live checksum manifest separately:
 
@@ -90,7 +90,7 @@ uv sync --project dashboard --extra app --locked --python $projectPython
 
 Open **http://127.0.0.1:8501**. The five read-only views are **2025 final evaluation** (the unchanged default), **2026 historical holdout**, **Forecast explorer** (2025), **Training correlations** (2020-2022 only), and **Methodology & provenance**. The app never fits models, downloads data or produces trading signals. Missing artifacts show external reproduction commands. [Dashboard setup and five-file 2026 artifact contract](dashboard/README.md).
 
-The requested real dashboard screenshot remains unavailable because no local dashboard server is running and its Python runtime is blocked. No mockup, research plot or error screen is substituted. Public screenshot/data-display rights and author/privacy choices remain for owner review. [Current capture gap](docs/review3-verification.md#screenshot-status) · [Publication inventory](docs/publication-inventory.md).
+Real Linux dashboard screenshots and interactions are now verified above. Public screenshot/data-display rights and author/privacy choices remain for owner review. [Publication inventory](docs/publication-inventory.md).
 
 ## Recommended design
 

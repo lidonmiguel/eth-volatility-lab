@@ -511,3 +511,33 @@ uv run --project dashboard --extra app --locked python dashboard/run.py
 Both environments are installed from their own existing locks; root pytest receives the optional dashboard packages without changing either dependency configuration. The last command reuses the existing launcher, which handles Windows/POSIX environment paths and binds to loopback. Open `http://127.0.0.1:8501`. No empirical reports are included in a source-only clone; the viewer gives reproduction instructions rather than fabricated results.
 
 For research-only setup, omit the dashboard sync and run `uv run --locked python -m pytest -q -ra` instead of the combined-package test command. That mode can legitimately skip optional UI tests in addition to empirical tests, so its skip count must not be compared silently with a two-environment run. Exact installation/command success and skip reasons must be recorded for each execution. The local Windows blocker is retained in the [third-review record](review3-verification.md), alongside the subsequent successful private CI verification of both the historical and candidate full SHAs. [Manual CI instructions](ci/README.md) describe the active explicit-ref workflow; [actual results](ci-results.json) retain 190 passed/27 empirical skips for both initial refs and 196 passed/32 skips for the later numerical-CI source-only control. The later authorized [numerical CI](ci/numerical-reproduction.md#latest-execution) now supplies [real Linux preview captures](images/numerical-ci/README.md); exact canonical reproduction remains failed and is reported separately.
+
+## Authenticated original-cell reproduction
+
+Completed on 2026-11-23: [Linux run 45084381060](https://github.com/lidonmiguel/eth-volatility-lab/actions/runs/45084381060), tested source/workflow **c64ad8042aeefce63b89f193d462d5920c6236f8**. It passes original-bound numerical verification and the normal dashboard. Historical preview/exact-only failures above remain historical; no original hash is refreshed. Earlier Windows runtime blocking is resolved for the documented project-local uv/Python setup. This run covers M4/M5, not a new 2026 test.
+
+Recommended authenticated private CI replay (fresh ephemeral directories and both unchanged locks are handled by the workflow):
+
+```sh
+gh workflow run numerical-reproduction.yml --repo lidonmiguel/eth-volatility-lab --ref main -f checkout_sha=c64ad8042aeefce63b89f193d462d5920c6236f8
+gh run list --repo lidonmiguel/eth-volatility-lab --workflow numerical-reproduction.yml
+gh run watch RUN_ID --repo lidonmiguel/eth-volatility-lab --exit-status
+gh run download RUN_ID --repo lidonmiguel/eth-volatility-lab --name numerical-evidence-RUN_ID --dir reports/numerical-ci-download-RUN_ID
+```
+
+The separately approved [private original-reference release](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/numerical-reference-20261122) contains only `original-reference-20261122.zip`, 932,397 bytes, SHA-256 `71584323291fdc534312cf4763079a73a81e54073f23e37c86fe100b28e1e293`. The manifest pins release asset ID, member hashes, explicit schemas/keys and both known original-evidence newline encodings. `ci/fetch_originals.py` requires the expected private repository and an authorized token, checks the entire ZIP and fixed 35-member inventory, and extracts only to a new directory. The workflow token remains `contents: read` and is exposed only to the reconstruction step. Do not put this ZIP/original tables or any market archives in Git or job-output uploads. The new reference deposit does not backdate independent registration of extra originals.
+
+For a local Linux diagnostic, after installing both locks and exposing dashboard packages as above, use a fresh output/cache/reference root and an existing repository-authorized `GH_TOKEN` (do not echo or save it):
+
+```sh
+export PYTHONPATH="dashboard/.venv/lib/python3.12/site-packages:src"
+export GITHUB_REPOSITORY=lidonmiguel/eth-volatility-lab GITHUB_RUN_ID=local
+export REQUESTED_CHECKOUT_SHA="$(git rev-parse HEAD)"
+export ETH_VOLATILITY_ORIGINAL_ROOT="$PWD/.cache/original-reference-local-fresh"
+uv run --locked --no-sync python ci/numerical_reproduction.py run --cache-root "$PWD/.cache/market-local-fresh"
+uv run --locked --no-sync python -m pytest -q -ra
+uv run --locked --no-sync python -m audit
+uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py
+```
+
+Use a clean checkout without existing `reports/m4-validation-reviewed` or `reports/m5-final`; the frozen script refuses overwrites. The downloaded reference copies are isolated from generated outputs. Current original-bound loader checks exact provenance/schema/keys/eligibility/missing/clipping state before per-cell tolerance; a canonical mismatch without authenticated references fails. `require_canonical=True` still requires all original canonical digests. This is numerical reproduction, not byte identity. [Every numeric column, maximum-date keys and inference checks](original-cell-linux-results-20261123.json), [active policy and rationale](numerical-comparison.md), [real browser captures](images/original-cell-ci-20261123/README.md).
