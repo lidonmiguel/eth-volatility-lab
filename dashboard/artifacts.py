@@ -26,6 +26,9 @@ TABLES = {
         "persistence_predictions", "extreme_subgroup_metrics"],
     "development": ["common_metrics", "paired_differences", "paired_block_intervals"],
 }
+BLOCK_DAYS = (7, 14, 30)
+PERIODS = {"overall": "Full year", "2025-Q1": "Q1", "2025-Q2": "Q2", "2025-Q3": "Q3", "2025-Q4": "Q4"}
+COMPARATORS = {"persistence": "Persistence", "ewma": "EWMA", "tree": "Tree"}
 DOCS = {
     "2026-results": ("Registered 2026 historical holdout results", "docs/2026-holdout-results.md"),
     "next-protocol": ("Additional historical holdout protocol (finalized)", "docs/next-evaluation-protocol.md"),
@@ -145,6 +148,32 @@ class Evidence:
         frame = self.final["common_metrics"]
         return frame.loc[frame["period"].eq(period) & frame["model"].isin(["har", "persistence"])].set_index("model").loc[["har", "persistence"]]
 
+    def block_interval(self, block_days=7, loss="delta_qlike", comparison="har_minus_persistence"):
+        """A saved paired interval; 7 days is primary, 14 and 30 are the pre-declared sensitivities."""
+        if block_days not in BLOCK_DAYS:
+            raise ValueError("Saved intervals exist only for 7, 14 and 30 day blocks.")
+        frame = self.final["paired_block_intervals"]
+        rows = frame.loc[frame["comparison"].eq(comparison) & frame["block_days"].eq(block_days) & frame["loss_difference"].eq(loss)]
+        if len(rows) != 1:
+            raise ValueError(f"Expected one saved {comparison} {loss} interval for {block_days}-day blocks.")
+        return rows.iloc[0].to_dict()
+
+    def period_comparison(self, comparator="persistence"):
+        """HAR against one saved comparator per 2025 period, from saved common-sample means only."""
+        if comparator not in COMPARATORS:
+            raise ValueError("Unknown saved comparator.")
+        frame = self.final["common_metrics"].set_index(["period", "model"])
+        rows = []
+        for period, label in PERIODS.items():
+            har, other = frame.loc[(period, "har")], frame.loc[(period, comparator)]
+            if int(har["n"]) != int(other["n"]):
+                raise ValueError("Saved period metrics must share one common sample.")
+            rows.append({"Period": label, "Dates": int(har["n"]), "HAR QLIKE": har["mean_qlike"],
+                f"{COMPARATORS[comparator]} QLIKE": other["mean_qlike"], "QLIKE difference": har["mean_qlike"] - other["mean_qlike"],
+                "HAR MAE (pp)": har["mae_volatility_pp"], f"{COMPARATORS[comparator]} MAE (pp)": other["mae_volatility_pp"],
+                "MAE difference (pp)": har["mae_volatility_pp"] - other["mae_volatility_pp"]})
+        return pd.DataFrame(rows)
+
 
 def load_evidence(root=ROOT, final_run=FINAL_RUN, development_run=DEVELOPMENT_RUN, *, require_canonical=False):
     root = Path(root)
@@ -230,6 +259,16 @@ def validate_evidence(report, protocol, tables, models):
         daily[model + "_absolute_error_pp"] = ledger[model + "_mae_pp"]
         daily[model + "_signed_error_pp"] = volatility - daily["observed"]
         daily[model + "_qlike"] = ledger[model + "_qlike"]
+    # Frozen EWMA (secondary comparator) from the same pinned ledger; no separate prediction table is read.
+    h, y = ledger["ewma_forecast"].to_numpy(), ledger["rv"].to_numpy()
+    if not np.isfinite(h).all() or not (h > 0).all():
+        raise ValueError("EWMA variance forecasts must be finite and positive.")
+    np.testing.assert_allclose(np.log(h) + y / h, ledger["ewma_qlike"], rtol=0, atol=1e-12)
+    daily["ewma"] = 100 * np.sqrt(h)
+    np.testing.assert_allclose(np.abs(daily["ewma"] - daily["observed"]), ledger["ewma_mae_pp"], rtol=0, atol=1e-12)
+    daily["ewma_absolute_error_pp"] = ledger["ewma_mae_pp"]
+    daily["ewma_signed_error_pp"] = daily["ewma"] - daily["observed"]
+    daily["ewma_qlike"] = ledger["ewma_qlike"]
     daily["logical_cutoff"] = tables["har_predictions"]["logical_cutoff"]
     daily["feature_date"] = tables["har_predictions"]["feature_date"]
     daily["target_end"] = tables["har_predictions"]["target_end"]
@@ -254,6 +293,13 @@ def window(daily, start, end):
     if start > end:
         raise ValueError("Start date must be on or before end date.")
     return daily.loc[daily["target_date"].between(start, end)].copy()
+
+
+def window_summary(selected, models=("har", "persistence", "ewma")):
+    """Descriptive means over a chosen window of saved daily losses; never a test or a new interval."""
+    return {model: {"mae_pp": float(selected[model + "_absolute_error_pp"].mean()),
+        "qlike": float(selected[model + "_qlike"].mean()),
+        "bias_pp": float(selected[model + "_signed_error_pp"].mean())} for model in models}
 
 
 def inspect_day(evidence, selected):

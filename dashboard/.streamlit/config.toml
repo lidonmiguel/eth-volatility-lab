@@ -11,10 +11,18 @@ gatherUsageStats = false
 [client]
 toolbarMode = "minimal"
 
+# Hallmark Console theme (graphite). sRGB equivalents of the OKLCH tokens in dashboard/tokens.css.
+# Fonts are bundled OFL files inlined as data URIs by app.py; nothing is fetched at runtime.
 [theme]
-base = "light"
-primaryColor = "#13766b"
-backgroundColor = "#f5f7fa"
-secondaryBackgroundColor = "#edf1f5"
-textColor = "#182536"
-font = "sans serif"
+base = "dark"
+primaryColor = "#f7b83d"
+backgroundColor = "#0d1013"
+secondaryBackgroundColor = "#15191c"
+textColor = "#eceff2"
+borderColor = "#2d3135"
+linkColor = "#eceff2"
+baseRadius = "6px"
+font = "'Host Grotesk', ui-sans-serif, system-ui, sans-serif"
+codeFont = "'Atkinson Hyperlegible Mono', ui-monospace, monospace"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+showWidgetBorder = true

@@ -62,11 +62,11 @@ def holdout_key(root=ROOT, run=HOLDOUT_RUN):
         else (str(path), None, None) for path in paths(root, run))
 
 
-def contrast(frame, comparator="persistence", scenario="base", loss="delta_qlike"):
-    rows = frame.loc[frame["scenario"].eq(scenario) & frame["block_days"].eq(7)
+def contrast(frame, comparator="persistence", scenario="base", loss="delta_qlike", block_days=7):
+    rows = frame.loc[frame["scenario"].eq(scenario) & frame["block_days"].eq(block_days)
         & frame["comparison"].eq("har_minus_" + comparator) & frame["loss_difference"].eq(loss)]
     if len(rows) != 1:
-        raise ValueError("Expected exactly one saved seven-day comparison.")
+        raise ValueError(f"Expected exactly one saved {block_days}-day comparison.")
     return rows.iloc[0].to_dict()
 
 
@@ -82,9 +82,10 @@ class HoldoutEvidence:
         rows = self.tables["sample_metrics"]
         return rows.loc[rows["block_days"].eq(7)].set_index("model").loc[MODELS]
 
-    def interval(self, comparator="persistence", scenario="base", loss="delta_qlike"):
+    def interval(self, comparator="persistence", scenario="base", loss="delta_qlike", block_days=7):
+        """Seven-day blocks are primary; 14/30-day base intervals are saved sensitivities."""
         table = "paired_intervals" if scenario == "base" else "influence_intervals"
-        return contrast(self.tables[table], comparator, scenario, loss)
+        return contrast(self.tables[table], comparator, scenario, loss, block_days)
 
 
 def validate(data):

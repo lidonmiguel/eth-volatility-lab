@@ -1,15 +1,18 @@
 """Local read-only portfolio dashboard. Launch through Streamlit; no research jobs run here."""
 
+import base64
 from datetime import date
+from functools import lru_cache
 from html import escape
 import os
 from pathlib import Path
+import re
 
 import pandas as pd
 import streamlit as st
 
-from artifacts import (ArtifactError, DOCS, DEVELOPMENT_RUN, FINAL_RUN, PROTOCOL_ID, ROOT,
-    artifact_key, inspect_day, load_evidence, read_document, window)
+from artifacts import (ArtifactError, BLOCK_DAYS, COMPARATORS, DOCS, DEVELOPMENT_RUN, FINAL_RUN, PROTOCOL_ID, ROOT,
+    artifact_key, inspect_day, load_evidence, read_document, window, window_summary)
 from charts import correlation_chart, forecast_chart, interval_chart
 from correlations import (CORRELATION_RUN, LABELS, CorrelationArtifactError, correlation_key,
     exclusion_tables, load_correlations, strongest)
@@ -18,10 +21,32 @@ from holdout import (HOLDOUT_RUN, REGISTRATION_ID, REGISTRATION_URL, HoldoutArti
 
 VIEWS = dict(final="2025 final evaluation", holdout="2026 historical holdout", explorer="Forecast explorer",
     correlations="Training correlations", methodology="Methodology & provenance")
-CASES = dict(all="Full year", q3="Q3 · higher HAR MAE", extreme="Extreme days · higher HAR MAE")
+CASES = dict(all="Full year", q3="Q3: higher HAR MAE", extreme="Extreme days: higher HAR MAE")
+BLOCK_LABELS = {7: "7-day blocks (primary)", 14: "14-day (sensitivity)", 30: "30-day (sensitivity)"}
+COMPARATOR_LABELS = dict(persistence="Persistence (primary)", ewma="EWMA (secondary)", tree="Tree (descriptive only)")
+MODEL_NAMES = dict(har="HAR", persistence="Persistence", ewma="EWMA")
+DASHBOARD = Path(__file__).parent
+FONTS = [("Host Grotesk", 400, "host-grotesk-400.woff2"), ("Host Grotesk", 500, "host-grotesk-500.woff2"),
+    ("Atkinson Hyperlegible Mono", 400, "atkinson-hyperlegible-mono-400.woff2"),
+    ("Atkinson Hyperlegible Mono", 500, "atkinson-hyperlegible-mono-500.woff2")]
 
-st.set_page_config(page_title="ETH Volatility Lab", page_icon="◈", layout="wide", initial_sidebar_state="collapsed")
-st.markdown("<style>" + (Path(__file__).parent / "style.css").read_text(encoding="utf-8") + "</style>", unsafe_allow_html=True)
+
+@lru_cache(maxsize=1)
+def stylesheet():
+    """Bundled OFL fonts as data URIs plus the local stylesheets; no request leaves the machine."""
+    faces = []
+    for family, weight, name in FONTS:
+        path = DASHBOARD / "fonts" / name
+        if path.is_file():
+            data = base64.b64encode(path.read_bytes()).decode("ascii")
+            faces.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {weight}; '
+                f'font-display: swap; src: url(data:font/woff2;base64,{data}) format("woff2"); }}')
+    sheets = [(DASHBOARD / name).read_text(encoding="utf-8") for name in ("tokens.css", "base.css", "style.css")]
+    return re.sub(r"^@import [^\n]*\n", "", "\n".join(faces + sheets), flags=re.M)
+
+
+st.set_page_config(page_title="ETH Volatility Lab", page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="collapsed")
+st.markdown("<style>" + stylesheet() + "</style>", unsafe_allow_html=True)
 
 
 @st.cache_data(show_spinner=False)
@@ -42,39 +67,66 @@ def cached_holdout(run, signature):
     return load_holdout(ROOT, run)
 
 
+def html(markup):
+    st.markdown(markup, unsafe_allow_html=True)
+
+
+def lead(text):
+    html(f'<p class="lead">{text}</p>')
+
+
+def verdict(met, state, text):
+    """A state chip (amber: a pre-registered decision people made) beside the plain finding."""
+    chip = "chip chip--met" if met else "chip"
+    html(f'<div class="verdict"><span class="{chip}">{escape(state)}</span><p>{text}</p></div>')
+
+
+def stat(column, label, value, caption):
+    with column:
+        st.metric(label, value)
+        st.caption(caption)
+
+
+def block_choice(key):
+    return st.radio("Bootstrap block length", list(BLOCK_DAYS), format_func=BLOCK_LABELS.get, key=key, horizontal=True,
+        help="Seven-day blocks are the pre-declared primary setting. 14 and 30 days are the saved sensitivity runs; "
+        "they never replace the frozen decision.")
+
+
 def holdout_view(data):
-    st.markdown('<div class="eyebrow">Registered additional historical holdout · 01 Jan–31 Oct 2026</div>', unsafe_allow_html=True)
     st.title("January–October 2026 historical holdout")
-    st.markdown("A replication of the fixed **HAR versus persistence** comparison on **304 UTC target dates**. "
-        "This is an additional historical holdout, not prospective forecasting or a replacement for the 2025 final evaluation.")
-    metrics, primary = data.metrics(), data.interval()
-    columns = st.columns([1, 1, 1.15, .85])
-    with columns[0]:
-        metric_card("HAR · primary QLIKE", f"{metrics.loc['har', 'full_qlike']:.6f}", "Registered candidate · lower is better")
-    with columns[1]:
-        metric_card("Persistence · primary QLIKE", f"{metrics.loc['persistence', 'full_qlike']:.6f}", "Primary comparator")
-    with columns[2]:
-        metric_card("Paired QLIKE difference", f"{primary['full_mean']:+.6f}", "HAR minus persistence")
-    with columns[3]:
-        metric_card("Paired dates", str(int(primary["common_n"])), "304 / 304 valid and common · zero exclusions")
-    left, right = st.columns([1.12, 1])
-    with left, st.container(border=True):
+    lead("A replication of the fixed <strong>HAR versus persistence</strong> comparison on <strong>304 UTC target dates</strong>, "
+        "1 January to 31 October 2026. This is an additional historical holdout, not prospective forecasting or a replacement for the 2025 final evaluation.")
+    metrics = data.metrics()
+    primary = data.interval()
+    with st.container(key="stats-holdout"):
+        columns = st.columns([1, 1, 1.25, .8])
+        stat(columns[0], "HAR · primary QLIKE", f"{metrics.loc['har', 'full_qlike']:.6f}", "Registered candidate; lower is better")
+        stat(columns[1], "Persistence · primary QLIKE", f"{metrics.loc['persistence', 'full_qlike']:.6f}", "Primary comparator")
+        stat(columns[2], "Paired QLIKE difference", f"{primary['full_mean']:+.6f}", "HAR minus persistence")
+        stat(columns[3], "Paired dates", str(int(primary["common_n"])), "304 of 304 valid and common, zero exclusions")
+    left, right = st.columns([1.12, 1], gap="medium")
+    with left, st.container(key="panel-holdout-primary"):
         st.subheader("Registered primary result")
-        st.caption(f"95% paired interval [{primary['ci_low']:+.6f}, {primary['ci_high']:+.6f}]")
+        block = block_choice("holdout_block")
+        shown = data.interval(block_days=block)
+        st.caption(f"95% paired interval [{shown['ci_low']:+.6f}, {shown['ci_high']:+.6f}], {block}-day blocks")
         margin = data.config["practical_qlike_reduction"]
-        st.altair_chart(interval_chart(primary, margin), width="stretch", key="holdout-primary-interval")
+        st.altair_chart(interval_chart(shown, margin), width="stretch", key="holdout-primary-interval")
         st.markdown(f"**Full mean:** {primary['full_mean']:+.6f} on **{int(primary['common_n'])} dates**.  \n"
             f"**Bootstrap-supported mean:** {primary['covered_mean']:+.6f} on **{int(primary['covered_n'])} dates**.")
         st.caption(f"Original M5 criterion: both means strictly below -{margin:.2f} QLIKE units and an available "
             "seven-day interval with upper bound below zero. Full and supported samples coincide here because every date has block support.")
-    with right, st.container(border=True):
+        if block != 7:
+            st.caption(f"The {block}-day interval is a saved sensitivity. The registered decision uses seven-day blocks only.")
+    with right, st.container(key="panel-holdout-secondary"):
         st.subheader("Secondary: persistence has lower MAE")
         h, p = st.columns(2)
         h.metric("HAR · MAE (pp)", f"{metrics.loc['har', 'full_mae_pp']:.6f}")
         p.metric("Persistence · MAE (pp)", f"{metrics.loc['persistence', 'full_mae_pp']:.6f}")
-        mae = data.interval(loss="delta_mae_pp")
+        mae = data.interval(loss="delta_mae_pp", block_days=block)
         st.markdown(f"HAR minus persistence: **{mae['full_mean']:+.6f} pp**.  \n"
-            f"Exploratory 95% interval **[{mae['ci_low']:+.6f}, {mae['ci_high']:+.6f}] pp**.")
+            f"Exploratory 95% interval, {block}-day blocks: **[{mae['ci_low']:+.6f}, {mae['ci_high']:+.6f}] pp**.")
         st.caption("Percentage points of unannualized daily volatility. HAR's QLIKE improvement does not extend to volatility MAE.")
     st.success("HAR met the registered primary QLIKE criterion against persistence on all 304 dates. "
         "This does not establish superiority on every metric or every day.")
@@ -105,9 +157,9 @@ def holdout_view(data):
         "ties by UTC date; exclude five or ten total without refitting. Rebuilt blocks never bridge gaps. "
         "January 1 is unsupported after five deletions; January 1 and August 18 after ten, explaining 299/298 and 294/292. "
         "These outcome-selected sensitivities are descriptive and cannot replace the headline test.")
-    st.markdown("[2026 report](?view=methodology&doc=2026-results) · "
-        "[Reproduction guide](?view=methodology&doc=reproduction) · "
-        f"[Private registration]({REGISTRATION_URL}) · [2025 final evaluation](?view=final)")
+    st.markdown("[2026 report](?view=methodology&doc=2026-results), "
+        "[reproduction guide](?view=methodology&doc=reproduction), "
+        f"[private registration]({REGISTRATION_URL}) and the [2025 final evaluation](?view=final).")
     with st.expander("2026 coverage & registration provenance"):
         st.markdown("**Market:** Binance spot ETH/USDT, not ETH/USD.  \n"
             "**Targets:** 2026-01-01 through 2026-10-31 UTC.  \n"
@@ -123,26 +175,26 @@ def holdout_view(data):
 
 
 def correlation_view(data):
-    st.markdown('<div class="eyebrow">2020–2022 training targets only · descriptive evidence</div>', unsafe_allow_html=True)
     st.title("How much do HAR inputs overlap?")
-    st.markdown("The **1-day window is inside both longer windows**, and all seven daily observations in the "
-        "7-day mean also appear in the 30-day mean. These inputs share observations and describe related volatility history.")
+    lead("Descriptive evidence from 2020–2022 training targets only. The <strong>1-day window is inside both longer windows</strong>, "
+        "and all seven daily observations in the 7-day mean also appear in the 30-day mean.")
     report = data.report
-    left, middle, right = st.columns(3)
-    left.metric("Complete rows · both matrices", str(report["included_n"]))
-    middle.metric("Excluded target dates", str(report["excluded_n"]))
-    right.metric("Requested calendar dates", str(report["calendar_n"]))
+    with st.container(key="stats-correlations"):
+        left, middle, right = st.columns(3)
+        left.metric("Complete rows, both matrices", str(report["included_n"]))
+        middle.metric("Excluded target dates", str(report["excluded_n"]))
+        right.metric("Requested calendar dates", str(report["calendar_n"]))
     st.caption(f"Included target dates: {report['first_included_target']} through {report['last_included_target']} UTC. "
         f"Requested targets: {report['target_start']} through {report['target_end']}. Excluded dates remain gaps; no zero fill or pairwise deletion.")
     st.markdown("Each row forecasts target day **D** at **D 00:00 UTC**, after D−1 completes. "
         "The inputs use RV through D−1; **Next-day RV (target)** means RV[D], the following day relative to that last completed input day. "
         "The target is known only after D ends. All four variables are variance levels in squared decimal-return units.")
-    columns = st.columns(2)
+    columns = st.columns(2, gap="medium")
     for column, method in zip(columns, ["pearson", "spearman"], strict=True):
         matrix = data.matrix(method)
         finding = strongest(matrix)
         pair, target = finding["predictor_pair"], finding["target_association"]
-        with column:
+        with column, st.container(key=f"panel-correlation-{method}"):
             st.subheader(method.title())
             st.caption("Linear association in variance levels." if method == "pearson" else "Rank association with average ranks for ties.")
             st.altair_chart(correlation_chart(matrix, LABELS), width="stretch", key=f"training-{method}")
@@ -176,8 +228,8 @@ def correlation_view(data):
             "Existing HAR calendar construction and accepted M1 source checks are reused outside the viewer.")
         st.code(report["source"]["daily_sha256"], language=None)
         st.caption("Source daily-table SHA-256. Report and saved sample checksums are verified locally on load.")
-    st.markdown("[Findings and reproduction](?view=methodology&doc=improvement-1) · "
-        "[Additional historical holdout protocol · finalized, not registered](?view=methodology&doc=next-protocol)")
+    st.markdown("[Findings and reproduction](?view=methodology&doc=improvement-1) and the "
+        "[additional historical holdout protocol (finalized, not registered)](?view=methodology&doc=next-protocol).")
 
 
 def update_view():
@@ -193,62 +245,77 @@ def set_case():
     st.session_state.pop("inspect", None)
 
 
-def metric_card(label, value, caption):
-    with st.container(border=True):
-        st.metric(label, value)
-        st.caption(caption)
-
-
 def final_view(data):
-    st.markdown('<div class="eyebrow">Frozen primary comparison · 01 Jan–31 Dec 2025</div>', unsafe_allow_html=True)
     st.title("HAR versus persistence")
-    st.markdown('<div class="subtitle">A next-day volatility forecast, tested on the same 365 UTC calendar days.</div>', unsafe_allow_html=True)
+    lead("Next-day ETH/USDT volatility forecasts, scored on the same 365 UTC calendar days of 2025 "
+        "under a protocol frozen before any test data were read.")
     metrics = data.metrics()
-    cols = st.columns([1, 1, 1.15, .85], gap="medium")
-    with cols[0]:
-        metric_card("HAR · primary QLIKE", f"{metrics.loc['har', 'mean_qlike']:.6f}", "Preselected candidate · lower is better")
-    with cols[1]:
-        metric_card("Persistence · primary QLIKE", f"{metrics.loc['persistence', 'mean_qlike']:.6f}", "Yesterday's realized variance")
-    with cols[2]:
-        metric_card("Paired QLIKE difference", f"{data.interval['full_mean']:+.6f}", "HAR minus persistence · lower favors HAR")
-    with cols[3]:
-        metric_card("Paired dates", str(int(data.interval["common_n"])), "365 / 365 complete · zero exclusions")
+    with st.container(key="stats-final"):
+        cols = st.columns([1, 1, 1.25, .8])
+        stat(cols[0], "HAR · primary QLIKE", f"{metrics.loc['har', 'mean_qlike']:.6f}", "Preselected candidate; lower is better")
+        stat(cols[1], "Persistence · primary QLIKE", f"{metrics.loc['persistence', 'mean_qlike']:.6f}", "Yesterday's realized variance")
+        stat(cols[2], "Paired QLIKE difference", f"{data.interval['full_mean']:+.6f}", "HAR minus persistence; negative favors HAR")
+        stat(cols[3], "Paired dates", str(int(data.interval["common_n"])), "365 of 365 complete, zero exclusions")
+    margin = data.protocol["config"]["practical_qlike_reduction"]
     left, right = st.columns([1.12, 1], gap="medium")
-    with left, st.container(border=True):
-        st.subheader("Primary effect & uncertainty")
-        st.caption(f"Mean paired QLIKE difference · 95% interval [{data.interval['ci_low']:+.6f}, {data.interval['ci_high']:+.6f}]")
-        margin = data.protocol["config"]["practical_qlike_reduction"]
-        st.altair_chart(interval_chart(data.interval, margin), width="stretch", key="primary-interval")
+    with left, st.container(key="panel-final-primary"):
+        st.subheader("Primary effect and uncertainty")
+        block = block_choice("final_block")
+        shown = data.block_interval(block)
+        st.caption(f"Mean paired QLIKE difference, 95% interval [{shown['ci_low']:+.6f}, {shown['ci_high']:+.6f}], {block}-day blocks")
+        st.altair_chart(interval_chart(shown, margin), width="stretch", key="primary-interval")
         st.caption(f"Prespecified practical margin: {margin:.2f} QLIKE units. The difference must be below −{margin:.2f}, with the interval below zero.")
-    with right, st.container(border=True):
+        if block != 7:
+            st.caption(f"The {block}-day interval is a saved sensitivity. The frozen decision uses seven-day blocks only.")
+    with right, st.container(key="panel-final-secondary"):
         st.subheader("Secondary: volatility MAE")
         h, p = st.columns(2)
         h.metric("HAR · MAE (pp)", f"{metrics.loc['har', 'mae_volatility_pp']:.6f}")
         p.metric("Persistence · MAE (pp)", f"{metrics.loc['persistence', 'mae_volatility_pp']:.6f}")
-        st.markdown(f"Paired difference **{data.mae_interval['full_mean']:+.6f} pp**  \n95% interval **[{data.mae_interval['ci_low']:+.6f}, {data.mae_interval['ci_high']:+.6f}] pp**")
+        mae = data.block_interval(block, "delta_mae_pp")
+        st.markdown(f"Paired difference **{mae['full_mean']:+.6f} pp**  \n95% interval, {block}-day blocks: **[{mae['ci_low']:+.6f}, {mae['ci_high']:+.6f}] pp**")
         st.caption("Percentage points of daily volatility. Secondary and exploratory; no multiplicity adjustment.")
-    st.markdown('<div class="finding"><strong>The frozen primary rule is met for this 2025 sample.</strong> '
-        'HAR improves QLIKE over persistence; the annual secondary MAE also favors HAR. '
-        'This is historical evidence for one market and year, not a guarantee about future forecasts.</div>', unsafe_allow_html=True)
+    primary = data.interval
+    met = primary["full_mean"] < -margin and primary["ci_high"] < 0
+    verdict(met, "Frozen rule met" if met else "Frozen rule not met",
+        "<strong>The frozen primary rule is met for this 2025 sample.</strong> HAR improves QLIKE over persistence; "
+        "the annual secondary MAE also favors HAR. This is historical evidence for one market and year, not a guarantee about future forecasts."
+        if met else "The saved seven-day interval does not satisfy the frozen rule.")
     st.markdown("The improvement is **not uniform**: HAR had higher MAE in Q3 and in the prespecified extreme-day subgroup. "
-        "[Explore those dates](?view=explorer) · [Read the M5 findings](?view=methodology&doc=m5-results)")
-    st.markdown('<div class="footnote divider">QLIKE = log(h) + y/h on daily variance; scores can be negative. '
+        "[Explore those dates](?view=explorer) or [read the M5 findings](?view=methodology&doc=m5-results).")
+    with st.container(key="panel-final-periods"):
+        st.subheader("Where the 2025 result holds")
+        comparator = st.radio("Compare HAR with", list(COMPARATORS), format_func=COMPARATOR_LABELS.get, key="final_comparator", horizontal=True)
+        table = data.period_comparison(comparator)
+        st.dataframe(table, hide_index=True, width="stretch", column_config={
+            key: st.column_config.NumberColumn(format="%+.6f" if "difference" in key else "%.6f")
+            for key in table.columns if key not in {"Period", "Dates"}})
+        st.caption("Differences of saved common-sample means, HAR minus the comparator; negative favors HAR on that metric. "
+            "Quarters were not separate pre-registered tests and carry no intervals. "
+            + ("The tree was not selected before the test; its 2025 losses are descriptive and do not reopen model choice."
+                if comparator == "tree" else "EWMA is a secondary comparator; its full-year interval is in the M5 findings."
+                if comparator == "ewma" else "Q3 is where HAR's MAE was higher despite a lower QLIKE."))
+    html('<p class="footnote">QLIKE = log(h) + y/h on daily variance; scores can be negative. '
         'Paired moving-block bootstrap: 7 consecutive calendar days, 2,000 replicates, seed 42. '
-        'These intervals compare mean losses; they are not daily prediction intervals.</div>', unsafe_allow_html=True)
+        'These intervals compare mean losses; they are not daily prediction intervals.</p>')
 
 
 def explorer_view(data):
-    st.markdown('<div class="eyebrow">2025 final test · descriptive exploration</div>', unsafe_allow_html=True)
     st.title("Forecast explorer")
-    st.caption("Inspect saved forecasts and outcomes. Date filters do not change the frozen annual comparison or its interval.")
+    st.caption("Inspect saved 2025 forecasts and outcomes. Date filters are descriptive and do not change the frozen annual comparison or its interval.")
     if "case" not in st.session_state:
         st.session_state["case"] = "all"
-    st.radio("Saved diagnostic", list(CASES), format_func=CASES.get, key="case", horizontal=True, on_change=set_case)
-    if "start" not in st.session_state:
-        st.session_state["start"], st.session_state["end"] = date(2025, 1, 1), date(2025, 12, 31)
-    start_column, end_column, note = st.columns([1, 1, 2])
-    start = start_column.date_input("Start date (UTC)", min_value=date(2025, 1, 1), max_value=date(2025, 12, 31), key="start", format="YYYY-MM-DD")
-    end = end_column.date_input("End date (UTC)", min_value=date(2025, 1, 1), max_value=date(2025, 12, 31), key="end", format="YYYY-MM-DD")
+    with st.container(key="panel-explorer-controls"):
+        st.radio("Saved diagnostic", list(CASES), format_func=CASES.get, key="case", horizontal=True, on_change=set_case)
+        if "start" not in st.session_state:
+            st.session_state["start"], st.session_state["end"] = date(2025, 1, 1), date(2025, 12, 31)
+        start_column, end_column, toggle_column = st.columns([1, 1, 1.2])
+        start = start_column.date_input("Start date (UTC)", min_value=date(2025, 1, 1), max_value=date(2025, 12, 31), key="start", format="YYYY-MM-DD")
+        end = end_column.date_input("End date (UTC)", min_value=date(2025, 1, 1), max_value=date(2025, 12, 31), key="end", format="YYYY-MM-DD")
+        with toggle_column:
+            st.toggle("Show frozen EWMA (secondary)", key="show_ewma",
+                help="The daily EWMA forecast (decay 0.80) from the same saved 2025 loss ledger.")
+    show_ewma = st.session_state.get("show_ewma", False)
     try:
         selected = window(data.daily, start, end)
     except ValueError as error:
@@ -258,30 +325,39 @@ def explorer_view(data):
     if case == "q3":
         metrics = data.metrics("2025-Q3")
         h, p = metrics.loc["har", "mae_volatility_pp"], metrics.loc["persistence", "mae_volatility_pp"]
-        st.info(f"Saved Q3 diagnostic · 92 paired dates: HAR MAE {h:.6f} pp versus persistence {p:.6f} pp "
+        st.info(f"Saved Q3 diagnostic, 92 paired dates: HAR MAE {h:.6f} pp versus persistence {p:.6f} pp "
             f"(HAR minus persistence {h-p:+.6f} pp). HAR was worse on this secondary metric. Descriptive, unadjusted.")
     if case == "extreme":
         metrics = data.final["extreme_subgroup_metrics"]
         metrics = metrics.loc[metrics["period"].eq("overall")].set_index("model")
         h, p = metrics.loc["har", "mae_volatility_pp"], metrics.loc["persistence", "mae_volatility_pp"]
-        st.info(f"Saved extreme-day diagnostic · {data.report['extreme_common_n']} dates: HAR MAE {h:.6f} pp versus persistence "
+        st.info(f"Saved extreme-day diagnostic, {data.report['extreme_common_n']} dates: HAR MAE {h:.6f} pp versus persistence "
             f"{p:.6f} pp ({h-p:+.6f} pp). Threshold: 2020–2022 training RV 90th percentile, fixed before the test. Descriptive, unadjusted.")
     choices = selected.loc[selected["extreme"]] if case == "extreme" else selected
-    note.caption(f"Selected window: {len(selected)} paired dates · daily volatility in % · all dates in UTC")
     if choices.empty:
         st.info("No saved extreme target falls in this window. Expand the date range or choose Full year.")
-        st.altair_chart(forecast_chart(selected, selected["target_date"].iloc[0].date(), True), width="stretch")
+        st.altair_chart(forecast_chart(selected, selected["target_date"].iloc[0].date(), True, show_ewma), width="stretch")
         return
     options = choices["target_date"].dt.date.tolist()
     if st.session_state.get("inspect") not in options:
         st.session_state["inspect"] = options[0]
     inspect = st.selectbox("Inspect a target day (UTC)", options, format_func=lambda value: value.isoformat(), key="inspect")
-    st.altair_chart(forecast_chart(selected, inspect, case == "extreme"), width="stretch", key="forecast-series")
+    st.altair_chart(forecast_chart(selected, inspect, case == "extreme", show_ewma), width="stretch", key="forecast-series")
     if case == "extreme":
         st.caption("Amber diamonds mark the fixed extreme-day subgroup. The chart keeps the actual calendar and surrounding observations.")
+    summary = window_summary(selected)
+    models = ["har", "persistence"] + (["ewma"] if show_ewma else [])
+    cells = "".join(f'<div><dt>{MODEL_NAMES[m]}</dt><dd class="measured">{summary[m]["mae_pp"]:.4f}&nbsp;pp</dd>'
+        f'<dd class="note">bias {summary[m]["bias_pp"]:+.4f}&nbsp;pp, QLIKE {summary[m]["qlike"]:.4f}</dd></div>' for m in models)
+    closer = int((selected["har_absolute_error_pp"] < selected["persistence_absolute_error_pp"]).sum())
+    html(f'<section class="window" aria-label="Selected window summary"><h3>Selected window: {len(selected)} paired dates, '
+        f'{escape(selected["date_label"].iloc[0])} to {escape(selected["date_label"].iloc[-1])}</h3>'
+        f'<dl class="window-stats">{cells}</dl><p class="note">Mean absolute error of daily volatility, mean signed error and mean QLIKE '
+        f'over these saved days. HAR was closer than persistence on {closer} of {len(selected)} days. '
+        'Descriptive only: a chosen window is not a test and has no interval.</p></section>')
     day = inspect_day(data, inspect)
-    st.subheader(f"Day detail · {inspect.isoformat()}")
-    timing, values = st.columns([1, 1.45])
+    st.subheader(f"Day detail, {inspect.isoformat()}")
+    timing, values = st.columns([1, 1.45], gap="medium")
     with timing:
         st.markdown(f"**Logical forecast issue:** {day['logical_cutoff'].strftime('%Y-%m-%d %H:%M UTC')}  \n"
             f"**Target date:** {day['target_date'].strftime('%Y-%m-%d')} UTC  \n"
@@ -291,7 +367,7 @@ def explorer_view(data):
     with values:
         table = pd.DataFrame([dict(Model=name, **{"Forecast (%)": day[model], "Signed error (pp)": day[model + "_signed_error_pp"],
             "Absolute error (pp)": day[model + "_absolute_error_pp"], "QLIKE": day[model + "_qlike"]})
-            for model, name in [("har", "HAR"), ("persistence", "Persistence")]])
+            for model, name in [("har", "HAR"), ("persistence", "Persistence"), ("ewma", "EWMA (secondary)")]])
         st.dataframe(table, column_config={column: st.column_config.NumberColumn(format="%.6f")
             for column in table.columns if column != "Model"}, hide_index=True, width="stretch")
         st.caption("Signed error = forecast minus observed volatility. Positive means overprediction; absolute errors are percentage points, not percent returns.")
@@ -299,9 +375,9 @@ def explorer_view(data):
 
 
 def methodology_view(data):
-    st.markdown('<div class="eyebrow">Design, lineage & limitations</div>', unsafe_allow_html=True)
     st.title("Methodology & provenance")
-    left, right = st.columns([1.25, 1])
+    lead("Design, data lineage and limitations of the frozen 2025 comparison.")
+    left, right = st.columns([1.25, 1], gap="large")
     with left:
         st.subheader("What is being forecast?")
         st.markdown("Five-minute close-to-close **log returns** are squared and summed within a complete UTC day. "
@@ -315,7 +391,7 @@ def methodology_view(data):
         st.markdown("An expanding OLS fit is updated on the **first UTC date of each month**, using only targets completed by that origin. "
             "Coefficients stay fixed within each month; daily components update. January uses development observations, and later fits may use earlier completed test days. "
             "Predictor scaling is learned within each training window. Targets remain variance levels; finite forecasts have a 1e-12 floor, with no log retransformation.")
-    with right, st.container(border=True):
+    with right, st.container(key="panel-evidence"):
         st.subheader("Evidence record")
         st.markdown("**Market:** Binance spot ETH/USDT  \n**Source:** Binance Vision monthly archives  \n"
             "**Target dates:** 2025-01-01–2025-12-31 UTC  \n**Coverage:** 105,120 five-minute candles; 365 complete days  \n"
@@ -324,12 +400,12 @@ def methodology_view(data):
         st.caption("The idealized information cutoff allows a nominal 00:05 processing delay. Archives do not prove historical delivery at midnight.")
         st.markdown("**Frozen protocol ID**")
         st.code(PROTOCOL_ID, language=None)
-        st.markdown("[Accepted protocol](?view=methodology&doc=final-protocol) · [Full final results](?view=methodology&doc=m5-results)")
+        st.markdown("[Accepted protocol](?view=methodology&doc=final-protocol) and [full final results](?view=methodology&doc=m5-results)")
         with st.expander("Protocol & model SHA-256"):
             st.code(data.report["protocol_sha256"], language=None)
             st.code(data.protocol["models_sha256"], language=None)
         st.caption(f"Saved final run: {escape(data.final_run)}. All values are read locally; the viewer does not train, download market data or provide trading signals.")
-    with st.expander("2023–2024 development comparison · not the final test"):
+    with st.expander("2023–2024 development comparison, not the final test"):
         st.markdown("The bounded 12-setting tree search used 2021–2022 training targets. The table below is the separate "
             "**2023–2024 development validation** on 700 common dates. The fixed simplicity/uncertainty rule retained HAR; an inconclusive tree-versus-HAR interval does not establish equivalence.")
         frame = data.development["common_metrics"]
@@ -338,7 +414,7 @@ def methodology_view(data):
         st.dataframe(frame, column_config={column: st.column_config.NumberColumn(format="%.6f")
             for column in ["QLIKE", "Volatility MAE (pp)"]}, hide_index=True, width="stretch")
         st.markdown("[M4 development findings](?view=methodology&doc=m4-results)")
-    with st.expander("2025 supplementary four-model results · descriptive, not reselection"):
+    with st.expander("2025 supplementary four-model results: descriptive, not reselection"):
         st.caption("HAR was selected before the final test. Lower descriptive tree losses do not replace it or create an additional confirmatory claim.")
         frame = data.final["common_metrics"]
         frame = frame.loc[frame["period"].eq("overall"), ["model", "n", "mean_qlike", "mae_volatility_pp"]].rename(
@@ -357,8 +433,8 @@ def methodology_view(data):
         st.markdown(read_document(selected))
 
 
-st.markdown('<div class="brand"><span class="brand-symbol">◈</span> ETH VOLATILITY LAB '
-    '<span class="brand-right">BINANCE SPOT · ETH/USDT · HISTORICAL RESEARCH</span></div>', unsafe_allow_html=True)
+html('<header class="shell"><p class="wordmark">ETH Volatility Lab</p>'
+    '<p class="scope">Binance spot ETH/USDT, historical research. Not investment advice.</p></header>')
 initial = st.query_params.get("view", "final")
 if "view" not in st.session_state:
     st.session_state["view"] = initial if initial in VIEWS else "final"
@@ -408,6 +484,7 @@ elif st.session_state["view"] == "correlations":
     correlation_view(data)
 else:
     methodology_view(data)
-protocol_label = f"Registered holdout {REGISTRATION_ID}" if st.session_state["view"] == "holdout" else f"Frozen M5 protocol {PROTOCOL_ID}"
-st.markdown('<div class="footnote divider">ETH/USDT, not ETH/USD · UTC calendar days · Daily volatility in %, errors in percentage points · '
-    f'{protocol_label} · Local saved-artifact viewer</div>', unsafe_allow_html=True)
+protocol_label = f"registered holdout {REGISTRATION_ID}" if st.session_state["view"] == "holdout" else f"frozen M5 protocol {PROTOCOL_ID}"
+html('<footer class="footnote colophon"><p>ETH/USDT, not ETH/USD. UTC calendar days. Daily volatility in %, errors in percentage points. '
+    f'Evidence: {escape(protocol_label)}. A local viewer of saved historical artifacts; it gives no trading signals or investment advice. '
+    'Market data: Binance Vision, CC BY-NC-SA 4.0; Binance does not endorse this project.</p></footer>')

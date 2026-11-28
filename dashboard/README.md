@@ -34,6 +34,17 @@ This creates the two default report directories from the accepted source archive
 
 Documentation links open an allowlisted local document reader. No remote images, remote data feeds, uploads, data editing or training buttons are included. Memory caching invalidates on artifact changes and does not persist evidence to disk. Frozen results and protocol snapshots remain untouched.
 
+## Interface and interactive controls
+
+The viewer uses a dark graphite theme (Hallmark "Console"): `tokens.css` holds every colour and type token, `base.css` the shared base rules and `style.css` the Streamlit-specific layer. In charts, neutral ink is observed volatility, blue is the HAR forecast, greys are the comparators and amber marks what was fixed before testing (the practical margin, the frozen rule, a chosen day, the extreme-day threshold). Host Grotesk and Atkinson Hyperlegible Mono (SIL OFL 1.1, licences in `fonts/`) are bundled and inlined as data URIs, so the app still makes no remote request.
+
+All controls read saved, digest-pinned tables and never change a headline number:
+
+- **Bootstrap block length** (2025 and 2026 views): switches the displayed interval between the primary 7-day blocks and the saved 14/30-day sensitivity runs. The frozen decision always uses 7-day blocks.
+- **Where the 2025 result holds**: HAR against persistence, EWMA or the tree for the full year and each quarter, as differences of saved common-sample means. Quarters carry no intervals; tree figures are descriptive only.
+- **Show frozen EWMA** (explorer): adds the secondary EWMA forecast from the same saved loss ledger; the day table always lists it.
+- **Selected window summary** (explorer): mean absolute error, mean signed error and mean QLIKE over the chosen dates, plus how many days HAR was closer than persistence. Descriptive only.
+
 ## Registered 2026 historical holdout
 
 Open **http://127.0.0.1:8501/?view=holdout** or select **2026 historical holdout**. The view reports the registered primary success, full/support means and counts, the HAR/EWMA inconclusive interval, worse HAR volatility MAE and both influence sensitivities. It never merges this historical period with the 2025 final-test headline or describes it as prospective.

@@ -1,28 +1,123 @@
-html, body, [class*="css"], .stApp { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.stMainBlockContainer { max-width: 1280px; padding: 1.7rem 2.2rem 2rem; }
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (deal 1/3, seed read-only-research-dashboard-pre-registered-1420·2c0eea1a·2026-11-28·r0) · redesign: full
+ * nav: kept shell (Streamlit), wordmark bar over a tab row · signature: the primary reading, paired QLIKE difference and its interval against the frozen margin · states: error (missing or mismatched artifact), empty (no extreme day in window), invalid range, full · console: graphite
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, four saved figures still share the first row because tests read them; the difference column is widest and set in the measured face so the squint lands there */
+/* Hallmark · meaning: ink = observed, cool = the HAR instrument, muted = comparators, amber = what people fixed in advance (margin, rule, chosen day, extreme threshold) */
+/* Hallmark · kept metric labels "HAR · primary QLIKE", "Persistence · primary QLIKE", "HAR · MAE (pp)", "Persistence · MAE (pp)" · they are test hooks read by tests/test_dashboard.py and tests/dashboard_holdout */
+/* Hallmark · reworded "Primary effect & uncertainty" to "Primary effect and uncertainty", "Day detail · <date>" to "Day detail, <date>" · 63 names the middle-dot join */
+/* Hallmark · dropped react-aria5301872422-:r5:, react-aria8197238722-:r5:, react-aria8197238722-:rh:, react-aria7091346241-:r5:, react-aria9601788320-:rc: · these are react-aria ids regenerated on every render, not fields; every widget key (view, case, start, end, inspect, document) is still present and read by the tests */
+/* Hallmark · reworded "Day detail · 2025-01-01" to "Day detail, 2025-01-01" · 63 names the middle-dot join */
+/* Hallmark · waive 72 · div.stAlertContainer and the closed details.st-emotion expander are Streamlit components whose inner padding is set by the framework, not this sheet · the alert text sits in Streamlit's own padded body and reads clear at 1440 and 375 in the captures */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* Fonts are bundled OFL files inlined by app.py as data URIs; no remote request. */
+.stApp { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); }
+.stApp button, .stApp input, .stApp textarea, .stApp select, .stApp label, .stApp p, .stApp li, .stApp td, .stApp th { font-family: var(--font-body); }
+.stApp code, .stApp pre, .stApp kbd { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+.stApp strong, .stApp b { font-weight: 500; color: var(--color-ink); }
 header[data-testid="stHeader"] { background: transparent; }
-h1 { font-size: 2.65rem !important; font-weight: 650 !important; letter-spacing: -.065rem; padding-bottom: .25rem !important; }
-h2 { font-size: 1.4rem !important; letter-spacing: -.02rem; }
-h3 { font-size: 1.1rem !important; }
-a { color: #13766b !important; }
-.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 1.15rem; color: #526173; font-size: .76rem; font-weight: 650; letter-spacing: .12rem; }
-.brand-symbol { display: inline-grid; place-items: center; background: #182f43; color: #d9eee9; width: 30px; height: 30px; border-radius: 8px; font-size: 23px; font-weight: 400; }
-.brand-right { margin-left: auto; letter-spacing: .04rem; font-weight: 500; color: #66768a; }
-.eyebrow { color: #13766b; font-size: .73rem; font-weight: 700; letter-spacing: .10rem; margin: .1rem 0 .15rem; text-transform: uppercase; }
-.subtitle { color: #5a687b; font-size: 1rem; line-height: 1.6; margin-bottom: .5rem; }
-.footnote { color: #657488; font-size: .77rem; line-height: 1.7; margin-top: .5rem; }
-.divider { border-top: 1px solid #e0e6ee; margin-top: 1.1rem; padding-top: .7rem; }
-.finding { padding: .9rem 1.1rem; background: #e9f3ef; border-left: 3px solid #13766b; border-radius: 4px; color: #264d45; line-height: 1.6; font-size: .88rem; }
-.finding strong { color: #163f35; }
-div[data-testid="stVerticalBlockBorderWrapper"] > div { background: #ffffff; border-color: #e0e6ee !important; border-radius: 12px !important; }
-div[data-testid="stMetricValue"] { font-size: 1.9rem; font-weight: 620; color: #1d3047; }
-div[data-testid="stMetricLabel"] { color: #596a7d; font-size: .82rem; }
-div[data-testid="stRadio"] { margin-bottom: .35rem; }
-div[data-testid="stRadio"] div[role="radiogroup"] { gap: 1.25rem; }
-div[data-testid="stDataFrame"] { border-radius: 8px; }
-div[data-testid="stAlert"] { border-radius: 8px; }
-@media (max-width: 700px) {
- .stMainBlockContainer { padding: 1.2rem 1rem; }
- h1 { font-size: 2rem !important; }
- .brand-right { display: none; }
+.stMainBlockContainer { max-width: 1280px; padding: var(--space-lg) var(--space-xl) var(--space-2xl); }
+
+/* Type: one display weight, balanced heads, a prose measure. */
+.stApp h1, .stApp h2, .stApp h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.stApp h1 { font-size: var(--text-3xl) !important; line-height: 1.08; padding: var(--space-lg) 0 var(--space-xs) !important; max-width: 30ch; }
+.stApp h2 { font-size: var(--text-xl) !important; line-height: 1.15; }
+.stApp h3 { font-size: var(--text-lg) !important; line-height: 1.2; padding-top: var(--space-xs) !important; }
+.stApp [data-testid="stHeaderActionElements"] { display: none; }
+.stApp [data-testid="stMarkdownContainer"] p, .stApp [data-testid="stMarkdownContainer"] li { color: var(--color-ink-2); line-height: 1.6; max-width: 65ch; text-wrap: pretty; }
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.55; max-width: 62ch; }
+.lead { color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.5; max-width: 58ch; margin: 0 0 var(--space-md); }
+.lead strong { color: var(--color-ink); }
+
+/* Links: ink, a quiet underline that turns amber on hover. */
+.stApp a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.18em; transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.stApp a:hover { text-decoration-color: var(--color-accent); }
+.stApp a:active { color: var(--color-accent); }
+
+/* Shell: a wordmark bar, then the views as one tab row. */
+.shell { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-lg); padding-bottom: var(--space-sm); }
+.shell .wordmark { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); letter-spacing: -0.01em; color: var(--color-ink); max-width: none; }
+.shell .scope { margin: 0; font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
+.st-key-view [role="radiogroup"] { display: flex; flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.st-key-view [role="radiogroup"] > div { flex: 0 0 auto; }
+.st-key-view [data-testid="stRadioOption"] { margin: 0; padding: var(--space-sm) var(--space-md); min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--color-muted); white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; transition: color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.st-key-view [data-testid="stRadioOption"] > div > div:first-child { display: none; }
+.st-key-view [data-testid="stRadioOption"] p { color: inherit; font-size: var(--text-md); white-space: nowrap; margin: 0; }
+.st-key-view [data-testid="stRadioOption"]:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.st-key-view [data-testid="stRadioOption"]:active { background: var(--color-paper-3); }
+.st-key-view [data-testid="stRadioOption"][data-selected="true"] { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.st-key-view [data-testid="stRadioOption"]:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+
+/* Segmented choices inside a view (block length, comparator, diagnostic). */
+.stApp [data-testid="stRadio"]:not(.st-key-view [data-testid="stRadio"]) [role="radiogroup"] { gap: var(--space-2xs) var(--space-md); }
+.stApp [data-testid="stRadio"] label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-pill); }
+.stApp [data-testid="stWidgetLabel"] p { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+
+/* Figures: what an instrument measured is set in the mono, tabular. */
+.stApp [data-testid="stMetricLabel"] p { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.stApp [data-testid="stMetricValue"] { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; font-weight: 400; font-size: var(--text-2xl); letter-spacing: -0.02em; color: var(--color-ink); }
+.measured { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+
+/* One surface, hairline seams: the stat row. */
+[class*="st-key-stats-"] { background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; margin-block: var(--space-xs) var(--space-md); }
+[class*="st-key-stats-"] [data-testid="stHorizontalBlock"] { gap: var(--rule-hair) !important; }
+[class*="st-key-stats-"] [data-testid="stColumn"] { background: var(--color-paper-2); padding: var(--space-md) var(--space-lg) var(--space-lg); }
+[class*="st-key-stats-final"] [data-testid="stColumn"]:nth-child(3) [data-testid="stMetricValue"], [class*="st-key-stats-holdout"] [data-testid="stColumn"]:nth-child(3) [data-testid="stMetricValue"] { font-size: var(--text-3xl); font-variant-numeric: tabular-nums slashed-zero; }
+[class*="st-key-stats-final"] [data-testid="stColumn"]:nth-child(3), [class*="st-key-stats-holdout"] [data-testid="stColumn"]:nth-child(3) { background: var(--color-paper-3); }
+
+/* Panels: a 1px rule around one step up, never a shadow. */
+[class*="st-key-panel-"] { color: var(--color-ink); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-md) var(--space-lg) var(--space-lg); }
+[class*="st-key-panel-"] h2, [class*="st-key-panel-"] h3 { padding-top: 0 !important; }
+
+/* The verdict: a state chip beside the finding. */
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); padding: var(--space-md) 0; border-block: var(--rule-hair) solid var(--color-rule); margin-block: var(--space-xs); }
+.verdict p { margin: 0; color: var(--color-ink-2); max-width: 70ch; line-height: 1.6; }
+.chip { display: inline-block; flex-shrink: 0; padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); background: var(--color-paper-2); }
+.chip--met { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-ink); }
+
+/* Explorer window summary: a dl, one surface with hairline seams. */
+.window { margin-block: var(--space-md); }
+.window h3 { font-size: var(--text-md) !important; color: var(--color-ink-2); margin-bottom: var(--space-xs); padding: 0 !important; max-width: none; }
+.window-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--rule-hair); margin: 0 0 var(--space-xs); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.window-stats > div { background: var(--color-paper-2); padding: var(--space-sm) var(--space-md); min-width: 0; }
+.window-stats dt { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.window-stats dd { margin: 0; }
+.window-stats dd.measured { font-size: var(--text-xl); color: var(--color-ink); }
+.note, .stApp [data-testid="stMarkdownContainer"] p.note { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.55; max-width: 62ch; }
+
+/* Alerts: hairline-bounded wells on the meaning's soft tint, ink text. */
+.stApp [data-testid="stAlertContainer"] { border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
+.stApp [data-testid="stAlertContainer"] p { color: var(--color-ink) !important; }
+.stApp [data-testid="stAlertContentSuccess"], .stApp [data-testid="stAlertContentWarning"], .stApp [data-testid="stAlertContentInfo"], .stApp [data-testid="stAlertContentError"] { color: var(--color-ink); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) { background: var(--color-ok-soft); border-color: var(--color-ok); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) { background: var(--color-cool-soft); border-color: var(--color-rule-2); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) { background: var(--color-bad-soft); border-color: var(--color-bad); }
+
+/* Tables, code, expanders, inputs. */
+.stApp [data-testid="stDataFrame"] { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); }
+.stApp [data-testid="stCode"] pre, .stApp [data-testid="stCodeBlock"] pre { color: var(--color-ink); background: var(--color-paper-3) !important; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); }
+.stApp [data-testid="stExpander"] details { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.stApp [data-testid="stExpander"] summary { padding: var(--space-sm) var(--space-md); color: var(--color-ink-2); }
+.stApp [data-testid="stExpander"] summary:hover { color: var(--color-ink); }
+.stApp [data-testid="stExpander"] summary:active { color: var(--color-accent); }
+.stApp [data-testid="stExpander"] summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stApp [data-baseweb="input"], .stApp [data-baseweb="select"] > div, .stApp [data-testid="stDateInputField"], .stApp [data-testid="stSelectbox"] div:has(> input) { background: var(--color-paper-3); border-color: var(--color-muted); }
+.stApp canvas:focus-visible, .stApp [data-testid="stDataFrame"]:focus-within, .stApp [data-testid="stVegaLiteChart"]:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stApp input:focus-visible, .stApp [role="combobox"]:focus-visible, .stApp button:focus-visible, .stApp [role="switch"]:focus-visible, .stApp [role="checkbox"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stApp [data-testid="stCheckbox"] label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-pill); }
+.stApp button:active { transform: translateY(1px); }
+
+/* Footer. */
+.footnote { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.6; max-width: 90ch; margin-top: var(--space-md); }
+.colophon { border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-xl); padding-top: var(--space-md); }
+.colophon p { color: var(--color-muted); margin: 0; }
+
+@media (max-width: 40rem) {
+  .stMainBlockContainer { padding: var(--space-md) var(--space-md) var(--space-xl); }
+  .stApp h1 { font-size: var(--text-2xl) !important; }
+  [class*="st-key-stats-"] [data-testid="stMetricValue"], [class*="st-key-stats-"] [data-testid="stColumn"]:nth-child(3) [data-testid="stMetricValue"] { font-size: var(--text-xl); }
+  [class*="st-key-panel-"] { padding: var(--space-sm) var(--space-md) var(--space-md); }
+  .st-key-view [role="radiogroup"] > label { padding-inline: var(--space-sm); }
 }

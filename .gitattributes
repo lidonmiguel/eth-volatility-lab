@@ -9,3 +9,6 @@
 # This registered checksum manifest was frozen with CRLF bytes. Preserve only it.
 /configs/source-checksums.json -text whitespace=cr-at-eol
 /protocols/** -text whitespace=cr-at-eol
+
+# Bundled OFL web fonts for the offline dashboard; inlined as data URIs at runtime.
+/dashboard/fonts/*.woff2 binary
