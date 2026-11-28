@@ -2,28 +2,101 @@
 
 **Can next-day ETH volatility be forecast more accurately than simple recent-volatility baselines?**
 
-This reproducible study forecasts realized variance for the next UTC calendar day from Binance spot **ETH/USDT five-minute candles**. HAR uses the preceding 1, 7 and 30 calendar days, with monthly expanding refits. Displayed daily volatility is `100 * sqrt(variance)`; volatility MAE is measured in **percentage points**. ETH/USDT is not ETH/USD.
+A pre-registered, chronologically evaluated forecasting study of daily realized variance for Binance spot **ETH/USDT**, built from five-minute candles. A HAR model (1/7/30-day realized-variance components, monthly expanding refits) is compared with persistence, a daily EWMA and one gradient-boosted tree. The model choice and decision rule were frozen on development data, then tested once on 2025 and once more on a separately registered January-October 2026 holdout.
 
-## Findings and their limits
+> **Short answer.** On the primary loss (QLIKE), HAR beat persistence in both frozen evaluations. The gain is concentrated in a small number of high-volatility days, does not carry over to volatility MAE in every period, and HAR is not distinguishable from EWMA. These are historical results for one venue and pair, not trading signals.
 
-Two separately frozen historical evaluations support HAR's primary QLIKE improvement over persistence under the original rule: both full and seven-day-block-supported mean differences below -0.01, with the primary 95% interval below zero. QLIKE is `log(h) + y/h`; negative scores are valid. Differences below are **HAR minus persistence**, so negative favors HAR.
+## For reviewers: two-minute summary
 
-| Evaluation | Full / supported dates | QLIKE difference | Primary 95% interval | HAR / persistence volatility MAE (pp) | Tracked findings |
+| | |
+| --- | --- |
+| **Data** | Binance Vision public archives, spot ETHUSDT 5m klines, Dec 2019-Oct 2026, every archive ZIP checked against its published SHA-256. Raw data are not in Git ([terms](#data-source-and-terms)). |
+| **Target** | Realized variance of the next UTC calendar day: sum of 288 squared five-minute log returns. Displayed volatility is `100 * sqrt(variance)`, unannualized. |
+| **Information set** | Forecast for day D uses only bars that closed before D 00:00 UTC; training labels must be fully observed before each refit. ([timing rules](docs/methodology.md#3-forecast-timing-and-predictor-alignment)) |
+| **Models** | Persistence (`RV[D-1]`), daily EWMA (decay 0.80), HAR in variance levels (OLS), one `HistGradientBoostingRegressor` with eight backward-looking features. |
+| **Primary metric** | QLIKE `log(h) + y/h` on variance (negative values are valid; lower is better). Secondary: volatility MAE in percentage points. |
+| **Uncertainty** | Paired moving-block bootstrap of daily loss differences, 7-day blocks, 2,000 replicates, seed 42. 14/30-day blocks as sensitivity. |
+| **Decision rule** | Replace the simpler model only if the mean paired QLIKE difference is below -0.01 **and** the 95% interval lies entirely below zero. Fixed before any test data were read. |
+
+```text
+target dates   2019-12 | 2020 ---------- 2022 | 2023 -------- 2024 | 2025             | 2026-01 ---- 2026-10
+role           warm-up | initial training     | development        | locked final test | registered extra holdout
+used for       lags    | EDA; EWMA & tree     | sequential model   | one frozen run    | one frozen run
+                       | tuning on 2021-22    | choice -> HAR       | (protocol M5)     | (registered 2026-11-17)
+```
+
+### Headline results
+
+Differences are **HAR minus persistence**, so negative favors HAR.
+
+| Evaluation | Dates (full / supported) | QLIKE difference | Primary 95% interval | Volatility MAE, HAR / persistence (pp) | Report |
 | --- | ---: | ---: | --- | --- | --- |
 | 2025 final evaluation, Jan 1-Dec 31 | 365 / 365 | -0.125484 | [-0.181799, -0.076448] | 0.975247 / 1.056913 | [M5 report](docs/m5-results.md) |
 | Additional 2026 historical holdout, Jan 1-Oct 31 | 304 / 304 | -0.135542 | [-0.243094, -0.046098] | 0.811552 / 0.730129 | [2026 report](docs/2026-holdout-results.md) |
 
-**MAE varies by period:** HAR has lower annual MAE in 2025, but worse MAE in 2025 Q3/the fixed extreme subgroup and over January-October 2026. QLIKE success does not establish superiority on every metric or day.
+What these results do and do not show:
 
-The **2026 HAR-versus-frozen-EWMA comparison (lambda = 0.80) is inconclusive**: QLIKE difference -0.024263, exploratory 95% interval [-0.126851, +0.044853]. This does not establish equivalence. After excluding the ten most influential primary-loss dates, the HAR/persistence sensitivity interval includes zero: [-0.064412, +0.001392], on 294 full / 292 supported dates. All valid influential observations stay in the headline. Secondary comparisons and sensitivities are exploratory and unadjusted.
+- **Primary claim supported twice.** Both frozen evaluations meet the pre-declared QLIKE rule against persistence.
+- **MAE varies by period.** HAR has lower annual MAE in 2025 but higher MAE in 2025 Q3, in the fixed extreme-volatility subgroup and over January-October 2026. QLIKE success does not establish superiority on every metric or day.
+- **The gain is concentrated.** In 2026, removing the ten most influential dates (a pre-specified sensitivity) gives an interval that includes zero: [-0.064412, +0.001392] on 294 full / 292 supported dates. All valid dates remain in the headline.
+- **HAR vs EWMA is inconclusive** in development (interval [-0.309154, +0.070452]) and in 2026 (QLIKE difference -0.024263, exploratory interval [-0.126851, +0.044853]). This does not establish equivalence.
+- **The tree was not promoted.** It had lower point losses in development and descriptively in 2025, but its development interval against HAR included zero, so the frozen rule kept HAR; test results were not used to switch models.
+- **HAR over-forecasts.** On the 700 development dates HAR's mean signed volatility error is +0.604060 pp, over-forecasting on 79.8571% of days ([M4](docs/m4-results.md)); in 2025 it is +0.225669 pp on 66.5753% of days ([M5](docs/m5-results.md)). *Untested interpretation:* QLIKE penalizes under-prediction more than over-prediction, so an upward-biased forecast can gain on QLIKE while losing on MAE. This project has not tested whether that explains the metric disagreement.
 
-These are historical results for one venue and pair, not prospective forecasts or trading recommendations. Both periods are now opened and cannot be reused as unseen tests. [Compact aggregate summary](docs/results-summary.json) ? [Methodology](docs/methodology.md) ? [Original M5 protocol](docs/final-test-protocol.md) ? [2026 protocol](docs/next-evaluation-protocol.md).
+Secondary comparisons and sensitivities are exploratory and unadjusted for multiplicity. Both periods are now opened and cannot be reused as unseen tests. [Compact aggregate summary](docs/results-summary.json) · [Methodology](docs/methodology.md) · [Original M5 protocol](docs/final-test-protocol.md) · [2026 protocol](docs/next-evaluation-protocol.md).
+
+![Actual Linux dashboard capture, 2025 final evaluation view](docs/images/original-cell-ci-20261123/final-evaluation.png)
+
+### What is verified, and how
+
+| Claim | Evidence | Current status | Who can check it |
+| --- | --- | --- | --- |
+| The M5 protocol and 2026 registration snapshots are unchanged | `python -m audit` compares every registered snapshot byte and the original registration Git object ([details](docs/auditability.md)) | Passes | Anyone with a full clone; no market data needed |
+| Tests pass without market data | `pytest` on a source-only checkout | 214 passed / 35 explicit skips in the [clean-checkout CI record](docs/ci-results.json) | Anyone with a clone |
+| M4/M5 predictions and scores reproduce from raw archives | Linux CI rebuild compared cell-by-cell with authenticated original Parquet files ([diagnosis](docs/original-cell-diagnosis.md#completed-corrected-execution-2026-11-23), [full JSON](docs/original-cell-linux-results-20261123.json)) | **Numerical agreement: yes** (49,308 cells within pre-declared tolerances; largest variance-forecast difference 1.7e-17). **Byte identity: no** (0/11 legacy canonical digests match; first differing floating-point operation not isolated) | Committed JSON is readable by anyone; the CI run and reference release are inside the private repository |
+| Rankings and inference conclusions are unchanged by the reconstruction | Same CI run | All rankings and 72 interval zero-crossing conclusions match; M5 success decision unchanged | As above |
+| 2026 registration preceded data access | Private GitHub release time 10:44:53 UTC vs first-access marker 10:45:32 UTC on 2026-11-17 ([record](docs/2026-holdout-results.md#registration-before-access)) | Recorded; GitHub releases are editable service records, not an independent third-party timestamp | Repository collaborators |
+| 2026 results reproduce | Cached replay on the original machine: 35 Parquet tables exact | **Not independently reproduced** on another machine or in CI ([why and what is needed](docs/reproduction-status.md#level-5-the-2026-holdout)) | Local only |
+
+## Data source and terms
+
+Market data come from [Binance Vision](https://data.binance.vision/) public archives. The applicable [Binance Vision dataset terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md) (version dated 2026-08-26, reviewed in [`ci/terms-review.json`](ci/terms-review.json)) apply **CC BY-NC-SA 4.0** to the data and require attribution and share-alike for redistributed derivative works; commercial use needs a separate agreement. This project's use is non-commercial historical research. Aggregate metrics, figures and screenshots in this repository are derived from that data and carry the [data notice](ci/DATA_NOTICE.md). Binance does not endorse this project.
+
+Raw archives, daily series, prediction tables and fitted models are **not** committed. Public hosting of the dashboard has not been assessed as permitted ([requirements, B2 and clauses 4.3/8.3](docs/requirements.md)). **No software license has been chosen** for the code. ETH/USDT is not ETH/USD.
+
+## Known limitations and open issues
+
+- **Byte-level reproduction is not achieved.** M4/M5 outputs agree numerically within tolerances fixed before the cell-level comparison, but not byte-for-byte; the exact platform-level rounding source is unidentified.
+- **The 2026 holdout has no independent reproduction** outside the machine that produced it. Adding it to CI first needs an owner decision on packaging the 2026 original outputs as a private reference.
+- Details for both: [reproduction status](docs/reproduction-status.md).
+- **Visibility.** The repository, its CI runs and its releases are private; links to them only work for authorized collaborators. A later public copy would not establish a pre-outcome timestamp ([publication inventory](docs/publication-inventory.md)).
+- **Scope.** One venue, one USDT-quoted pair, daily horizon, four pre-declared models. Common alternatives such as log-HAR or GARCH-family models were not evaluated.
+- **Inference.** Intervals are pointwise, unadjusted for multiple comparisons, and cover the saved loss sequence only, not every model-selection or data-revision uncertainty.
+- **Idealized timing.** Midnight availability is assumed, not demonstrated; this is a historical backtest, not a production forecast.
+
+## Quickstart
+
+With [uv](https://docs.astral.sh/uv/) installed, the research-only checks need no market data and are the same on Windows, macOS and Linux:
+
+```sh
+uv sync --locked --python 3.12.12
+uv run --locked python -m audit
+uv run --locked python -m pytest -q -ra
+```
+
+Source-only checkouts skip empirical checks explicitly when local accepted artifacts are absent; they never substitute synthetic performance results. Keep the configured pytest `--basetemp` inside the clone: some audit and frozen registration tests resolve Git objects from the enclosing repository. Dashboard UI tests skip unless the separate dashboard environment is installed. Rebuilding results from market data and opening the dashboard are described [below](#reproduce-numerical-results-and-open-the-dashboard) and in the [exact reproduction guide](docs/reproduction.md). All documents are indexed in [docs/README.md](docs/README.md).
+
+---
+
+# Detailed record
+
+The sections below are the full milestone and verification record, kept for auditability.
 
 ## Real dashboard capture
 
 The normal Linux dashboard now reads **original-cell verified numerical reconstructions**. [Final evaluation](docs/images/original-cell-ci-20261123/final-evaluation.png), [Q3 forecast explorer](docs/images/original-cell-ci-20261123/forecast-explorer.png), [training correlations](docs/images/original-cell-ci-20261123/correlations.png) and [capture provenance/data notice](docs/images/original-cell-ci-20261123/README.md).
 
-![Actual Linux dashboard, original-cell verified](docs/images/original-cell-ci-20261123/final-evaluation.png)
+![Actual Linux dashboard, forecast explorer for 2025 Q3](docs/images/original-cell-ci-20261123/forecast-explorer.png)
 
 ## Verify the evidence without downloading market data
 
@@ -178,7 +251,7 @@ uv sync --locked
 .\.venv\Scripts\python.exe -m eth_volatility_lab --mode development --run-id development
 ```
 
-Choose new run IDs when repeating; existing outputs are preserved. Add `--offline` to reuse verified cached inputs without network access. Development expansion requires a passed pilot matching the current code/configuration. The suite contains the original 125 research tests, five reconstruction tests, fifteen optional dashboard tests, seventeen correlation/exclusion contracts and 34 holdout-runner/registration tests. On this machine the `.venv` launcher is blocked; use the permitted same-version managed interpreter and locked-package path below. Substitute `& $projectPython` for the earlier milestone entry points when needed.
+Choose new run IDs when repeating; existing outputs are preserved. Add `--offline` to reuse verified cached inputs without network access. Development expansion requires a passed pilot matching the current code/configuration. The suite contains the original 125 research tests, five reconstruction tests, fifteen optional dashboard tests, seventeen correlation/exclusion contracts and 34 holdout-runner/registration tests. On the original development machine the `.venv` launcher was blocked; use the permitted same-version managed interpreter and locked-package path below. Substitute `& $projectPython` for the earlier milestone entry points when needed.
 
 ## Run M2 from accepted M1 artifacts
 
@@ -229,13 +302,15 @@ Reuse the **original protocol**; a new freeze after final access is rejected. Ex
 ## Repository layout
 
 ```text
-docs/                     Research design and implementation plan
+docs/                     Design, protocols, results records and reproduction status (index: docs/README.md)
 dashboard/                Local read-only Streamlit app, optional configuration/lock and evidence digests
 src/eth_volatility_lab/    Acquisition, quality, targets, baselines, HAR, tree, EDA and evaluation
 configs/                  Development-only M1 and frozen M2-M5 configurations
-protocols/                Versionable timestamped M5 protocol/model specifications and hashes
-scripts/                  Local environment setup and optional pilot gap audit
+protocols/                Frozen M5 protocol and 2026 registration snapshots with hashes (do not edit)
+scripts/                  Environment setup, pilot gap audit, 2026 registration/holdout runner, dashboard rebuild
 audit/                    Read-only registered-snapshot and Git-byte verification
+ci/                       Numerical-reproduction tooling, checksum-pinned references, terms review and data notice
+.github/workflows/        Manually dispatched, read-only clean-checkout and numerical-reproduction workflows
 notebooks/                Future development-only exploration
 tests/                    Synthetic fixtures, temporal contracts and pipeline checks
 conftest.py               Active isolated paths for unchanged frozen registration tests
