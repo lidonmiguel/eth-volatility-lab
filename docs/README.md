@@ -40,6 +40,7 @@ Start with the [project README](../README.md) for the question, headline results
 | [auditability.md](auditability.md) | Snapshot/Git-byte audit and checkout states |
 | [numerical-comparison.md](numerical-comparison.md) | Cell-level tolerance policy |
 | [original-cell-diagnosis.md](original-cell-diagnosis.md) | M4/M5 Linux reproduction record and byte-identity diagnosis |
+| [project-history.md](project-history.md) | Detailed milestone, verification and reproduction history formerly kept in the README |
 | [ci/README.md](ci/README.md), [ci/numerical-reproduction.md](ci/numerical-reproduction.md) | Manual CI workflows and their run history |
 | `*.json` records | Raw CI and diagnostic summaries referenced from the documents above |
 
