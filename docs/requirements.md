@@ -2,6 +2,8 @@
 
 Status: **M1-M5 implemented**; the application remains planned. Source-comparison evidence below is retained from planning, checked **2026-11-04**; M5 rechecked Binance unit/terms documentation **2026-11-05**. References are official documentation and primary research. Technical access does not establish complete coverage or unrestricted reuse rights. See [reproduction](reproduction.md) for the environment/commands and [M5 results](m5-results.md) for the completed final evaluation. M5 reuses the locked stack, acquires twelve final-year microsecond archives after freezing, and preserves the development source; no new dependency is introduced.
 
+> **Later status (2026-11-28):** this status line is the original planning record. The read-only dashboard (M6) and the registered 2026 historical holdout have since been completed; see the [README](../README.md) and [reproduction status](reproduction-status.md). The terms analysis below is unchanged.
+
 ## 1. Market-data comparison
 
 Compare three exchange-specific spot sources. Aggregated prices or futures would change the research question.

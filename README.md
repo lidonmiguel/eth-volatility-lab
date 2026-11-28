@@ -86,4 +86,19 @@ uv run --locked python -m pytest -q -ra
 
 Source-only checkouts skip empirical checks explicitly when local accepted artifacts are absent; they never substitute synthetic performance results. Keep pytest’s configured `--basetemp` inside the clone: some audit and frozen-registration checks read Git objects from the repository. Dashboard UI tests skip unless the separate dashboard environment is installed. The [reproduction guide](docs/reproduction.md) covers rebuilding results and opening the dashboard; [reproduction status](docs/reproduction-status.md) distinguishes what is and is not independently verified. The [documentation index](docs/README.md) links to the full [development and verification history](docs/project-history.md).
 
----
+The optional read-only dashboard (five views, saved artifacts only, no model fitting or data download) needs locally rebuilt results; setup is in the [dashboard README](dashboard/README.md).
+
+## Repository map
+
+```text
+src/eth_volatility_lab/   Acquisition, quality checks, targets, persistence/EWMA, HAR, tree, evaluation (M1-M5)
+scripts/                  2026 registration/holdout runner, dashboard-artifact rebuild, training correlations, setup and gap probe
+protocols/                Frozen M5 protocol and 2026 registration snapshots with hashes (never edited)
+configs/                  M1 development and frozen M2-M5 / 2026 configurations, source checksums
+audit/                    Read-only snapshot and Git-byte verification (python -m audit)
+ci/                       Numerical-reproduction tooling, checksum-pinned aggregate references, terms review
+dashboard/                Optional Streamlit viewer with its own lockfile
+tests/                    Synthetic temporal, leakage, scoring, registration and dashboard contracts
+docs/                     Methodology, protocols, results, reproduction status and history (index: docs/README.md)
+data/, reports/           Local market data and generated outputs; excluded from Git
+```

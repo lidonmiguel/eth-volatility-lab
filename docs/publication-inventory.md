@@ -261,3 +261,17 @@ Choose whether the GitHub identity/original history may be exposed; choose a cod
 | Private release `numerical-reference-20261122`, asset `original-reference-20261122.zip` | Exactly one separately approved, checksum-pinned ZIP | Published only inside the still-private repository; not a public release or a new pre-outcome registration; do not include in job-output uploads |
 
 Original author/committer identity and broader publication/licensing decisions elsewhere in this inventory remain unchanged. Read-only workflow permissions are retained.
+
+## Tracked files added after the last inventory review (listed 2026-11-28)
+
+These tracked files were not yet listed above. Listing them is **not** an approval to publish them; each needs the same owner review as the rest of this inventory.
+
+| Path | Material | Proposed handling |
+| --- | --- | --- |
+| `README.md` (current version), `docs/README.md`, `docs/reproduction-status.md`, `docs/project-history.md` | Portfolio overview, documentation index, reproduction-status summary and the milestone history moved out of the README | Authored text quoting aggregate metrics already reported elsewhere; no daily series. Aggregate figures and screenshots are derived from Binance data, so the derived-output notice applies; owner/account links need public review |
+| `ci/fetch_originals.py`, `tests/numerical_ci/test_fetch_originals.py` | Fetcher for the owner-approved private original-reference asset, with checksum/scope guard tests | No market data; names the private release and repository, so account/identity review applies; software-license decision remains open |
+| `ci/check_summary_conclusions.py` | Checks aggregate Linux conclusions against approved score summaries | No market data; software-license decision remains open |
+| `docs/original-cell-linux-status-20261122.json` | Earlier Linux run status: environment, canonical checks, aggregate and report-level differences | Aggregate diagnostic values and run links only, no daily dates or prediction tables; derived-output notice applies |
+| `docs/original-cell-linux-conclusions-20261122.json` | Stage-by-stage conclusions of the same run | No numeric market values; run link needs account review |
+
+The repository remains private. No visibility, license, release or hosting decision is made by this listing.
