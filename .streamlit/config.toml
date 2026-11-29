@@ -1,0 +1,26 @@
+# Streamlit Community Cloud reads only this root file when the entrypoint is in a subdirectory.
+# Theme mirrors dashboard/.streamlit/config.toml (Hallmark Console); server settings are left to the host.
+# The local launcher (dashboard/run.py) keeps using dashboard/.streamlit/config.toml.
+[server]
+fileWatcherType = "none"
+enableStaticServing = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#f7b83d"
+backgroundColor = "#0d1013"
+secondaryBackgroundColor = "#15191c"
+textColor = "#eceff2"
+borderColor = "#2d3135"
+linkColor = "#eceff2"
+baseRadius = "6px"
+font = "'Host Grotesk', ui-sans-serif, system-ui, sans-serif"
+codeFont = "'Atkinson Hyperlegible Mono', ui-monospace, monospace"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+showWidgetBorder = true

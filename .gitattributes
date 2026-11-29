@@ -12,3 +12,6 @@
 
 # Bundled OFL web fonts for the offline dashboard; inlined as data URIs at runtime.
 /dashboard/fonts/*.woff2 binary
+
+# Published dashboard evidence (reports/DATA_NOTICE.md): keep the exact accepted bytes; checksums cover them.
+/reports/** -text

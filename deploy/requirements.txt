@@ -1,0 +1,7 @@
+# Streamlit Community Cloud only. Exact versions mirror dashboard/uv.lock (Python 3.12),
+# which stays the source of truth for local and CI installs.
+streamlit==1.66.1
+altair==6.3.0
+numpy==2.3.5
+pandas==2.3.3
+pyarrow==24.0.0

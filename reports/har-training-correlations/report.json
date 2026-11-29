@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "scope": "training_only",
+  "target_start": "2020-01-01",
+  "target_end": "2022-12-31",
+  "variables": [
+    "rv_1d",
+    "rv_7d",
+    "rv_30d",
+    "next_day_rv"
+  ],
+  "calendar_n": 1096,
+  "included_n": 740,
+  "excluded_n": 356,
+  "first_included_target": "2020-01-01",
+  "last_included_target": "2022-12-31",
+  "invalid_target_n": 15,
+  "incomplete_origin_n": 347,
+  "source": {
+    "source_run": "m1-development",
+    "m1_report_sha256": "e1da6427fe11398f85994d15d55297d2891614ec6172d359893123af67099ec8",
+    "inputs_sha256": "7ffc4a887dd00ace61d119a211a297853222b3c572b7066c8b60dfec127b1140",
+    "daily_sha256": "7bb047983d457be95caef0727121e46d535edde966d827d3abeff55ece6e01ba",
+    "bars_sha256": "618b08d091e3976c32d4e8fb7ea2ae80a3906c8d2a3a556239b6080c22ee6eba",
+    "archive_count": 62
+  },
+  "frozen_m5_code_sha256": "e9209686d4b4aefaf35a3ac5ba9a71e85b608cef8e719782eea6b9fe2b34abf8",
+  "har_features_sha256": "33192d00050d54570972997b969a751f42f6a06771817c83e3274a7aa3186070",
+  "generated_at_actual_utc": "2026-11-05T15:12:46.749003+00:00",
+  "matrices": {
+    "pearson": [
+      [
+        1.0,
+        0.5817432393267864,
+        0.28388584734943223,
+        0.6138837754703996
+      ],
+      [
+        0.5817432393267864,
+        1.0,
+        0.5063410351245151,
+        0.40274566646221716
+      ],
+      [
+        0.28388584734943223,
+        0.5063410351245151,
+        1.0,
+        0.23480480544433446
+      ],
+      [
+        0.6138837754703996,
+        0.40274566646221716,
+        0.23480480544433446,
+        1.0
+      ]
+    ],
+    "spearman": [
+      [
+        1.0,
+        0.7661153903159461,
+        0.49368796845472246,
+        0.6795606451613855
+      ],
+      [
+        0.7661153903159461,
+        1.0,
+        0.6644040522254333,
+        0.664292173159064
+      ],
+      [
+        0.49368796845472246,
+        0.6644040522254333,
+        1.0,
+        0.44500425765292884
+      ],
+      [
+        0.6795606451613855,
+        0.664292173159064,
+        0.44500425765292884,
+        1.0
+      ]
+    ]
+  },
+  "strongest": {
+    "pearson": {
+      "predictor_pair": [
+        "rv_1d",
+        "rv_7d",
+        0.5817432393267864
+      ],
+      "target_association": [
+        "rv_1d",
+        "next_day_rv",
+        0.6138837754703996
+      ]
+    },
+    "spearman": {
+      "predictor_pair": [
+        "rv_1d",
+        "rv_7d",
+        0.7661153903159461
+      ],
+      "target_association": [
+        "rv_1d",
+        "next_day_rv",
+        0.6795606451613855
+      ]
+    }
+  },
+  "files_sha256": {
+    "sample.parquet": "0b91111c0c6a161bffc6341f285dd80891963c5368d7c9bb896bfe21b00e16a3",
+    "eligibility.parquet": "2cd926aa60ebc161f27b7d79be75e2aa0ea5d109611dac3cb1c7cf81def69457"
+  },
+  "interpretation": "Nested calendar windows share observations. Marginal association is not incremental forecast value; no feature selection or new evaluation data."
+}

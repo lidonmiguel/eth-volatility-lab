@@ -45,7 +45,7 @@ def stylesheet():
     return re.sub(r"^@import [^\n]*\n", "", "\n".join(faces + sheets), flags=re.M)
 
 
-st.set_page_config(page_title="ETH Volatility Lab", page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="ETH Volatility Lab", page_icon=str(DASHBOARD / "favicon.svg"), layout="wide", initial_sidebar_state="collapsed")
 st.markdown("<style>" + stylesheet() + "</style>", unsafe_allow_html=True)
 
 
@@ -486,5 +486,8 @@ else:
     methodology_view(data)
 protocol_label = f"registered holdout {REGISTRATION_ID}" if st.session_state["view"] == "holdout" else f"frozen M5 protocol {PROTOCOL_ID}"
 html('<footer class="footnote colophon"><p>ETH/USDT, not ETH/USD. UTC calendar days. Daily volatility in %, errors in percentage points. '
-    f'Evidence: {escape(protocol_label)}. A local viewer of saved historical artifacts; it gives no trading signals or investment advice. '
-    'Market data: Binance Vision, CC BY-NC-SA 4.0; Binance does not endorse this project.</p></footer>')
+    f'Evidence: {escape(protocol_label)}. A read-only viewer of saved historical artifacts; it gives no trading signals or investment advice.</p>'
+    '<p>Derived from <a href="https://data.binance.vision/" target="_blank" rel="noopener">Binance Vision</a> ETH/USDT five-minute archives; '
+    'this project aggregated them into daily realized variance, forecasts and metrics. Derived data and figures are licensed '
+    '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. '
+    'Binance does not sponsor, endorse or approve this project. The project code has no licence.</p></footer>')

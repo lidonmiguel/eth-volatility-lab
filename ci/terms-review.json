@@ -10,5 +10,20 @@
   "derived_material_license": "CC BY-NC-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
   "artifact_retention_days": 7,
-  "unresolved_scope": "Commercial/promotional deployment and public hosting are not authorized by this CI review; obtain a separate rights assessment before either. No code license is selected."
+  "unresolved_scope": "Commercial/promotional deployment and public hosting are not authorized by this CI review; obtain a separate rights assessment before either. No code license is selected.",
+  "owner_publication_decision": {
+    "decided_on": "2026-11-29",
+    "decided_by": "Repository owner",
+    "terms_rechecked_on": "2026-11-29",
+    "terms_sha256_at_decision": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+    "decision": "Publish the read-only dashboard publicly on Streamlit Community Cloud as a free, non-monetized portfolio, including the 20 derived aggregate and daily-series files listed in reports/DATA_NOTICE.md. No raw Binance Vision archives or five-minute candles are published.",
+    "basis": "Owner's own decision and acceptance of risk. This is not permission, approval or a confirmed interpretation from Binance.",
+    "open_points": [
+      "Clause 4.3 (no hosting of the Datasets or derivative historical data feeds): whether a public non-commercial dashboard of derived daily series falls under it is not confirmed in writing by Binance.",
+      "Clause 8.3 (no use of the Binance name to market consumer-facing software): the Binance name is used only for the attribution required by clause 4.5 and CC BY-NC-SA 4.0; this reading is not confirmed in writing by Binance.",
+      "Clause 4.1 (permitted non-commercial uses): the owner states the portfolio is not and will not be monetized."
+    ],
+    "conditions_kept": "Attribution to Binance Vision, CC BY-NC-SA 4.0 for dataset-derived material, a statement that Binance does not endorse the project, no investment advice, no monetization. No software license is chosen by this decision.",
+    "revisit_if": "Binance changes the dataset terms, Binance objects, or the project is monetized or used commercially."
+  }
 }

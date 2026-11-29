@@ -62,14 +62,14 @@ Secondary comparisons and sensitivities are exploratory and unadjusted for multi
 
 Market data come from [Binance Vision](https://data.binance.vision/) public archives. The applicable [Binance Vision dataset terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md) (version dated 2026-08-26, reviewed in [`ci/terms-review.json`](ci/terms-review.json)) apply **CC BY-NC-SA 4.0** to the data and require attribution and share-alike for redistributed derivative works; commercial use needs a separate agreement. This project's use is non-commercial historical research. Aggregate metrics, figures and screenshots in this repository are derived from that data and carry the [data notice](ci/DATA_NOTICE.md). Binance does not endorse this project.
 
-Raw archives, daily series, prediction tables and fitted models are **not** committed. Public hosting of the dashboard has not been assessed as permitted ([requirements, B2 and clauses 4.3/8.3](docs/requirements.md)). **No software license has been chosen** for the code. ETH/USDT is not ETH/USD.
+Raw archives, five-minute candles and fitted models are **not** committed. The 20 derived files the public dashboard reads (daily realized variance, forecasts, losses, intervals, correlation matrices and summaries) are committed under `reports/` and listed with their licence in the [published data notice](reports/DATA_NOTICE.md); they are **CC BY-NC-SA 4.0**. Publishing them and hosting the dashboard publicly is the **repository owner's own decision** for a free, non-monetized portfolio, recorded in [`ci/terms-review.json`](ci/terms-review.json). It is not a permission or confirmed interpretation from Binance: how dataset clauses 4.3 and 8.3 apply to a public non-commercial dashboard remains unconfirmed in writing ([requirements](docs/requirements.md)). **No software license has been chosen** for the code. ETH/USDT is not ETH/USD.
 
 ## Known limitations and open issues
 
 - **Byte-level reproduction is not achieved.** M4/M5 outputs agree numerically within tolerances fixed before the cell-level comparison, but not byte-for-byte; the exact platform-level rounding source is unidentified.
 - **The 2026 holdout has no independent reproduction** outside the machine that produced it. Adding it to CI first needs an owner decision on packaging the 2026 original outputs as a private reference.
 - Details for both: [reproduction status](docs/reproduction-status.md).
-- **Visibility.** The repository, its CI runs and its releases are private; links to them only work for authorized collaborators. A later public copy would not establish a pre-outcome timestamp ([publication inventory](docs/publication-inventory.md)).
+- **Visibility.** The repository was private while the study ran and is now public. Its registration and protocol releases were created during the private period; their present public availability does not by itself establish an independent pre-outcome timestamp ([publication inventory](docs/publication-inventory.md)).
 - **Scope.** One venue, one USDT-quoted pair, daily horizon, four pre-declared models. Common alternatives such as log-HAR or GARCH-family models were not evaluated.
 - **Inference.** Intervals are pointwise, unadjusted for multiple comparisons, and cover the saved loss sequence only, not every model-selection or data-revision uncertainty.
 - **Idealized timing.** Midnight availability is assumed, not demonstrated; this is a historical backtest, not a production forecast.
@@ -86,7 +86,7 @@ uv run --locked python -m pytest -q -ra
 
 Source-only checkouts skip empirical checks explicitly when local accepted artifacts are absent; they never substitute synthetic performance results. Keep pytest’s configured `--basetemp` inside the clone: some audit and frozen-registration checks read Git objects from the repository. Dashboard UI tests skip unless the separate dashboard environment is installed. The [reproduction guide](docs/reproduction.md) covers rebuilding results and opening the dashboard; [reproduction status](docs/reproduction-status.md) distinguishes what is and is not independently verified. The [documentation index](docs/README.md) links to the full [development and verification history](docs/project-history.md).
 
-The optional read-only dashboard (five views, saved artifacts only, no model fitting or data download) needs locally rebuilt results; setup is in the [dashboard README](dashboard/README.md).
+The read-only dashboard (five views, saved artifacts only, no model fitting or data download) reads the committed derived files in `reports/`; local setup is in the [dashboard README](dashboard/README.md). The public deployment on Streamlit Community Cloud runs `deploy/streamlit_app.py` with `deploy/requirements.txt` (pinned to `dashboard/uv.lock`) and the root `.streamlit/config.toml`.
 
 ## Repository map
 
