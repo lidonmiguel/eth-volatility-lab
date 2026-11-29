@@ -53,6 +53,24 @@ jobs:
         run: |
           uv run --locked --no-sync python -m audit
           uv run --locked --no-sync python -m pytest -q tests/numerical_ci/test_guards.py tests/numerical_ci/test_preview.py -k 'not real_preview'
+      - name: Set committed derived reports aside before reconstruction
+        run: |
+          # The rebuild never overwrites a report folder, so the committed copies move to a fresh runner temp folder.
+          untracked=$(git ls-files --others -- reports)
+          if [[ -n "$untracked" ]]; then echo "Untracked files under reports/:"; echo "$untracked"; exit 1; fi
+          git diff --exit-code --stat -- reports
+          target="$RUNNER_TEMP/eth-committed-reports"
+          if [[ -z "$RUNNER_TEMP" || "$target" != "$RUNNER_TEMP/"* || -e "$target" ]]; then echo "Unsafe or existing target: $target"; exit 1; fi
+          mkdir -- "$target"
+          git ls-files -- reports | awk -F/ 'NF > 2 {print $2}' | sort -u > "$RUNNER_TEMP/eth-committed-report-runs.txt"
+          while IFS= read -r run; do
+            if [[ ! "$run" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ || "$run" == numerical-ci ]]; then echo "Unexpected report folder: $run"; exit 1; fi
+            mv -- "reports/$run" "$target/$run"
+          done < "$RUNNER_TEMP/eth-committed-report-runs.txt"
+          echo "Set aside: $(tr '\n' ' ' < "$RUNNER_TEMP/eth-committed-report-runs.txt")"
+          test ! -d data/raw
+          test ! -d data/processed
+          for run in m4-validation-reviewed m5-final har-training-correlations holdout-2026-registered; do test ! -e "reports/$run"; done
       - name: Reconstruct pinned M4 M5 evidence
         id: reconstruct
         env:
@@ -90,4 +108,8 @@ jobs:
           reference="$RUNNER_TEMP/eth-original-reference"
           if [[ -n "$RUNNER_TEMP" && "$reference" == "$RUNNER_TEMP/"* ]]; then
             rm -rf -- "$reference"
+          fi
+          committed="$RUNNER_TEMP/eth-committed-reports"
+          if [[ -n "$RUNNER_TEMP" && "$committed" == "$RUNNER_TEMP/"* ]]; then
+            rm -rf -- "$committed"
           fi

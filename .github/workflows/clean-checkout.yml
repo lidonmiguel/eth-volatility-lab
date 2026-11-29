@@ -66,6 +66,25 @@ jobs:
           pathlib.Path('reports/ci/environment.json').write_text(json.dumps(record, indent=2) + '\n')
           print(json.dumps(record, indent=2))
           PY
+      - name: Assert no market data and only committed derived reports
+        run: |
+          test ! -d data/raw
+          test ! -d data/processed
+          untracked=$(git ls-files --others -- reports ':(exclude)reports/ci')
+          if [[ -n "$untracked" ]]; then echo "Untracked files under reports/:"; echo "$untracked"; exit 1; fi
+          git diff --exit-code --stat -- reports
+      - name: Set committed derived reports aside for the source-only pass
+        run: |
+          # Moves only Git-tracked report run folders, into a fresh folder under the runner temp directory.
+          target="$RUNNER_TEMP/eth-committed-reports"
+          if [[ -z "$RUNNER_TEMP" || "$target" != "$RUNNER_TEMP/"* || -e "$target" ]]; then echo "Unsafe or existing target: $target"; exit 1; fi
+          mkdir -- "$target"
+          git ls-files -- reports | awk -F/ 'NF > 2 {print $2}' | sort -u > "$RUNNER_TEMP/eth-committed-report-runs.txt"
+          while IFS= read -r run; do
+            if [[ ! "$run" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ || "$run" == ci ]]; then echo "Unexpected report folder: $run"; exit 1; fi
+            mv -- "reports/$run" "$target/$run"
+          done < "$RUNNER_TEMP/eth-committed-report-runs.txt"
+          echo "Set aside: $(tr '\n' ' ' < "$RUNNER_TEMP/eth-committed-report-runs.txt")"
       - name: Assert source-only checkout
         run: |
           test ! -d data/raw
@@ -81,6 +100,27 @@ jobs:
           status=${PIPESTATUS[0]}
           echo "$status" > reports/ci/pytest-exit.txt
           exit "$status"
+      - name: Restore committed derived reports and verify them against Git
+        run: |
+          target="$RUNNER_TEMP/eth-committed-reports"
+          if [[ -z "$RUNNER_TEMP" || "$target" != "$RUNNER_TEMP/"* || ! -d "$target" ]]; then echo "Missing or unsafe source: $target"; exit 1; fi
+          while IFS= read -r run; do
+            if [[ ! "$run" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ || "$run" == ci || -e "reports/$run" ]]; then echo "Cannot restore: $run"; exit 1; fi
+            mv -- "$target/$run" "reports/$run"
+          done < "$RUNNER_TEMP/eth-committed-report-runs.txt"
+          rmdir -- "$target"
+          git diff --exit-code --stat -- reports
+          untracked=$(git ls-files --others -- reports ':(exclude)reports/ci')
+          if [[ -n "$untracked" ]]; then echo "Untracked files under reports/:"; echo "$untracked"; exit 1; fi
+      - name: Verify frozen evidence with committed derived reports
+        run: uv run --locked --no-sync python -m audit | tee reports/ci/audit-committed.json
+      - name: Run all tests against committed derived reports
+        run: |
+          set +e
+          uv run --locked --no-sync python -m pytest -q -ra --junitxml=reports/ci/tests-committed.xml | tee reports/ci/tests-committed.txt
+          status=${PIPESTATUS[0]}
+          echo "$status" > reports/ci/pytest-committed-exit.txt
+          exit "$status"
       - name: Record verification result
         if: always()
         run: |
@@ -91,23 +131,34 @@ jobs:
           def read_json(name):
               path = root / name
               return json.loads(path.read_text()) if path.exists() else None
+          def tests(xml_name, exit_name):
+              counts, reasons = None, []
+              xml = root / xml_name
+              if xml.exists():
+                  tree = ET.parse(xml)
+                  suites = list(tree.getroot().iter('testsuite'))
+                  counts = {key: sum(int(suite.get(key, 0)) for suite in suites)
+                            for key in ['tests', 'failures', 'errors', 'skipped']}
+                  counts['passed'] = counts['tests'] - counts['failures'] - counts['errors'] - counts['skipped']
+                  grouped = collections.Counter(item.get('message', '') for item in tree.getroot().iter('skipped'))
+                  reasons = [dict(reason=reason, count=n) for reason, n in sorted(grouped.items())]
+              exit_path = root / exit_name
+              return counts, reasons, int(exit_path.read_text()) if exit_path.exists() else None
           environment, audit = read_json('environment.json'), read_json('audit.json')
-          counts, reasons = None, []
-          xml = root / 'tests.xml'
-          if xml.exists():
-              tree = ET.parse(xml)
-              suites = list(tree.getroot().iter('testsuite'))
-              counts = {key: sum(int(suite.get(key, 0)) for suite in suites)
-                        for key in ['tests', 'failures', 'errors', 'skipped']}
-              counts['passed'] = counts['tests'] - counts['failures'] - counts['errors'] - counts['skipped']
-              grouped = collections.Counter(item.get('message', '') for item in tree.getroot().iter('skipped'))
-              reasons = [dict(reason=reason, count=n) for reason, n in sorted(grouped.items())]
-          exit_path = root / 'pytest-exit.txt'
+          counts, reasons, exit_code = tests('tests.xml', 'pytest-exit.txt')
+          runs_path = pathlib.Path(os.environ['RUNNER_TEMP']) / 'eth-committed-report-runs.txt'
+          committed_audit = read_json('audit-committed.json')
+          committed_counts, committed_reasons, committed_exit = tests('tests-committed.xml', 'pytest-committed-exit.txt')
           result = dict(environment=environment, audit_passed=audit is not None and audit.get('status') == 'passed',
               frozen_files=None if audit is None else audit.get('frozen_files'),
               counts=counts, skip_reasons=reasons,
-              pytest_exit_code=int(exit_path.read_text()) if exit_path.exists() else None,
-              empirical_artifacts_used=False)
+              pytest_exit_code=exit_code,
+              empirical_artifacts_used=False,
+              committed_derived_reports=dict(
+                  runs=runs_path.read_text().split() if runs_path.exists() else None,
+                  audit_passed=committed_audit is not None and committed_audit.get('status') == 'passed',
+                  counts=committed_counts, skip_reasons=committed_reasons, pytest_exit_code=committed_exit,
+                  raw_market_data_used=False))
           (root / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
           print('CI_RESULT_JSON=' + json.dumps(result, separators=(',', ':')))
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:

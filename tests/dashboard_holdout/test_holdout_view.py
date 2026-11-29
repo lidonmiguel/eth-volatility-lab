@@ -32,14 +32,22 @@ def isolated(tmp_path, holdout):
     return tmp_path
 
 
-def test_scores_and_intervals_match_registered_daily_losses(holdout):
-    daily = pd.read_parquet(ROOT / "reports" / HOLDOUT_RUN / "paired_daily_losses.parquet")
+def test_scores_match_registered_daily_losses(holdout):
+    ledger = ROOT / "reports" / HOLDOUT_RUN / "paired_daily_losses.parquet"
+    if not ledger.is_file():
+        pytest.skip("Registered 2026 daily-loss ledger is local only; it is not among the published dashboard files.")
+    daily = pd.read_parquet(ledger)
     assert pd.DatetimeIndex(daily.target_date).equals(pd.date_range("2026-01-01", "2026-10-31", tz="UTC"))
     assert daily.scored.all()
     for model in ["har", "persistence", "ewma"]:
         score = holdout.metrics().loc[model]
         np.testing.assert_allclose([score.full_qlike, score.full_mae_pp],
             [daily[model + "_qlike"].mean(), daily[model + "_mae_pp"].mean()], rtol=0, atol=1e-12)
+
+
+def test_registered_intervals_and_conclusions(holdout):
+    for model in ["har", "persistence", "ewma"]:
+        score = holdout.metrics().loc[model]
         assert score.full_n == score.supported_n == 304
     interval = holdout.interval()
     assert interval["full_mean"] == pytest.approx(-.13554191958527675)
