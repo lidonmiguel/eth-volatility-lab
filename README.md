@@ -69,6 +69,7 @@ Raw archives, five-minute candles and fitted models are **not** committed. The 2
 ## Known limitations and open issues
 
 - **Byte-level reproduction is not achieved.** M4/M5 outputs agree numerically within tolerances fixed before the cell-level comparison, but not byte-for-byte; the exact platform-level rounding source is unidentified.
+- **The detailed numerical check cannot be rerun publicly.** The cell-level comparison needs private copies of the original outputs, which are not published; the safeguard in `ci/fetch_originals.py` refuses to transfer them from a public repository. The published aggregate results, the derived files in `reports/` and the [committed comparison summary](docs/original-cell-linux-results-20261123.json) remain open to anyone.
 - **The 2026 holdout has no independent reproduction** outside the machine that produced it. Adding it to CI first needs an owner decision on packaging the 2026 original outputs as a private reference.
 - Details for both: [reproduction status](docs/reproduction-status.md).
 - **Visibility.** The repository was private while the study ran and is now public. Its registration and protocol releases were created during the private period; their present public availability does not by itself establish an independent pre-outcome timestamp ([publication inventory](docs/publication-inventory.md)).
