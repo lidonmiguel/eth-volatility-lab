@@ -20,11 +20,20 @@ Launch:
 
 Open **http://127.0.0.1:8501**. The launcher uses the existing permitted CPython with `dashboard/.venv` packages, reads the dashboard's local configuration, binds only to loopback and disables usage telemetry. It does not change the research environment or Windows policy. Use `--port 8502` for a separate local instance. A foreground server stops with Ctrl+C.
 
+On macOS or Linux, or when uv keeps Python in its default location, the same launcher runs with uv (the Numerical Reproduction workflow starts it this way):
+
+```sh
+uv sync --project dashboard --extra app --locked --python 3.12.12
+uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py
+```
+
+The public copy at https://eth-volatility-lab.streamlit.app/ runs the same `app.py` through `deploy/streamlit_app.py`.
+
 **2025 final evaluation** remains the default and always shows the complete frozen 365-date comparison. **2026 historical holdout** is a separate registered 304-date comparison. Explorer filters are descriptive and cannot replace headline metrics; its Q3/extreme-day diagnostics remain explicitly 2025 M5 outputs. Dates use UTC; volatility is percent per day and errors are percentage points. The 2023-2024 development table is separately labeled; 2025 tree results are descriptive, without reselection.
 
 Defaults read `reports/m5-final/` and `reports/m4-validation-reviewed/`. `evidence.json` pins numerical report/table digests plus exact protocol/model hashes. Execution-time metadata is excluded from numerical digests, allowing verified offline replays. It is not updated by the app. A changed/missing artifact produces a visible error and exact external reproduction commands; the app never executes those commands or silently substitutes data. After an external replay, `ETH_VOLATILITY_FINAL_RUN` / `ETH_VOLATILITY_DEVELOPMENT_RUN` can point to a fresh local report run with identical accepted numerical evidence. Only simple run-directory names are accepted.
 
-On a clean checkout, first use the research setup in the root README, then run:
+A clone already contains these derived files (listed in [`reports/DATA_NOTICE.md`](../reports/DATA_NOTICE.md)). To rebuild them independently into fresh run directories, first use the research setup in the root README, then run:
 
 ```powershell
 & $projectPython scripts/rebuild_dashboard_artifacts.py
@@ -49,7 +58,7 @@ All controls read saved, digest-pinned tables and never change a headline number
 
 Open **http://127.0.0.1:8501/?view=holdout** or select **2026 historical holdout**. The view reports the registered primary success, full/support means and counts, the HAR/EWMA inconclusive interval, worse HAR volatility MAE and both influence sensitivities. It never merges this historical period with the 2025 final-test headline or describes it as prospective.
 
-Required local artifacts, all generated and ignored by Git, are in `reports/holdout-2026-registered/`:
+Required artifacts, committed as derived files (see [`reports/DATA_NOTICE.md`](../reports/DATA_NOTICE.md)), are in `reports/holdout-2026-registered/`:
 
 - `report.json`.
 - `sample_metrics.parquet` and `paired_intervals.parquet`.
@@ -72,7 +81,7 @@ $env:ETH_VOLATILITY_HOLDOUT_RUN = 'dashboard-holdout-replay-1'
 
 Choose a fresh ID if it exists. `--offline` prevents market downloads but the **external runner still verifies the registration on GitHub**; the dashboard itself is fully offline. A source-only clone cannot recreate pinned local provenance from five summaries alone: recover the accepted inputs/bundle as documented, without fabricating access markers or preparing another registration for this opened period. Missing/mismatched artifacts show a clear error, external replay command and prerequisites, with no substitute metrics.
 
-[2026 findings](../docs/2026-holdout-results.md) · [Reproduction](../docs/reproduction.md#2026-dashboard-view-saved-artifacts-and-verification) · [Private registration](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z).
+[2026 findings](../docs/2026-holdout-results.md) · [Reproduction](../docs/reproduction.md#2026-dashboard-view-saved-artifacts-and-verification) · [Registration release](https://github.com/lidonmiguel/eth-volatility-lab/releases/tag/additional-holdout-2026-20261117T104405965421Z).
 
 ## Training correlations
 

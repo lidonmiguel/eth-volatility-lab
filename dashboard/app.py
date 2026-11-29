@@ -487,6 +487,8 @@ else:
 protocol_label = f"registered holdout {REGISTRATION_ID}" if st.session_state["view"] == "holdout" else f"frozen M5 protocol {PROTOCOL_ID}"
 html('<footer class="footnote colophon"><p>ETH/USDT, not ETH/USD. UTC calendar days. Daily volatility in %, errors in percentage points. '
     f'Evidence: {escape(protocol_label)}. A read-only viewer of saved historical artifacts; it gives no trading signals or investment advice.</p>'
+    '<p>Code, methodology and reproduction steps are in the '
+    '<a href="https://github.com/lidonmiguel/eth-volatility-lab" target="_blank" rel="noopener">GitHub repository</a>.</p>'
     '<p>Derived from <a href="https://data.binance.vision/" target="_blank" rel="noopener">Binance Vision</a> ETH/USDT five-minute archives; '
     'this project aggregated them into daily realized variance, forecasts and metrics. Derived data and figures are licensed '
     '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. '

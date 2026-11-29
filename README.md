@@ -6,6 +6,8 @@ A pre-registered, chronologically evaluated forecasting study of daily realized 
 
 > **Short answer.** On the primary loss (QLIKE), HAR beat persistence in both frozen evaluations. The gain is concentrated in a small number of high-volatility days, does not carry over to volatility MAE in every period, and HAR is not distinguishable from EWMA. These are historical results for one venue and pair, not trading signals.
 
+**Live dashboard:** [eth-volatility-lab.streamlit.app](https://eth-volatility-lab.streamlit.app/), five read-only views of the saved results. It is hosted on Streamlit Community Cloud, which adds its own badges and analytics; the app itself loads nothing from third parties. To run it locally, see [Run the dashboard](#run-the-dashboard).
+
 ## For reviewers: two-minute summary
 
 | | |
@@ -52,10 +54,10 @@ Secondary comparisons and sensitivities are exploratory and unadjusted for multi
 | Claim | Evidence | Current status | Who can check it |
 | --- | --- | --- | --- |
 | The M5 protocol and 2026 registration snapshots are unchanged | `python -m audit` compares every registered snapshot byte and the original registration Git object ([details](docs/auditability.md)) | Passes | Anyone with a full clone; no market data needed |
-| Tests pass without market data | `pytest` on a source-only checkout | 214 passed / 35 explicit skips in the [clean-checkout CI record](docs/ci-results.json) | Any collaborator with a clone |
-| M4/M5 predictions and scores reproduce from raw archives | Linux CI rebuild compared cell-by-cell with authenticated original Parquet files ([diagnosis](docs/original-cell-diagnosis.md#completed-corrected-execution-2026-11-23), [full JSON](docs/original-cell-linux-results-20261123.json)) | **Numerical agreement: yes** (49,308 cells within pre-declared tolerances; largest variance-forecast difference 1.7e-17). **Byte identity: no** (0/11 legacy canonical digests match; first differing floating-point operation not isolated) | The committed JSON, CI run and reference release are available to repository collaborators; none is publicly verifiable while the repository remains private |
+| Tests pass without market data | `pytest` on a source-only checkout, then again on a clone with the committed derived reports | 214 passed / 35 explicit skips at the commit in the [clean-checkout CI record](docs/ci-results.json) | Anyone with a clone |
+| M4/M5 predictions and scores reproduce from raw archives | Linux CI rebuild compared cell-by-cell with authenticated original Parquet files ([diagnosis](docs/original-cell-diagnosis.md#completed-corrected-execution-2026-11-23), [full JSON](docs/original-cell-linux-results-20261123.json)) | **Numerical agreement: yes** (49,308 cells within pre-declared tolerances; largest variance-forecast difference 1.7e-17). **Byte identity: no** (0/11 legacy canonical digests match; first differing floating-point operation not isolated) | Anyone can read the committed JSON, the CI run and the reference release; rerunning the workflow needs write access to the repository |
 | Rankings and inference conclusions are unchanged by the reconstruction | Same CI run | All rankings and 72 interval zero-crossing conclusions match; M5 success decision unchanged | As above |
-| 2026 registration preceded data access | Private GitHub release time 10:44:53 UTC vs first-access marker 10:45:32 UTC on 2026-11-17 ([record](docs/2026-holdout-results.md#registration-before-access)) | Recorded; GitHub releases are editable service records, not an independent third-party timestamp | Repository collaborators |
+| 2026 registration preceded data access | Private GitHub release time 10:44:53 UTC vs first-access marker 10:45:32 UTC on 2026-11-17 ([record](docs/2026-holdout-results.md#registration-before-access)) | Recorded; GitHub releases are editable service records, not an independent third-party timestamp | Anyone, from the public release and the committed record |
 | 2026 results reproduce | Cached replay on the original machine: 35 Parquet tables exact | **Not independently reproduced** on another machine or in CI ([why and what is needed](docs/reproduction-status.md#level-5-the-2026-holdout)) | Local only |
 
 ## Data source and terms
@@ -84,9 +86,20 @@ uv run --locked python -m audit
 uv run --locked python -m pytest -q -ra
 ```
 
-Source-only checkouts skip empirical checks explicitly when local accepted artifacts are absent; they never substitute synthetic performance results. Keep pytest’s configured `--basetemp` inside the clone: some audit and frozen-registration checks read Git objects from the repository. Dashboard UI tests skip unless the separate dashboard environment is installed. The [reproduction guide](docs/reproduction.md) covers rebuilding results and opening the dashboard; [reproduction status](docs/reproduction-status.md) distinguishes what is and is not independently verified. The [documentation index](docs/README.md) links to the full [development and verification history](docs/project-history.md).
+A clone includes the 20 committed derived files in `reports/`, so the evidence and dashboard tests run against them. Checks that need raw archives, the local-only 2026 daily-loss ledger, offline replays or Numerical Reproduction CI outputs skip with an explicit reason (nine on a fresh clone); no check substitutes synthetic performance results. Keep pytest’s configured `--basetemp` inside the clone: some audit and frozen-registration checks read Git objects from the repository. Dashboard UI tests skip unless the separate dashboard environment is installed. The [reproduction guide](docs/reproduction.md) covers rebuilding results and opening the dashboard; [reproduction status](docs/reproduction-status.md) distinguishes what is and is not independently verified. The [documentation index](docs/README.md) links to the full [development and verification history](docs/project-history.md).
 
-The read-only dashboard (five views, saved artifacts only, no model fitting or data download) reads the committed derived files in `reports/`; local setup is in the [dashboard README](dashboard/README.md). The public deployment on Streamlit Community Cloud runs `deploy/streamlit_app.py` with `deploy/requirements.txt` (pinned to `dashboard/uv.lock`) and the root `.streamlit/config.toml`.
+### Run the dashboard
+
+The read-only dashboard (five views, saved artifacts only, no model fitting or data download) reads the committed derived files in `reports/`. It has its own lockfile, so it does not change the research environment. From the repository root:
+
+```sh
+uv sync --project dashboard --extra app --locked --python 3.12.12
+uv run --project dashboard --extra app --locked --no-sync python dashboard/run.py
+```
+
+Then open http://127.0.0.1:8501. The launcher binds to loopback only and turns off usage statistics; `--port 8502` starts a second instance. The Numerical Reproduction workflow starts the dashboard the same way on Linux. The [dashboard README](dashboard/README.md) covers the Windows setup with a project-local Python, the views and the artifact checks.
+
+The public deployment on Streamlit Community Cloud runs `deploy/streamlit_app.py` from branch `main`, with `deploy/requirements.txt` (exact versions from `dashboard/uv.lock`) and the root `.streamlit/config.toml`. Each push to `main` redeploys it.
 
 ## Repository map
 
@@ -98,7 +111,10 @@ configs/                  M1 development and frozen M2-M5 / 2026 configurations,
 audit/                    Read-only snapshot and Git-byte verification (python -m audit)
 ci/                       Numerical-reproduction tooling, checksum-pinned aggregate references, terms review
 dashboard/                Optional Streamlit viewer with its own lockfile
+deploy/                   Streamlit Community Cloud entrypoint and pinned requirements
 tests/                    Synthetic temporal, leakage, scoring, registration and dashboard contracts
 docs/                     Methodology, protocols, results, reproduction status and history (index: docs/README.md)
-data/, reports/           Local market data and generated outputs; excluded from Git
+.github/workflows/        Manual clean-checkout and numerical-reproduction workflows
+reports/                  The 20 derived files the dashboard reads (reports/DATA_NOTICE.md); other outputs stay local
+data/                     Local market data; excluded from Git
 ```
