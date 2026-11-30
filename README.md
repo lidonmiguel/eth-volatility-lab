@@ -47,7 +47,8 @@ What these results do and do not show:
 
 Secondary comparisons and sensitivities are exploratory and unadjusted for multiplicity. Both periods are now opened and cannot be reused as unseen tests. [Compact aggregate summary](docs/results-summary.json) · [Methodology](docs/methodology.md) · [Original M5 protocol](docs/final-test-protocol.md) · [2026 protocol](docs/next-evaluation-protocol.md).
 
-![Actual Linux dashboard capture, 2025 final evaluation view](docs/images/original-cell-ci-20261123/final-evaluation.png)
+<img width="1267" height="844" alt="image" src="https://github.com/user-attachments/assets/054a5478-63ff-4f40-bcc3-014ad133ff56" />
+
 
 ### What is verified, and how
 
